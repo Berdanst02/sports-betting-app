@@ -1,0 +1,4205 @@
+{
+  "generatedAt": "2026-12-21T04:05:29.517Z",
+  "method": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "timeoutMs": 15000,
+    "attemptsPerUrl": 2,
+    "repeatDelayMs": 4000,
+    "okMinChars": 1000
+  },
+  "caveat": "Plain HTTP from a residential IP; Claude's web_fetch runs on Anthropic servers and may differ.",
+  "sites": [
+    {
+      "domain": "espn.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "NFL injuries",
+          "url": "https://www.espn.com/nfl/injuries",
+          "attempts": [
+            {
+              "httpStatus": 202,
+              "finalUrl": "https://www.espn.com/nfl/injuries",
+              "ms": 112,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "tCeKZrjSSv2-W8nksEvfG8sbTBaibnzSdld4_6cjEPFyK5CsrMLIeg==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 202 empty bot response (0 chars)",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 202,
+              "finalUrl": "https://www.espn.com/nfl/injuries",
+              "ms": 83,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "DwU_9Be2mJKA6SRL2XU1N8ncN4HRjsITSvFQdpIhQDzNxnj4O0Zm4g==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 202 empty bot response (0 chars)",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        },
+        {
+          "label": "recent article (hub)",
+          "url": "https://www.espn.com/nfl/",
+          "discoveredFrom": "https://www.espn.com/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 202,
+              "finalUrl": "https://www.espn.com/nfl/",
+              "ms": 68,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "A--eBgoqgyjVn0XkuowPeGkXj6yNB0pm9u7Kq0WX9ptxyAW6VCj-TA==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "[hub page, no article link found] HTTP 202 empty bot response (0 chars)",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 202,
+              "finalUrl": "https://www.espn.com/nfl/",
+              "ms": 134,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "xMwAhNTYbK12rHGh5JJIMIAzd0EMm8mPf6Y_DB_4Vuchcdw1hM0Vrg==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "[hub page] HTTP 202 empty bot response (0 chars)",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "cbssports.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 49462,
+      "targets": [
+        {
+          "label": "NFL injuries",
+          "url": "https://www.cbssports.com/nfl/injuries/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.cbssports.com/nfl/injuries/",
+              "ms": 149,
+              "headers": {
+                "server": "ContentServer",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 49462,
+              "bodyChars": 49653,
+              "reason": "readable text",
+              "snippet": "ranksFeleipe Franks TE Sat, Dec 19 Wrist IR. Injured Reserve X. LegetteXavier Legette WR Thu, Dec 17 Knee IR. Injured Reserve I. SimmonsIsaiah Simmons SAF Thu, Dec 17 Knee IR. Injured Reserve A. EvansAkayleb Evans CB Thu, Dec 17 Triceps IR. Injured Reserve B. "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.cbssports.com/nfl/injuries/",
+              "ms": 119,
+              "headers": {
+                "server": "ContentServer",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 49462,
+              "bodyChars": 49653,
+              "reason": "readable text",
+              "snippet": "ranksFeleipe Franks TE Sat, Dec 19 Wrist IR. Injured Reserve X. LegetteXavier Legette WR Thu, Dec 17 Knee IR. Injured Reserve I. SimmonsIsaiah Simmons SAF Thu, Dec 17 Knee IR. Injured Reserve A. EvansAkayleb Evans CB Thu, Dec 17 Triceps IR. Injured Reserve B. "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 49462
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.cbssports.com/nfl/news/priscos-week-15-nfl-picks-bills-bears-vikings-lions/",
+          "discoveredFrom": "https://www.cbssports.com/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.cbssports.com/nfl/news/priscos-week-15-nfl-picks-bills-bears-vikings-lions/",
+              "ms": 67,
+              "headers": {
+                "server": "ContentServer",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 8774,
+              "bodyChars": 9065,
+              "reason": "readable text",
+              "snippet": "ould help. The Green Bay motivation will be key after that horrible loss. Miami will hang around. Pick: Packers 34, Dolphins 27Indianapolis Colts (+1.5) at Tennessee TitansSunday, 1 p.m. on CBS (Stream on Paramount+)The Colts are playing consecutive road games"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.cbssports.com/nfl/news/priscos-week-15-nfl-picks-bills-bears-vikings-lions/",
+              "ms": 234,
+              "headers": {
+                "server": "ContentServer",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 8774,
+              "bodyChars": 9065,
+              "reason": "readable text",
+              "snippet": "ould help. The Green Bay motivation will be key after that horrible loss. Miami will hang around. Pick: Packers 34, Dolphins 27Indianapolis Colts (+1.5) at Tennessee TitansSunday, 1 p.m. on CBS (Stream on Paramount+)The Colts are playing consecutive road games"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 8774
+        }
+      ]
+    },
+    {
+      "domain": "foxsports.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 14146,
+      "targets": [
+        {
+          "label": "KC injuries",
+          "url": "https://www.foxsports.com/nfl/kansas-city-chiefs-team-injuries",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.foxsports.com/nfl/kansas-city-chiefs-team-injuries",
+              "ms": 412,
+              "headers": {
+                "x-cache": "MISS, MISS, HIT",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 3011,
+              "bodyChars": 3011,
+              "reason": "readable text",
+              "snippet": "us Sneed CBKnee Questionable 15 Bryson Eason DTIllness Questionable 15 Jeffrey Bassa LBAnkle Questionable 14 L'Jarius Sneed CBKnee Out 14 Omarr Norman-Lott DTKnee Out 13 Omarr Norman-Lott DTKnee Out 13 Jalen Royals WRAnkle Out 13 Trey Smith GAnkle Out 13 Joshu"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.foxsports.com/nfl/kansas-city-chiefs-team-injuries",
+              "ms": 523,
+              "headers": {
+                "x-cache": "MISS, MISS, HIT",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 3011,
+              "bodyChars": 3011,
+              "reason": "readable text",
+              "snippet": "us Sneed CBKnee Questionable 15 Bryson Eason DTIllness Questionable 15 Jeffrey Bassa LBAnkle Questionable 14 L'Jarius Sneed CBKnee Out 14 Omarr Norman-Lott DTKnee Out 13 Omarr Norman-Lott DTKnee Out 13 Jalen Royals WRAnkle Out 13 Trey Smith GAnkle Out 13 Joshu"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 3011
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.foxsports.com/stories/nfl/nfl-shakeout-week-15-captain-comeback-bo-nix-could-lead-broncos-super-ride",
+          "discoveredFrom": "https://www.foxsports.com/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.foxsports.com/stories/nfl/nfl-shakeout-week-15-captain-comeback-bo-nix-could-lead-broncos-super-ride",
+              "ms": 65,
+              "headers": {
+                "x-cache": "MISS, HIT, MISS",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 14146,
+              "bodyChars": 15138,
+              "reason": "readable text",
+              "snippet": "ceivers were basically non-factors (Jaylen Waddle and Courtland Sutton combined for four catches for 40 yards) or that the defense were getting bested by rookie quarterback Fernando Mendoza for three-plus quarters. Nix rallied and won. And no, he can’t explain"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.foxsports.com/stories/nfl/nfl-shakeout-week-15-captain-comeback-bo-nix-could-lead-broncos-super-ride",
+              "ms": 140,
+              "headers": {
+                "x-cache": "MISS, HIT, MISS",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 14146,
+              "bodyChars": 15138,
+              "reason": "readable text",
+              "snippet": "ceivers were basically non-factors (Jaylen Waddle and Courtland Sutton combined for four catches for 40 yards) or that the defense were getting bested by rookie quarterback Fernando Mendoza for three-plus quarters. Nix rallied and won. And no, he can’t explain"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 14146
+        }
+      ]
+    },
+    {
+      "domain": "nbcsports.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 3588,
+      "targets": [
+        {
+          "label": "player news",
+          "url": "https://www.nbcsports.com/fantasy/football/player-news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nbcsports.com/fantasy/football/player-news",
+              "ms": 444,
+              "headers": {
+                "server": "istio-envoy",
+                "x-amz-cf-id": "HAADripjdZ3PRpaiRYXiUA6Qxcr-FfkY2SyuwvYBaPAGA8222UY1Zg==",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 2076,
+              "bodyChars": 2076,
+              "reason": "readable text",
+              "snippet": "yer News MLB Player News Scores NFL Scores NBA Scores MLB Scores Login Favorites Sign up to follow your favorites on all your devices. Sign up Odds by WATCH LIVE: The Lions face the Vikings on Sunday Night Football. Watch on Peacock! NFL Player News NFL Home A"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nbcsports.com/fantasy/football/player-news",
+              "ms": 166,
+              "headers": {
+                "server": "istio-envoy",
+                "x-amz-cf-id": "xHEmv88gCpvHpZJKPN2RstyNfvcqmIh3g2YncOtx20vcrix3IETqZg==",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 2076,
+              "bodyChars": 2076,
+              "reason": "readable text",
+              "snippet": "yer News MLB Player News Scores NFL Scores NBA Scores MLB Scores Login Favorites Sign up to follow your favorites on all your devices. Sign up Odds by WATCH LIVE: The Lions face the Vikings on Sunday Night Football. Watch on Peacock! NFL Player News NFL Home A"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 2076
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-qb-tommy-devito-ribs-will-be-questionable-for-monday-night-at-chiefs",
+          "discoveredFrom": "https://www.nbcsports.com/nfl/profootballtalk",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-qb-tommy-devito-ribs-will-be-questionable-for-monday-night-at-chiefs",
+              "ms": 65,
+              "headers": {
+                "server": "istio-envoy",
+                "x-amz-cf-id": "HNcbeZRh4SCLNP1hcj7Hx0fYfpl6_rymTZTwmSAIhg_FsXRApWi8iA==",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 3588,
+              "bodyChars": 3588,
+              "reason": "readable text",
+              "snippet": "ard Mike Florio, Mike Florio, Pro Football Talk Rumor Mill PFT Video PFT PM PFT Live PFT Clips Corum, Rams eliminate Cowboys from postseason Jets beat Cardinals, but is Glenn on thin ice? Broncos ‘stole a win’ in late comeback vs. Raiders Other PFT Content Pat"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/patriots-qb-tommy-devito-ribs-will-be-questionable-for-monday-night-at-chiefs",
+              "ms": 121,
+              "headers": {
+                "server": "istio-envoy",
+                "x-amz-cf-id": "dfelRON0-6Hb-0ylA2U1-4hBhbpytZ-O66xZaDbb1l3EwtyDX4HNfQ==",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 3588,
+              "bodyChars": 3588,
+              "reason": "readable text",
+              "snippet": "ard Mike Florio, Mike Florio, Pro Football Talk Rumor Mill PFT Video PFT PM PFT Live PFT Clips Corum, Rams eliminate Cowboys from postseason Jets beat Cardinals, but is Glenn on thin ice? Broncos ‘stole a win’ in late comeback vs. Raiders Other PFT Content Pat"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 3588
+        }
+      ]
+    },
+    {
+      "domain": "sports.yahoo.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 17240,
+      "targets": [
+        {
+          "label": "KC injuries",
+          "url": "https://sports.yahoo.com/nfl/teams/kansas-city/injuries/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://sports.yahoo.com/nfl/teams/kansas-city/injuries/",
+              "ms": 583,
+              "headers": {
+                "server": "ATS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 1087,
+              "bodyChars": 1087,
+              "reason": "readable text",
+              "snippet": "erStatsInjuriesTransactionsTicketsAdvertisementAdvertisementKansas City Chiefs InjuriesPlayerPosStatusDateTyquan ThorntonWRInjured Reserve (Ankle)12/20Matt WaletzkoTInjured Reserve (Undisclosed)12/20Chris OladokunQBQuestionable (Undisclosed)12/20Ben VanSumeren"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://sports.yahoo.com/nfl/teams/kansas-city/injuries/",
+              "ms": 482,
+              "headers": {
+                "server": "ATS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 1087,
+              "bodyChars": 1087,
+              "reason": "readable text",
+              "snippet": "erStatsInjuriesTransactionsTicketsAdvertisementAdvertisementKansas City Chiefs InjuriesPlayerPosStatusDateTyquan ThorntonWRInjured Reserve (Ankle)12/20Matt WaletzkoTInjured Reserve (Undisclosed)12/20Chris OladokunQBQuestionable (Undisclosed)12/20Ben VanSumeren"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 1087
+        },
+        {
+          "label": "recent article",
+          "url": "https://sports.yahoo.com/nfl/article/2027-nfl-mock-draft-20-jets-get-aggressive-for-a-qb-but-its-not-arch-manning-who-is-a-top-3-pick-111138558.html",
+          "discoveredFrom": "https://sports.yahoo.com/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://sports.yahoo.com/nfl/article/2027-nfl-mock-draft-20-jets-get-aggressive-for-a-qb-but-its-not-arch-manning-who-is-a-top-3-pick-111138558.html",
+              "ms": 164,
+              "headers": {
+                "server": "ATS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 17240,
+              "bodyChars": 17240,
+              "reason": "readable text",
+              "snippet": "tab the über-talented Stewart, giving head coach Robert Saleh his new version of Nick Bosa to jump-start what has been the league's worst defense.AdvertisementAdvertisementAdvertisement5. New York Jets — Leonard Moore, CB, Notre DameLoaded already with skill p"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://sports.yahoo.com/nfl/article/2027-nfl-mock-draft-20-jets-get-aggressive-for-a-qb-but-its-not-arch-manning-who-is-a-top-3-pick-111138558.html",
+              "ms": 328,
+              "headers": {
+                "server": "ATS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 17253,
+              "bodyChars": 17253,
+              "reason": "readable text",
+              "snippet": " The Titans tab the über-talented Stewart, giving head coach Robert Saleh his new version of Nick Bosa to jump-start what has been the league's worst defense.AdvertisementAdvertisementAdvertisement5. New York Jets — Leonard Moore, CB, Notre DameLoaded already "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 17240
+        }
+      ]
+    },
+    {
+      "domain": "si.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 6351,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.si.com/nfl/mike-mccarthy-gave-steelers-reason-fire",
+          "discoveredFrom": "https://www.si.com/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.si.com/nfl/mike-mccarthy-gave-steelers-reason-fire",
+              "ms": 92,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "aBxS_aWveEPD-UQ5pxRXfIrQbU7WxngStQuqfdB8iXFctQbNE_0H3Q==",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 6351,
+              "bodyChars": 6371,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": "e McCarthy looks down at his play sheet like someone on a first date browses the wine menu, feigning expertise and wondering how the hell he’s going to pay for a wine that sounds like the quarterback from Ole Miss (the lady will have the Chambliss). Directly b"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.si.com/nfl/mike-mccarthy-gave-steelers-reason-fire",
+              "ms": 263,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "sEIFEqrwgSiRbzXITfMSQJtzFJsze6O8hGBlMlgAket2tz1c2jvi2g==",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 6351,
+              "bodyChars": 6371,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": "e McCarthy looks down at his play sheet like someone on a first date browses the wine menu, feigning expertise and wondering how the hell he’s going to pay for a wine that sounds like the quarterback from Ole Miss (the lady will have the Chambliss). Directly b"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 6351
+        }
+      ]
+    },
+    {
+      "domain": "nytimes.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 43,
+      "targets": [
+        {
+          "label": "Athletic article",
+          "url": "https://www.nytimes.com/athletic/7875919/2026/12/20/cfp-bracket-quarterfinals-schedule-bowls/",
+          "discoveredFrom": "https://www.nytimes.com/athletic/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.nytimes.com/athletic/7875919/2026/12/20/cfp-bracket-quarterfinals-schedule-bowls/",
+              "ms": 151,
+              "headers": {
+                "server": "DataDome",
+                "x-cache": "MISS",
+                "x-datadome": "protected",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 43,
+              "bodyChars": 43,
+              "reason": "HTTP 403 + challenge captcha-delivery\\.com|geo\\.captcha-deliv",
+              "snippet": "Please enable JS and disable any ad blocker"
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.nytimes.com/athletic/7875919/2026/12/20/cfp-bracket-quarterfinals-schedule-bowls/",
+              "ms": 186,
+              "headers": {
+                "server": "DataDome",
+                "x-cache": "MISS",
+                "x-datadome": "protected",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 43,
+              "bodyChars": 43,
+              "reason": "HTTP 403 + challenge captcha-delivery\\.com|geo\\.captcha-deliv",
+              "snippet": "Please enable JS and disable any ad blocker"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 43
+        }
+      ]
+    },
+    {
+      "domain": "theathletic.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 7285,
+      "targets": [
+        {
+          "label": "NFL hub (redirects to nytimes)",
+          "url": "https://theathletic.com/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nytimes.com/athletic/nfl/",
+              "ms": 525,
+              "headers": {
+                "server": "envoy",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 7285,
+              "bodyChars": 7285,
+              "reason": "readable text",
+              "snippet": ". 1 pick: All eyes on Chargers-Dolphins in Week 16Jaguars clinch AFC South as Quinn Ewers steps in to take down TexansSKIP ADVERTISEMENTAdvertisementDec 21, 2026Connections: Sports EditionGroup sports terms that share a common thread. A new puzzle is available"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nytimes.com/athletic/nfl/",
+              "ms": 574,
+              "headers": {
+                "server": "envoy",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 7286,
+              "bodyChars": 7286,
+              "reason": "readable text",
+              "snippet": ". 1 pick: All eyes on Chargers-Dolphins in Week 16Jaguars clinch AFC South as Quinn Ewers steps in to take down TexansSKIP ADVERTISEMENTAdvertisementDec 21, 2026Connections: Sports EditionGroup sports terms that share a common thread. A new puzzle is available"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 7285
+        }
+      ]
+    },
+    {
+      "domain": "bleacherreport.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 2819,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://bleacherreport.com/articles/25547659-new-mike-mccarthy-rumors-reveal-steelers-players-reaction-coaching-tie-ravens-rivalry-game",
+          "discoveredFrom": "https://bleacherreport.com/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://bleacherreport.com/articles/25547659-new-mike-mccarthy-rumors-reveal-steelers-players-reaction-coaching-tie-ravens-rivalry-game",
+              "ms": 96,
+              "headers": {
+                "x-cache": "MISS, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 2819,
+              "bodyChars": 2819,
+              "reason": "readable text",
+              "snippet": " the week, but on Sunday, the team felt like he played for a tie in overtime. \"We are not happy,\" one player told Schultz. TOP NEWSMcCarthy Denies Going for TieBleacher Report2hTomlin Calls Out Steelers 🗣️Bleacher Report2hWatt Avoids McCarthy Comments 😲Bleac"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://bleacherreport.com/articles/25547659-new-mike-mccarthy-rumors-reveal-steelers-players-reaction-coaching-tie-ravens-rivalry-game",
+              "ms": 149,
+              "headers": {
+                "x-cache": "MISS, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 2819,
+              "bodyChars": 2819,
+              "reason": "readable text",
+              "snippet": " the week, but on Sunday, the team felt like he played for a tie in overtime. \"We are not happy,\" one player told Schultz. TOP NEWSMcCarthy Denies Going for TieBleacher Report2hTomlin Calls Out Steelers 🗣️Bleacher Report2hWatt Avoids McCarthy Comments 😲Bleac"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 2819
+        }
+      ]
+    },
+    {
+      "domain": "usatoday.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 147,
+      "targets": [
+        {
+          "label": "recent article (hub)",
+          "url": "https://www.usatoday.com/sports/nfl/",
+          "discoveredFrom": "https://www.usatoday.com/sports/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 402,
+              "finalUrl": "https://www.usatoday.com/sports/nfl/",
+              "ms": 94,
+              "headers": {
+                "x-cache": "MISS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 147,
+              "bodyChars": 147,
+              "reason": "[hub page, no article link found] HTTP 402 bot-defense",
+              "snippet": "Access RestrictedWe're unable to allow access to this page at this time.If you believe this is an error, please try again later or contact support."
+            },
+            {
+              "httpStatus": 402,
+              "finalUrl": "https://www.usatoday.com/sports/nfl/",
+              "ms": 71,
+              "headers": {
+                "x-cache": "MISS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 147,
+              "bodyChars": 147,
+              "reason": "[hub page] HTTP 402 bot-defense",
+              "snippet": "Access RestrictedWe're unable to allow access to this page at this time.If you believe this is an error, please try again later or contact support."
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 147
+        }
+      ]
+    },
+    {
+      "domain": "apnews.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "recent article (hub)",
+          "url": "https://apnews.com/hub/nfl",
+          "discoveredFrom": "https://apnews.com/hub/nfl",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://apnews.com/hub/nfl",
+              "ms": 128,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400a0aa4eab64-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "[hub page, no article link found] HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://apnews.com/hub/nfl",
+              "ms": 89,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400ba3ac4ab84-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "[hub page] HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "reuters.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 43,
+      "targets": [
+        {
+          "label": "recent article (hub)",
+          "url": "https://www.reuters.com/sports/",
+          "discoveredFrom": "https://www.reuters.com/sports/",
+          "attempts": [
+            {
+              "httpStatus": 401,
+              "finalUrl": "https://www.reuters.com/sports/",
+              "ms": 198,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "LambdaGeneratedResponse from cloudfront",
+                "x-datadome": "protected",
+                "x-amz-cf-id": "ZRhjs5ENsCW-kUtfQzcwlgaEOLHV603AzuWKyxpzUmXXd6aOCx5YhA==",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 43,
+              "bodyChars": 43,
+              "reason": "[hub page, no article link found] HTTP 401 bot-defense (DataDome)",
+              "snippet": "Please enable JS and disable any ad blocker"
+            },
+            {
+              "httpStatus": 401,
+              "finalUrl": "https://www.reuters.com/sports/",
+              "ms": 114,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "LambdaGeneratedResponse from cloudfront",
+                "x-datadome": "protected",
+                "x-amz-cf-id": "_ejQ4cVCRp12tq5lIoTx3b4i4vKaumkG1lpwDiGCaOtVxxUF9t1lTQ==",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 43,
+              "bodyChars": 43,
+              "reason": "[hub page] HTTP 401 bot-defense (DataDome)",
+              "snippet": "Please enable JS and disable any ad blocker"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 43
+        }
+      ]
+    },
+    {
+      "domain": "nfl.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 50719,
+      "targets": [
+        {
+          "label": "injury report",
+          "url": "https://www.nfl.com/injuries/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nfl.com/injuries/",
+              "ms": 110,
+              "headers": {
+                "server": "istio-envoy",
+                "x-cache": "MISS, HIT, HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 23997,
+              "bodyChars": 24018,
+              "reason": "readable text",
+              "snippet": "Not Participate In PracticeOutBillsPlayerPositionInjuriesPractice StatusGame Status Terrel Bernard DTDid Not Participate In Practice Greg Gaines DTFull Participation in Practice Keleki Latu TEThumbDid Not Participate In PracticeOut DJ Moore WRLimited Participa"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nfl.com/injuries/",
+              "ms": 126,
+              "headers": {
+                "server": "istio-envoy",
+                "x-cache": "MISS, HIT, HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 23997,
+              "bodyChars": 24018,
+              "reason": "readable text",
+              "snippet": "Not Participate In PracticeOutBillsPlayerPositionInjuriesPractice StatusGame Status Terrel Bernard DTDid Not Participate In Practice Greg Gaines DTFull Participation in Practice Keleki Latu TEThumbDid Not Participate In PracticeOut DJ Moore WRLimited Participa"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 23997
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.nfl.com/news/2026-nfl-season-week-15-what-we-learned-from-sunday-s-games",
+          "discoveredFrom": "https://www.nfl.com/news/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nfl.com/news/2026-nfl-season-week-15-what-we-learned-from-sunday-s-games",
+              "ms": 89,
+              "headers": {
+                "server": "istio-envoy",
+                "x-cache": "MISS, HIT, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 50719,
+              "bodyChars": 50719,
+              "reason": "readable text",
+              "snippet": "rds. Jaylen Wright was right behind him with only 36 yards on 11 carries. With Willis and Co. shut down for 161 total yards, their worst output of the season, Miami’s defense eventually gave way to a superior offense. It was quite a dud for a club that’s shown"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nfl.com/news/2026-nfl-season-week-15-what-we-learned-from-sunday-s-games",
+              "ms": 131,
+              "headers": {
+                "server": "istio-envoy",
+                "x-cache": "MISS, HIT, MISS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 50719,
+              "bodyChars": 50719,
+              "reason": "readable text",
+              "snippet": "rds. Jaylen Wright was right behind him with only 36 yards on 11 carries. With Willis and Co. shut down for 161 total yards, their worst output of the season, Miami’s defense eventually gave way to a superior offense. It was quite a dud for a club that’s shown"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 50719
+        }
+      ]
+    },
+    {
+      "domain": "nba.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 10496,
+      "targets": [
+        {
+          "label": "today's lineups",
+          "url": "https://www.nba.com/players/todays-lineups",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nba.com/players/todays-lineups",
+              "ms": 225,
+              "headers": {
+                "x-akamai-transformed": "0 199295 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 106,
+              "bodyChars": 106,
+              "reason": "only 106 chars of text",
+              "snippet": "All-StarChristmasLeague PassTeamsNBA Pick'Em HomePick'Em Tournament ChallengeProjected NBA Daily Lineups -"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nba.com/players/todays-lineups",
+              "ms": 219,
+              "headers": {
+                "x-akamai-transformed": "0 199295 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 106,
+              "bodyChars": 106,
+              "reason": "only 106 chars of text",
+              "snippet": "All-StarChristmasLeague PassTeamsNBA Pick'Em HomePick'Em Tournament ChallengeProjected NBA Daily Lineups -"
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 106
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.nba.com/news/local-viewing-options",
+          "discoveredFrom": "https://www.nba.com/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nba.com/news/local-viewing-options",
+              "ms": 151,
+              "headers": {
+                "x-akamai-transformed": "0 396928 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 10496,
+              "bodyChars": 10587,
+              "reason": "readable text",
+              "snippet": "Streaming: NBC Sports Boston add-on to Peacock ➡️ Click here for the full schedule Brooklyn Nets RSN/Cable: YES Network Streaming: YES Network on DAZN ➡️ Click here for the full schedule Charlotte Hornets OTA: TV 64 (WAXN) and Channel 9 (WSOC). By market: Char"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nba.com/news/local-viewing-options",
+              "ms": 284,
+              "headers": {
+                "x-akamai-transformed": "0 396928 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 10496,
+              "bodyChars": 10587,
+              "reason": "readable text",
+              "snippet": "Streaming: NBC Sports Boston add-on to Peacock ➡️ Click here for the full schedule Brooklyn Nets RSN/Cable: YES Network Streaming: YES Network on DAZN ➡️ Click here for the full schedule Charlotte Hornets OTA: TV 64 (WAXN) and Channel 9 (WSOC). By market: Char"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 10496
+        }
+      ]
+    },
+    {
+      "domain": "mlb.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 8215,
+      "targets": [
+        {
+          "label": "injury report",
+          "url": "https://www.mlb.com/injury-report",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.mlb.com/injury-report",
+              "ms": 223,
+              "headers": {
+                "x-cache": "HIT, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 6526,
+              "bodyChars": 6526,
+              "reason": "readable text",
+              "snippet": "pitching elbowLingering calf injury keeps Judge off ALDS rosterHere's why Judge wasn't on the field for intros before Game 1MoreAL CentralGuardiansHolderman sidelined for postseason due to upcoming right wrist surgeryHolderman exits Triple-A rehab outing due t"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.mlb.com/injury-report",
+              "ms": 219,
+              "headers": {
+                "x-cache": "HIT, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 6526,
+              "bodyChars": 6526,
+              "reason": "readable text",
+              "snippet": "pitching elbowLingering calf injury keeps Judge off ALDS rosterHere's why Judge wasn't on the field for intros before Game 1MoreAL CentralGuardiansHolderman sidelined for postseason due to upcoming right wrist surgeryHolderman exits Triple-A rehab outing due t"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 6526
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.mlb.com/news/top-playoff-performers-on-2027-mlb-hall-of-fame-ballot",
+          "discoveredFrom": "https://www.mlb.com/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.mlb.com/news/top-playoff-performers-on-2027-mlb-hall-of-fame-ballot",
+              "ms": 54,
+              "headers": {
+                "x-cache": "MISS, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 8215,
+              "bodyChars": 8215,
+              "reason": "readable text",
+              "snippet": "ies, becoming just the fourth player (fifth instance) with a three-homer game in the long history of the Fall Classic. Sandoval carried over his hot hitting into 2014, batting .400 with a 1.028 OPS in the NLCS and .429 with a 1.002 OPS in the ’14 World Series."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.mlb.com/news/top-playoff-performers-on-2027-mlb-hall-of-fame-ballot",
+              "ms": 170,
+              "headers": {
+                "x-cache": "HIT, HIT",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 8215,
+              "bodyChars": 8215,
+              "reason": "readable text",
+              "snippet": "ies, becoming just the fourth player (fifth instance) with a three-homer game in the long history of the Fall Classic. Sandoval carried over his hot hitting into 2014, batting .400 with a 1.028 OPS in the NLCS and .429 with a 1.002 OPS in the ’14 World Series."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 8215
+        }
+      ]
+    },
+    {
+      "domain": "nhl.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 4489,
+      "targets": [
+        {
+          "label": "standings",
+          "url": "https://www.nhl.com/standings",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nhl.com/standings",
+              "ms": 246,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400bb9dd87232-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 20,
+              "bodyChars": 20,
+              "reason": "only 20 chars of text",
+              "snippet": "Skip to Main Content"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nhl.com/standings",
+              "ms": 157,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400d5782eac34-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 20,
+              "bodyChars": 20,
+              "reason": "only 20 chars of text",
+              "snippet": "Skip to Main Content"
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 20
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.nhl.com/news/new-york-rangers-new-york-islanders-game-recap-december-20-2026",
+          "discoveredFrom": "https://www.nhl.com/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nhl.com/news/new-york-rangers-new-york-islanders-game-recap-december-20-2026",
+              "ms": 46,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400d79974ac34-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 4489,
+              "bodyChars": 4299,
+              "reason": "readable text",
+              "snippet": "lexis Lafreniere would tie it 3-3 at 18:15 with Dylan Garand pulled for the extra attacker. J.T. Miller's initial shot hit Will Cuylle and deflected into the crease, where Lafreniere tapped it into an open net for his second goal of the game. However, Matthew "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nhl.com/news/new-york-rangers-new-york-islanders-game-recap-december-20-2026",
+              "ms": 185,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400f1bffeab51-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 4489,
+              "bodyChars": 4299,
+              "reason": "readable text",
+              "snippet": "lexis Lafreniere would tie it 3-3 at 18:15 with Dylan Garand pulled for the extra attacker. J.T. Miller's initial shot hit Will Cuylle and deflected into the crease, where Lafreniere tapped it into an open net for his second goal of the game. However, Matthew "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 4489
+        }
+      ]
+    },
+    {
+      "domain": "premierleague.com",
+      "status": "JS_SHELL",
+      "rateLimited": false,
+      "usefulChars": 60,
+      "targets": [
+        {
+          "label": "table",
+          "url": "https://www.premierleague.com/en/tables",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.premierleague.com/en/tables/premier-league",
+              "ms": 497,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "QTRzWX4VyXw9B4cqWj3hisLwWwqtmxNZOKgbyjZBEFE_jZa7oxwO1A==",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.premierleague.com/en/tables/premier-league",
+              "ms": 234,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "KPL-4DbWseTEs7nKUYBhwH9fmYrzrV5L2b3I9_oFmKSlOVLoSFfkEA==",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text",
+              "snippet": ""
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 0
+        },
+        {
+          "label": "recent article (hub)",
+          "url": "https://www.premierleague.com/en/news",
+          "discoveredFrom": "https://www.premierleague.com/en/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.premierleague.com/en/news",
+              "ms": 176,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "hKq7AMr-O57oNl21b5Vh_89Vu6PgRUFiEtC_WrBLgfzLDcUB9c1Snw==",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 60,
+              "bodyChars": 60,
+              "reason": "[hub page, no article link found] only 60 chars of text",
+              "snippet": "Latest News & Features From The Clubs Fixtures Match Reports"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.premierleague.com/en/news",
+              "ms": 193,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "K65RqrFoMj-ZehCt2poHr_KcmGaSK8xLTtl2ncJo06KRk-Pav23HtA==",
+                "content-type": "text/html;charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 60,
+              "bodyChars": 60,
+              "reason": "[hub page] only 60 chars of text",
+              "snippet": "Latest News & Features From The Clubs Fixtures Match Reports"
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 60
+        }
+      ]
+    },
+    {
+      "domain": "bbc.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 5506,
+      "targets": [
+        {
+          "label": "PL table",
+          "url": "https://www.bbc.com/sport/football/premier-league/table",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.bbc.com/sport/football/premier-league/table",
+              "ms": 174,
+              "headers": {
+                "server": "BBC-GTM",
+                "x-cache": "HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 2212,
+              "bodyChars": 2212,
+              "reason": "readable text",
+              "snippet": "lbion1693432112130Result LossResult LossResult DrawResult DrawResult WinResult Win4Liverpool168532316729Result WinResult DrawResult WinResult LossResult DrawResult Win5Leeds United1676322121027Result WinResult WinResult LossResult WinResult DrawResult Win6Bren"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.bbc.com/sport/football/premier-league/table",
+              "ms": 126,
+              "headers": {
+                "server": "BBC-GTM",
+                "x-cache": "HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 2212,
+              "bodyChars": 2212,
+              "reason": "readable text",
+              "snippet": "lbion1693432112130Result LossResult LossResult DrawResult DrawResult WinResult Win4Liverpool168532316729Result WinResult DrawResult WinResult LossResult DrawResult Win5Leeds United1676322121027Result WinResult WinResult LossResult WinResult DrawResult Win6Bren"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 2212
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.bbc.com/sport/football/articles/cx8dvz2yeprdo",
+          "discoveredFrom": "https://www.bbc.com/sport/football",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.bbc.com/sport/football/articles/cx8dvz2yeprdo",
+              "ms": 31,
+              "headers": {
+                "server": "BBC-GTM",
+                "x-cache": "HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 5506,
+              "bodyChars": 5506,
+              "reason": "readable text",
+              "snippet": "g pair Julio Enciso and Abdoul Ouattara. Fans chanted against former Wolves and Bournemouth manager O'Neil during Sunday's loss at Brighton, but the 43-year-old insisted afterwards that he could turn their fortunes around.\"Of course you don't want the fans to "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.bbc.com/sport/football/articles/cx8dvz2yeprdo",
+              "ms": 345,
+              "headers": {
+                "server": "BBC-GTM",
+                "x-cache": "HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 5506,
+              "bodyChars": 5506,
+              "reason": "readable text",
+              "snippet": "g pair Julio Enciso and Abdoul Ouattara. Fans chanted against former Wolves and Bournemouth manager O'Neil during Sunday's loss at Brighton, but the 43-year-old insisted afterwards that he could turn their fortunes around.\"Of course you don't want the fans to "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 5506
+        }
+      ]
+    },
+    {
+      "domain": "skysports.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 4228,
+      "targets": [
+        {
+          "label": "PL table",
+          "url": "https://www.skysports.com/premier-league-table",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.skysports.com/premier-league-table",
+              "ms": 190,
+              "headers": {
+                "x-akamai-transformed": "0 - 0 -",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 1015,
+              "bodyChars": 1094,
+              "reason": "readable text",
+              "snippet": "ainst Goal Difference Points 1 Arsenal 16 11 4 1 28 14 +14 37 2 Manchester City 16 9 4 3 32 21 +11 31 3 Brighton and Hove Albion 16 9 3 4 32 11 +21 30 4 Liverpool 16 8 5 3 23 16 +7 29 5 Leeds United 16 7 6 3 22 12 +10 27 6 Brentford 16 6 7 3 29 17 +12 25 7 New"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.skysports.com/premier-league-table",
+              "ms": 399,
+              "headers": {
+                "x-akamai-transformed": "0 - 0 -",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 1015,
+              "bodyChars": 1094,
+              "reason": "readable text",
+              "snippet": "ainst Goal Difference Points 1 Arsenal 16 11 4 1 28 14 +14 37 2 Manchester City 16 9 4 3 32 21 +11 31 3 Brighton and Hove Albion 16 9 3 4 32 11 +21 30 4 Liverpool 16 8 5 3 23 16 +7 29 5 Leeds United 16 7 6 3 22 12 +10 27 6 Brentford 16 6 7 3 29 17 +12 25 7 New"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 1015
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.skysports.com/football/news/11095/13078979/now-sports-membership-q-a-how-do-i-stream-sky-sports-is-it-instant-is-there-a-contract",
+          "discoveredFrom": "https://www.skysports.com/football/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.skysports.com/football/news/13078979/now-sports-membership-q-a-how-do-i-stream-sky-sports-is-it-instant-is-there-a-contract",
+              "ms": 965,
+              "headers": {
+                "x-akamai-transformed": "0 - 0 -",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 4228,
+              "bodyChars": 4307,
+              "reason": "readable text",
+              "snippet": "time! Month memberships also let customers choose whether they want all the action on Sky Sports, just access to football, or all sports except football. The latest prices for each membership option can be found here. Sounds great! What channels do I get?Membe"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.skysports.com/football/news/13078979/now-sports-membership-q-a-how-do-i-stream-sky-sports-is-it-instant-is-there-a-contract",
+              "ms": 387,
+              "headers": {
+                "x-akamai-transformed": "0 - 0 -",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 4228,
+              "bodyChars": 4307,
+              "reason": "readable text",
+              "snippet": "time! Month memberships also let customers choose whether they want all the action on Sky Sports, just access to football, or all sports except football. The latest prices for each membership option can be found here. Sounds great! What channels do I get?Membe"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 4228
+        }
+      ]
+    },
+    {
+      "domain": "rotowire.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 7662,
+      "targets": [
+        {
+          "label": "NFL injury report",
+          "url": "https://www.rotowire.com/football/injury-report.php",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.rotowire.com/football/injury-report.php",
+              "ms": 824,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400f30cc0ac5e-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 218,
+              "bodyChars": 218,
+              "reason": "only 218 chars of text",
+              "snippet": "By Team ALL BAL BUF CIN CLE DEN HOU IND JAX KC LAC LV MIA NE NYJ PIT TEN AFC ARI ATL CAR CHI DAL DET GB LAR MIN NO NYG PHI SEA SF TB WAS NFC By Position ALL QB RB WR TE K DE DT LB CB S OT C OG Loading NFL Injury Report"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.rotowire.com/football/injury-report.php",
+              "ms": 229,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4010f7e691117-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 218,
+              "bodyChars": 218,
+              "reason": "only 218 chars of text",
+              "snippet": "By Team ALL BAL BUF CIN CLE DEN HOU IND JAX KC LAC LV MIA NE NYJ PIT TEN AFC ARI ATL CAR CHI DAL DET GB LAR MIN NO NYG PHI SEA SF TB WAS NFC By Position ALL QB RB WR TE K DE DT LB CB S OT C OG Loading NFL Injury Report"
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 218
+        },
+        {
+          "label": "NBA lineups",
+          "url": "https://www.rotowire.com/basketball/nba-lineups.php",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.rotowire.com/basketball/nba-lineups.php",
+              "ms": 285,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40111b8c1ebb9-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 7662,
+              "bodyChars": 7662,
+              "reason": "readable text",
+              "snippet": " MAY NOT PLAY F J. Smith Ques C S. Adams Out Confirmed Lineup PG I. Quickley SG Jamal Shead SF RJ Barrett PF Allen Graves C C. Murray-Boyles MAY NOT PLAY F S. Barnes Out C T. Jackson-Davis Out F K. Leonard Out C J. Poeltl Out Referees: Tony Brothers, Jonathan "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.rotowire.com/basketball/nba-lineups.php",
+              "ms": 127,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4012c1c6328d1-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 7662,
+              "bodyChars": 7662,
+              "reason": "readable text",
+              "snippet": " MAY NOT PLAY F J. Smith Ques C S. Adams Out Confirmed Lineup PG I. Quickley SG Jamal Shead SF RJ Barrett PF Allen Graves C C. Murray-Boyles MAY NOT PLAY F S. Barnes Out C T. Jackson-Davis Out F K. Leonard Out C J. Poeltl Out Referees: Tony Brothers, Jonathan "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 7662
+        }
+      ]
+    },
+    {
+      "domain": "fantasypros.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 9812,
+      "targets": [
+        {
+          "label": "QB stats",
+          "url": "https://www.fantasypros.com/nfl/stats/qb.php",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fantasypros.com/nfl/stats/qb.php",
+              "ms": 173,
+              "headers": {
+                "server": "Apache/2.4.52 (Ubuntu)",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "xEXJ0ULTV_Clw6rrtVLFaYZVqwojz4Ph6_xr67rFS6UYsfgJ9j53yQ==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 329,
+              "bodyChars": 329,
+              "reason": "only 329 chars of text",
+              "snippet": "nt Fantasy points use standard scoring. View Fantasy Points scoring settings. Get custom advice for your team Do Not Sell Are you looking to contact Customer Support about a subscription or account related question?YesNo, I'm a California resident looking for "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fantasypros.com/nfl/stats/qb.php",
+              "ms": 125,
+              "headers": {
+                "server": "Apache/2.4.52 (Ubuntu)",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "umEHeN5VYhERU0nPKelFyZCDkEhIufrDTDbFBztkJxZly_l87K8ElA==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 329,
+              "bodyChars": 329,
+              "reason": "only 329 chars of text",
+              "snippet": "nt Fantasy points use standard scoring. View Fantasy Points scoring settings. Get custom advice for your team Do Not Sell Are you looking to contact Customer Support about a subscription or account related question?YesNo, I'm a California resident looking for "
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 329
+        },
+        {
+          "label": "NFL injury news",
+          "url": "https://www.fantasypros.com/nfl/injury-news.php",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fantasypros.com/nfl/injury-news.php",
+              "ms": 35,
+              "headers": {
+                "server": "Apache/2.4.52 (Ubuntu)",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "4D_tcBMksvPHLW7yVyRhP0FWARXR50py8g4rmOI4G87sUIE8AGdmcQ==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 9812,
+              "bodyChars": 10035,
+              "reason": "readable text",
+              "snippet": "n consider Tate questionable for Week 16 against the Raiders and should consider adding Elic Ayomanor off waivers this week. RB - ATL» Rankings» Stats» More News Bijan Robinson (knee) questionable to returnSun, Dec 20th 3:48pm EST By Chris SchommerBijan Robins"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fantasypros.com/nfl/injury-news.php",
+              "ms": 113,
+              "headers": {
+                "server": "Apache/2.4.52 (Ubuntu)",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "l4irYVXqeFpiQu84Y8j4j8suTfbEzRF0wxTC1ZHd61LCg5UfMdbP2g==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 9812,
+              "bodyChars": 10035,
+              "reason": "readable text",
+              "snippet": "n consider Tate questionable for Week 16 against the Raiders and should consider adding Elic Ayomanor off waivers this week. RB - ATL» Rankings» Stats» More News Bijan Robinson (knee) questionable to returnSun, Dec 20th 3:48pm EST By Chris SchommerBijan Robins"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 9812
+        },
+        {
+          "label": "player news item",
+          "url": "https://www.fantasypros.com/nfl/news/628080/harold-fannin-jr-goes-114-yards-win.php",
+          "discoveredFrom": "https://www.fantasypros.com/nfl/news/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fantasypros.com/nfl/news/628080/harold-fannin-jr-goes-114-yards-win.php",
+              "ms": 26,
+              "headers": {
+                "server": "Apache/2.4.52 (Ubuntu)",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "xd4OBSBHC2EiivF9LSYU9lzuDUYkhejQjo3tzlkFsEb_1V282Yytag==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 1474,
+              "bodyChars": 1697,
+              "reason": "readable text",
+              "snippet": "on Sunday. Fantasy Impact:The talented tight end operated as a primary safety valve for Shedeur Sanders, a role that has benefited him before and is benefiting him again. He's a rock-solid TE1 with Sanders at QB. Category: Game Recaps | More Harold Fannin Jr.:"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fantasypros.com/nfl/news/628080/harold-fannin-jr-goes-114-yards-win.php",
+              "ms": 127,
+              "headers": {
+                "server": "Apache/2.4.52 (Ubuntu)",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "1lh9xqbiLvKRIgmL_NxXxMg5f4nhXovrpxEORlvzi7-acCmz4zgnAw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 1474,
+              "bodyChars": 1697,
+              "reason": "readable text",
+              "snippet": "on Sunday. Fantasy Impact:The talented tight end operated as a primary safety valve for Shedeur Sanders, a role that has benefited him before and is benefiting him again. He's a rock-solid TE1 with Sanders at QB. Category: Game Recaps | More Harold Fannin Jr.:"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 1474
+        }
+      ]
+    },
+    {
+      "domain": "pro-football-reference.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "KC 2026",
+          "url": "https://www.pro-football-reference.com/teams/kan/2026.htm",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.pro-football-reference.com/teams/kan/2026.htm",
+              "ms": 165,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400f2ea57a7c5-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.pro-football-reference.com/teams/kan/2026.htm",
+              "ms": 109,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4010cbce8988f-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        },
+        {
+          "label": "2026 season",
+          "url": "https://www.pro-football-reference.com/years/2026/",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.pro-football-reference.com/years/2026/",
+              "ms": 80,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4010d4d07fadd-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.pro-football-reference.com/years/2026/",
+              "ms": 92,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40126ee603823-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "basketball-reference.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 35509,
+      "targets": [
+        {
+          "label": "LAL 2026-27",
+          "url": "https://www.basketball-reference.com/teams/LAL/2027.html",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.basketball-reference.com/teams/LAL/2027.html",
+              "ms": 210,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400f7fa50ab64-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 9690,
+              "bodyChars": 16438,
+              "reason": "readable text",
+              "snippet": " 31 @ NOP 35. Jan 2 @ CHI 36. Jan 3 @ TOR 37. Jan 5 @ WAS 38. Jan 7 vs. BOS 39. Jan 8 vs. DET 40. Jan 11 @ LAC 41. Jan 13 @ POR 42. Jan 14 vs. ORL 43. Jan 17 vs. MIL 44. Jan 19 @ SAC 45. Jan 21 @ GSW 46. Jan 22 vs. SAC 47. Jan 24 vs. WAS 48. Jan 26 vs. OKC 49."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.basketball-reference.com/teams/LAL/2027.html",
+              "ms": 152,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40112afb0164a-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 9690,
+              "bodyChars": 16438,
+              "reason": "readable text",
+              "snippet": " 31 @ NOP 35. Jan 2 @ CHI 36. Jan 3 @ TOR 37. Jan 5 @ WAS 38. Jan 7 vs. BOS 39. Jan 8 vs. DET 40. Jan 11 @ LAC 41. Jan 13 @ POR 42. Jan 14 vs. ORL 43. Jan 17 vs. MIL 44. Jan 19 @ SAC 45. Jan 21 @ GSW 46. Jan 22 vs. SAC 47. Jan 24 vs. WAS 48. Jan 26 vs. OKC 49."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 9690
+        },
+        {
+          "label": "NBA 2026-27",
+          "url": "https://www.basketball-reference.com/leagues/NBA_2027.html",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.basketball-reference.com/leagues/NBA_2027.html",
+              "ms": 61,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40113598d164a-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 35509,
+              "bodyChars": 42065,
+              "reason": "readable text",
+              "snippet": "nder27240.042.391.3.46311.632.8.35230.758.4.52616.921.7.77712.032.844.923.27.94.812.119.1113.0 19Toronto Raptors27240.940.988.8.46011.132.9.33929.756.0.53119.225.8.74313.227.740.928.09.14.413.424.0112.0 20Philadelphia 76ers28240.039.986.7.46011.333.4.33928.553"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.basketball-reference.com/leagues/NBA_2027.html",
+              "ms": 131,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4012d7b72fadd-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 35509,
+              "bodyChars": 42065,
+              "reason": "readable text",
+              "snippet": "nder27240.042.391.3.46311.632.8.35230.758.4.52616.921.7.77712.032.844.923.27.94.812.119.1113.0 19Toronto Raptors27240.940.988.8.46011.132.9.33929.756.0.53119.225.8.74313.227.740.928.09.14.413.424.0112.0 20Philadelphia 76ers28240.039.986.7.46011.333.4.33928.553"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 35509
+        }
+      ]
+    },
+    {
+      "domain": "baseball-reference.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 17997,
+      "targets": [
+        {
+          "label": "NYY 2026",
+          "url": "https://www.baseball-reference.com/teams/NYY/2026.shtml",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.baseball-reference.com/teams/NYY/2026.shtml",
+              "ms": 437,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d400fccfe27c8c-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 17997,
+              "bodyChars": 26563,
+              "reason": "readable text",
+              "snippet": "1-27) lost to TOR, 5-8 69. Jun 13, NYY (42-27) beat TOR, 3-1 70. Jun 14, NYY (43-27) beat TOR, 8-3 71. Jun 16, NYY (44-27) beat CHW, 12-2 72. Jun 17, NYY (45-27) beat CHW, 10-5 73. Jun 18, NYY (45-28) lost to CHW, 1-5 74. Jun 19, NYY (46-28) beat CIN, 5-0 75. "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.baseball-reference.com/teams/NYY/2026.shtml",
+              "ms": 156,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40118dd141185-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 17997,
+              "bodyChars": 26563,
+              "reason": "readable text",
+              "snippet": "1-27) lost to TOR, 5-8 69. Jun 13, NYY (42-27) beat TOR, 3-1 70. Jun 14, NYY (43-27) beat TOR, 8-3 71. Jun 16, NYY (44-27) beat CHW, 12-2 72. Jun 17, NYY (45-27) beat CHW, 10-5 73. Jun 18, NYY (45-28) lost to CHW, 1-5 74. Jun 19, NYY (46-28) beat CIN, 5-0 75. "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 17997
+        }
+      ]
+    },
+    {
+      "domain": "hockey-reference.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 14147,
+      "targets": [
+        {
+          "label": "TOR 2026-27",
+          "url": "https://www.hockey-reference.com/teams/TOR/2027.html",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.hockey-reference.com/teams/TOR/2027.html",
+              "ms": 125,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4011a1e24178c-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 14147,
+              "bodyChars": 19865,
+              "reason": "readable text",
+              "snippet": " Thursday (Oct. 22) and is week-to-week. Chris TanevFri, Nov 27, 2026Lower BodyThe Maple Leafs reported on Saturday (Dec. 19) that Tanev is listed as day to day due to a lower body injury. William VilleneuveTue, Sep 29, 2026KneeThe Toronto Maple Leafs placed D"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.hockey-reference.com/teams/TOR/2027.html",
+              "ms": 137,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401363b1396b9-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 14147,
+              "bodyChars": 19865,
+              "reason": "readable text",
+              "snippet": " Thursday (Oct. 22) and is week-to-week. Chris TanevFri, Nov 27, 2026Lower BodyThe Maple Leafs reported on Saturday (Dec. 19) that Tanev is listed as day to day due to a lower body injury. William VilleneuveTue, Sep 29, 2026KneeThe Toronto Maple Leafs placed D"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 14147
+        }
+      ]
+    },
+    {
+      "domain": "fbref.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "PL stats",
+          "url": "https://fbref.com/en/comps/9/Premier-League-Stats",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://fbref.com/en/comps/9/Premier-League-Stats",
+              "ms": 90,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4011e3cc7eab6-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://fbref.com/en/comps/9/Premier-League-Stats",
+              "ms": 90,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40137ecffc109-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "teamrankings.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 8651,
+      "targets": [
+        {
+          "label": "NFL PPG",
+          "url": "https://www.teamrankings.com/nfl/stat/points-per-game",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.teamrankings.com/nfl/stat/points-per-game",
+              "ms": 391,
+              "headers": {
+                "server": "Apache",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "nuocezbBOjbvvK4NmRlWzRNVYyWmp3rUIFeJ0kJfvs3XAbwkN09Fyw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 8651,
+              "bodyChars": 10240,
+              "reason": "readable text",
+              "snippet": "me Fourth Downs per Game Fourth Down Conversions per Game Average Time of Possession (Excluding OT) Time of Possession Percentage (Excluding OT) Seconds per Play First Downs per Play Third Down Conversion Percentage Fourth Down Conversion Percentage Punts per "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.teamrankings.com/nfl/stat/points-per-game",
+              "ms": 295,
+              "headers": {
+                "server": "Apache",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "94icsdJ8CZlgZPaPa1QNWMuG-wmzM69gbNy4mPuQCqGdx8q9r55yzw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 8651,
+              "bodyChars": 10240,
+              "reason": "readable text",
+              "snippet": "me Fourth Downs per Game Fourth Down Conversions per Game Average Time of Possession (Excluding OT) Time of Possession Percentage (Excluding OT) Seconds per Play First Downs per Play Third Down Conversion Percentage Fourth Down Conversion Percentage Punts per "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 8651
+        },
+        {
+          "label": "ATS trends",
+          "url": "https://www.teamrankings.com/nfl/trends/ats_trends/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.teamrankings.com/nfl/trends/ats_trends/",
+              "ms": 51,
+              "headers": {
+                "server": "Apache",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "lRJcuODJMRadH3IfIu-pz-yGQoMxLs8yhB-FIYHBhKlcVZrU6bMQRA==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 1361,
+              "bodyChars": 2963,
+              "reason": "readable text",
+              "snippet": " in losses) ATS +/-: The average amount of points that the team covers the spread by Range: Show: Situation: Team ATS Record Cover % MOV ATS +/- San Francisco 11-3-0 78.6% 10.6 +6.0 Buffalo 10-3-1 76.9% 8.2 +3.1 Cleveland 9-5-0 64.3% -0.9 +1.8 Denver 9-5-0 64."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.teamrankings.com/nfl/trends/ats_trends/",
+              "ms": 606,
+              "headers": {
+                "server": "Apache",
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "muONQ4_Ej2xdCbLPcYnwxX7tCyWqERdaa8lvcrw8_zsdMBsTDb8Jvw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 1361,
+              "bodyChars": 2963,
+              "reason": "readable text",
+              "snippet": " in losses) ATS +/-: The average amount of points that the team covers the spread by Range: Show: Situation: Team ATS Record Cover % MOV ATS +/- San Francisco 11-3-0 78.6% 10.6 +6.0 Buffalo 10-3-1 76.9% 8.2 +3.1 Cleveland 9-5-0 64.3% -0.9 +1.8 Denver 9-5-0 64."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 1361
+        }
+      ]
+    },
+    {
+      "domain": "covers.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 145087,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.covers.com/sport/football/nfl/odds",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/sport/football/nfl/odds",
+              "ms": 977,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "t7oMaKKfZ9tO7chFXYR0N0XKwjtI3y1_pWdLT_3DRTbIqvfi8-9awA==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 145095,
+              "bodyChars": 79369,
+              "reason": "readable text",
+              "snippet": " -130 1.77 7/9 +2.5 -102 1.98 33/34 -2.5 -125 1.80 4/5 +2.5 -110 1.91 9/10 -2.5 -120 1.83 5/6 +2.5 +100 2.00 1/1 -2.5 -116 1.86 6/7 +2.5 -104 1.96 20/21 -2.5 -115 1.87 7/8 +2.5 -105 1.95 17/18 Projections Picks Matchup Dec 27, 20:20 JAC DAL -3.5 -3.5 -3.5 +3.5"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/sport/football/nfl/odds",
+              "ms": 625,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "Cd52mRKkHHoib7GDTG84lwMbgE3MTQE5iuffWNKcvgCLOSjOZ4pqow==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 145087,
+              "bodyChars": 79365,
+              "reason": "readable text",
+              "snippet": "5 -130 1.77 7/9 +2.5 -102 1.98 33/34 -2.5 -125 1.80 4/5 +2.5 -110 1.91 9/10 -2.5 -120 1.83 5/6 +2.5 +100 2.00 1/1 -2.5 -116 1.86 6/7 +2.5 -104 1.96 20/21 -2.5 -115 1.87 7/8 +2.5 -105 1.95 17/18 Projections Picks Matchup Dec 27, 20:20 JAC DAL -3.5 -3.5 -3.5 +3."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 145087
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.covers.com/nfl/how-to-bet-on-football",
+          "discoveredFrom": "https://www.covers.com/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/nfl/how-to-bet-on-football",
+              "ms": 315,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "iW-LX3ovdR4RIPr9oXewJUtUmA5D5leJYoYEQrhVEHNkMArOnvq5Yw==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 33965,
+              "bodyChars": 33965,
+              "reason": "readable text",
+              "snippet": " MLB NHL NCAAB NCAAF Back Politics Home Presidential Election Odds Back Contests Home Streak Survivor King of Covers My Contests How to Bet on Football: A Comprehensive NFL Betting Guide Jason Logan • Senior Betting Analyst 21+ years betting experience Updated"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/nfl/how-to-bet-on-football",
+              "ms": 141,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "_DBR5s9ydjWAB-Z6Fy68pL-q14c1mwSbuRo0IoOr-5b7LW3kpK3b5g==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 34057,
+              "bodyChars": 34057,
+              "reason": "readable text",
+              "snippet": " NCAAF Back Politics Home Presidential Election Odds Back Contests Home Streak Survivor King of Covers My Contests How to Bet on Football: A Comprehensive NFL Betting Guide Jason Logan • Senior Betting Analyst 21+ years betting experience Updated: Aug 31, 2026"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 33965
+        }
+      ]
+    },
+    {
+      "domain": "actionnetwork.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 21844,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.actionnetwork.com/nfl/odds",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.actionnetwork.com/nfl/odds",
+              "ms": 171,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "EAp0ac03CKfAKqDufC265iEPWXSyaDL67nt-8d_WVZLX06jEz9_yYA==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 21844,
+              "bodyChars": 21844,
+              "reason": "readable text",
+              "snippet": "alBroncosDEN42731RaidersLV42830-4.5-110+4.5-110-6.550%+6.5+106-6.5-106+6.5+106-6.550%+6.551%-6.5-110+6.5+100-6.5-135+6.5+100-6.5-115+6.5-105-6.5-120+6.5+100-6.5-113+6.5-106N/AN/A-7.5+105+7.5-129FinalWhat Is the Action Network's NFL Odds Comparison Tool? Action"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.actionnetwork.com/nfl/odds",
+              "ms": 156,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "diYV3ATuC6uJEaM1WUo-RGroOAI43aqg4BKhy2JkIAjsJk_T0IJOVA==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 21844,
+              "bodyChars": 21844,
+              "reason": "readable text",
+              "snippet": "alBroncosDEN42731RaidersLV42830-4.5-110+4.5-110-6.550%+6.5+106-6.5-106+6.5+106-6.550%+6.551%-6.5-110+6.5+100-6.5-135+6.5+100-6.5-115+6.5-105-6.5-120+6.5+100-6.5-113+6.5-106N/AN/A-7.5+105+7.5-129FinalWhat Is the Action Network's NFL Odds Comparison Tool? Action"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 21844
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.actionnetwork.com/nfl/against-the-spread-standings",
+          "discoveredFrom": "https://www.actionnetwork.com/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.actionnetwork.com/nfl/against-the-spread-standings",
+              "ms": 40,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "ls9RkGLnPr96BqIFLNIL00Rym_Mgs7QfEynP0rakWU5fAWvoAC_wng==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 6935,
+              "bodyChars": 6935,
+              "reason": "readable text",
+              "snippet": "wboys5-92-53-45-8-12-42-4-110-45-14-3Ravens4-9-11-53-45-90-65-29-54-24-3Saints4-101-63-45-90-65-28-64-24-3Cardinals4-101-63-45-91-64-310-46-14-3Texans5-92-53-44-101-62-47-74-32-4Eagles4-102-62-44-102-61-47-74-43-2Falcons4-101-63-44-101-53-47-73-34-3Chargers2-1"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.actionnetwork.com/nfl/against-the-spread-standings",
+              "ms": 100,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "G7vIgCPV8xgaQksRVAYf4IpV8hGA8Wj_W0H8kKjShPGA1VkQFO2YWA==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 6935,
+              "bodyChars": 6935,
+              "reason": "readable text",
+              "snippet": "wboys5-92-53-45-8-12-42-4-110-45-14-3Ravens4-9-11-53-45-90-65-29-54-24-3Saints4-101-63-45-90-65-28-64-24-3Cardinals4-101-63-45-91-64-310-46-14-3Texans5-92-53-44-101-62-47-74-32-4Eagles4-102-62-44-102-61-47-74-43-2Falcons4-101-63-44-101-53-47-73-34-3Chargers2-1"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 6935
+        }
+      ]
+    },
+    {
+      "domain": "vegasinsider.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 24179,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.vegasinsider.com/nfl/odds/las-vegas/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.vegasinsider.com/nfl/odds/las-vegas/",
+              "ms": 490,
+              "headers": {
+                "server": "Apache/2.4.18 (Ubuntu)",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 24179,
+              "bodyChars": 24181,
+              "reason": "readable text",
+              "snippet": "-110 -6.5 -110 -7.5 -122 -6.5 -111 Matchup Final Open › › › › › › › › 409 Dolphins +10.5 -110 +13.5 -110 +13.5 -102 +14 -111 +14 -110 +13.5 -110 +13.5 -105 +13.5 -110 +16.5 -113 +14 -111 410 Packers -10.5 -110 -13.5 -110 -13.5 -108 -14 -108 -14 -109 -13.5 -110"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.vegasinsider.com/nfl/odds/las-vegas/",
+              "ms": 505,
+              "headers": {
+                "server": "Apache/2.4.18 (Ubuntu)",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 24179,
+              "bodyChars": 24181,
+              "reason": "readable text",
+              "snippet": "-110 -6.5 -110 -7.5 -122 -6.5 -111 Matchup Final Open › › › › › › › › 409 Dolphins +10.5 -110 +13.5 -110 +13.5 -102 +14 -111 +14 -110 +13.5 -110 +13.5 -105 +13.5 -110 +16.5 -113 +14 -111 410 Packers -10.5 -110 -13.5 -110 -13.5 -108 -14 -108 -14 -109 -13.5 -110"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 24179
+        },
+        {
+          "label": "NFL matchups",
+          "url": "https://www.vegasinsider.com/nfl/matchups/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.vegasinsider.com/nfl/matchups/",
+              "ms": 401,
+              "headers": {
+                "server": "Apache/2.4.18 (Ubuntu)",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 12850,
+              "bodyChars": 12852,
+              "reason": "readable text",
+              "snippet": "9-5 ATS 67% 7-7 O/U 78% 8-6 SU 46% 414 Giants 9-5 ATS 33% 9-5 O/U 22% 8-5-1 SU 54% Open NYG -4.5 o40.5 -225 Consensus NYG -2.5 o40.5 -142 Matchup Final Spread Total Moneyline 411 Bengals 7-6-1 ATS 67% 8-6 O/U 77% 9-5 SU 90% 412 Panthers 7-7 ATS 33% 9-5 O/U 23%"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.vegasinsider.com/nfl/matchups/",
+              "ms": 343,
+              "headers": {
+                "server": "Apache/2.4.18 (Ubuntu)",
+                "content-type": "text/html;charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 12850,
+              "bodyChars": 12852,
+              "reason": "readable text",
+              "snippet": "9-5 ATS 67% 7-7 O/U 78% 8-6 SU 46% 414 Giants 9-5 ATS 33% 9-5 O/U 22% 8-5-1 SU 54% Open NYG -4.5 o40.5 -225 Consensus NYG -2.5 o40.5 -142 Matchup Final Spread Total Moneyline 411 Bengals 7-6-1 ATS 67% 8-6 O/U 77% 9-5 SU 90% 412 Panthers 7-7 ATS 33% 9-5 O/U 23%"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 12850
+        }
+      ]
+    },
+    {
+      "domain": "oddsshark.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 145087,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.oddsshark.com/nfl/odds",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/sport/football/nfl/odds",
+              "ms": 1111,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "hg3O9hzUJWPyJMpp9UPxlXP7QszFbPX1qg97Oxv2ICMUcsoQXqDkAw==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 145087,
+              "bodyChars": 79365,
+              "reason": "readable text",
+              "snippet": "5 -130 1.77 7/9 +2.5 -102 1.98 33/34 -2.5 -125 1.80 4/5 +2.5 -110 1.91 9/10 -2.5 -120 1.83 5/6 +2.5 +100 2.00 1/1 -2.5 -116 1.86 6/7 +2.5 -104 1.96 20/21 -2.5 -115 1.87 7/8 +2.5 -105 1.95 17/18 Projections Picks Matchup Dec 27, 20:20 JAC DAL -3.5 -3.5 -3.5 +3."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/sport/football/nfl/odds",
+              "ms": 490,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "d5HDLuOn3OhkgmCjgO4TxT5xEUDlXJWs8daAHbVxE80A11oWoOdm9Q==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 145087,
+              "bodyChars": 79365,
+              "reason": "readable text",
+              "snippet": "5 -130 1.77 7/9 +2.5 -102 1.98 33/34 -2.5 -125 1.80 4/5 +2.5 -110 1.91 9/10 -2.5 -120 1.83 5/6 +2.5 +100 2.00 1/1 -2.5 -116 1.86 6/7 +2.5 -104 1.96 20/21 -2.5 -115 1.87 7/8 +2.5 -105 1.95 17/18 Projections Picks Matchup Dec 27, 20:20 JAC DAL -3.5 -3.5 -3.5 +3."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 145087
+        },
+        {
+          "label": "computer picks",
+          "url": "https://www.oddsshark.com/nfl/computer-picks",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/picks/nfl",
+              "ms": 601,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "BiprFNI7iCoH-A9tST5eVLE7o3LNwDw1-qrmsT4ts9KBY8F-Oo-deQ==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 8501,
+              "bodyChars": 10025,
+              "reason": "readable text",
+              "snippet": "on Patrick Mahomes o9.5 Rushing Yards (+107) o6.5-155 See all EV Projections NE @ KC Mon, Dec 21 • 8:15 PM ET Anytime Touchdown Mack Hollins Score a Touchdown (Yes: +650) Best Odds +625 Pick made: 7 hours ago Josh Inglis Betting Analyst +550 +625 +625 +600 +62"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.covers.com/picks/nfl",
+              "ms": 404,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "p19rgRQixIhBQUXgHA4jTwkxWi_beqT0r9OkiQb_0ohh7Mq8RzsMoQ==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 8501,
+              "bodyChars": 10025,
+              "reason": "readable text",
+              "snippet": "on Patrick Mahomes o9.5 Rushing Yards (+107) o6.5-155 See all EV Projections NE @ KC Mon, Dec 21 • 8:15 PM ET Anytime Touchdown Mack Hollins Score a Touchdown (Yes: +650) Best Odds +625 Pick made: 7 hours ago Josh Inglis Betting Analyst +550 +625 +625 +600 +62"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 8501
+        }
+      ]
+    },
+    {
+      "domain": "sportsbookreview.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 16819,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.sportsbookreview.com/betting-odds/nfl-football/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sportsbookreview.com/betting-odds/nfl-football/",
+              "ms": 529,
+              "headers": {
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "6t15_cx75MAvaO3GDPhlDgFlad-1oJGjztHFye9MiD2xEATpYuTW9w==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 16819,
+              "bodyChars": 16819,
+              "reason": "readable text",
+              "snippet": ".5-111-4.5-107+4.5-112-4.5-105+4.5-105-4.5-105+4.5-115-4.5-105+4.5-1154:25 PM ESTMatchupDallas23L.A. Rams3000137016107233052%48%+6.5-110-6.5-110+3.5-105-3.5-115+3.5-105-3.5-112+3.5-105-3.5-115+3.5-103-3.5-116+3.5-105-3.5-112+3.5-105-3.5-115+3.5-105-3.5-1154:25"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sportsbookreview.com/betting-odds/nfl-football/",
+              "ms": 130,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "9IR8gpPxbaUPqX5dpCKn8pWa_MYrNfRR3NJb540C2MC1Jceoc036_Q==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 16819,
+              "bodyChars": 16819,
+              "reason": "readable text",
+              "snippet": ".5-111-4.5-107+4.5-112-4.5-105+4.5-105-4.5-105+4.5-115-4.5-105+4.5-1154:25 PM ESTMatchupDallas23L.A. Rams3000137016107233052%48%+6.5-110-6.5-110+3.5-105-3.5-115+3.5-105-3.5-112+3.5-105-3.5-115+3.5-103-3.5-116+3.5-105-3.5-112+3.5-105-3.5-115+3.5-105-3.5-1154:25"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 16819
+        },
+        {
+          "label": "recent article",
+          "url": "https://www.sportsbookreview.com/picks/nfl/patriots-vs-chiefs-prediction-odds-picks-week-15-2026/",
+          "discoveredFrom": "https://www.sportsbookreview.com/picks/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sportsbookreview.com/picks/nfl/patriots-vs-chiefs-prediction-odds-picks-week-15-2026/",
+              "ms": 69,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "stxo0kmFjGBtXcZUlbaTI1Bf0gPPG4G33pyEWk1V4QdPq7OJVPqLeQ==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 5959,
+              "bodyChars": 5959,
+              "reason": "readable text",
+              "snippet": "ddenly turnover-prone Patrick Mahomes. Kickoff from Arrowhead Stadium is set for 8:15 p.m. ET on Monday, airing on ESPN and ABC. The Chiefs are 10.5-point betting favorites and the O/U sits at 37.5. Patriots vs. Chiefs picks & predictions See all of our expert"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sportsbookreview.com/picks/nfl/patriots-vs-chiefs-prediction-odds-picks-week-15-2026/",
+              "ms": 152,
+              "headers": {
+                "server": "Kestrel",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "44ay9rI2ORWwlfg3lic4-i3r9OYHTFSpDnEb9JSjkGAw_a06X1gMlA==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 5959,
+              "bodyChars": 5959,
+              "reason": "readable text",
+              "snippet": "ddenly turnover-prone Patrick Mahomes. Kickoff from Arrowhead Stadium is set for 8:15 p.m. ET on Monday, airing on ESPN and ABC. The Chiefs are 10.5-point betting favorites and the O/U sits at 37.5. Patriots vs. Chiefs picks & predictions See all of our expert"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 5959
+        }
+      ]
+    },
+    {
+      "domain": "dknetwork.draftkings.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 2325,
+      "targets": [
+        {
+          "label": "DK Network article",
+          "url": "https://dknetwork.draftkings.com/category/draftkings-fantasy-advice/",
+          "discoveredFrom": "https://dknetwork.draftkings.com/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://dknetwork.draftkings.com/category/draftkings-fantasy-advice/",
+              "ms": 27,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 2325,
+              "bodyChars": 2325,
+              "reason": "readable text",
+              "snippet": "t Football Dec 20, 2026 By Stan Son Best Fantasy Football Waiver Wire Pickups for NFL Week 16 Dec 20, 2026 By Zach Thompson Fantasy Basketball Value Picks: Top DraftKings NBA DFS Bargain Plays for Sunday 12/20/26 Dec 20, 2026 By Alex Hunter Minnesota Vikings v"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://dknetwork.draftkings.com/category/draftkings-fantasy-advice/",
+              "ms": 110,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 2325,
+              "bodyChars": 2325,
+              "reason": "readable text",
+              "snippet": "t Football Dec 20, 2026 By Stan Son Best Fantasy Football Waiver Wire Pickups for NFL Week 16 Dec 20, 2026 By Zach Thompson Fantasy Basketball Value Picks: Top DraftKings NBA DFS Bargain Plays for Sunday 12/20/26 Dec 20, 2026 By Alex Hunter Minnesota Vikings v"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 2325
+        }
+      ]
+    },
+    {
+      "domain": "sportsbook.draftkings.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 9332,
+      "targets": [
+        {
+          "label": "NFL lines",
+          "url": "https://sportsbook.draftkings.com/leagues/football/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://sportsbook.draftkings.com/leagues/football/nfl",
+              "ms": 1088,
+              "headers": {
+                "x-akamai-transformed": "0 - 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 9332,
+              "bodyChars": 9332,
+              "reason": "readable text",
+              "snippet": " on DraftKings Network.View Full ArticleAuthor(s): Sean Barnard.--:--Lions vs. Vikings Player Prop & Anytime TD Betting Splits for Sunday Night FootballTrack Lions vs. Vikings player prop and anytime touchdown scorer betting splits for Sunday Night Football, i"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://sportsbook.draftkings.com/leagues/football/nfl",
+              "ms": 579,
+              "headers": {
+                "x-akamai-transformed": "0 - 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 9332,
+              "bodyChars": 9332,
+              "reason": "readable text",
+              "snippet": " on DraftKings Network.View Full ArticleAuthor(s): Sean Barnard.--:--Lions vs. Vikings Player Prop & Anytime TD Betting Splits for Sunday Night FootballTrack Lions vs. Vikings player prop and anytime touchdown scorer betting splits for Sunday Night Football, i"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 9332
+        }
+      ]
+    },
+    {
+      "domain": "fanduel.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 3041,
+      "targets": [
+        {
+          "label": "Research article",
+          "url": "https://www.fanduel.com/research/fanduel-sportsbook-promo-codes",
+          "discoveredFrom": "https://www.fanduel.com/research",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fanduel.com/research/fanduel-sportsbook-promo-codes",
+              "ms": 23,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "pKf-Sc6QuI_MIpvPCtx-m319txXwPDewwDjRZzZBiqfrPdjCotMo5g==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 3041,
+              "bodyChars": 6046,
+              "reason": "readable text",
+              "snippet": "Lions vs. Vikings (Dec. 20)3dNew FanDuel customers can bet $1 and get $100 in Bonus Bets if 1+ point is scored in Lions vs. Vikings on December 20.FanDuel Launches 2026 FanDuel Replay and Chance to Win Bonus BetsFanDuel Sportsbook Promos7dFanDuel Rewards Club:"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.fanduel.com/research/fanduel-sportsbook-promo-codes",
+              "ms": 245,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "pJXqta-cTLEsCeQALlZ-5Wjds8qbL0w3DvumLkbiZssg2mKDsx9jDg==",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 3041,
+              "bodyChars": 6046,
+              "reason": "readable text",
+              "snippet": "Lions vs. Vikings (Dec. 20)3dNew FanDuel customers can bet $1 and get $100 in Bonus Bets if 1+ point is scored in Lions vs. Vikings on December 20.FanDuel Launches 2026 FanDuel Replay and Chance to Win Bonus BetsFanDuel Sportsbook Promos7dFanDuel Rewards Club:"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 3041
+        }
+      ]
+    },
+    {
+      "domain": "spotrac.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 253,
+      "targets": [
+        {
+          "label": "KC cap",
+          "url": "https://www.spotrac.com/nfl/kansas-city-chiefs/cap/",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.spotrac.com/nfl/kansas-city-chiefs/cap/",
+              "ms": 149,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "h1lTDQknMIUVsN1tGjIoTyWftWIyosh4gQnmtczhxJ54b2faTvv9wQ==",
+                "content-type": "text/html"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 253,
+              "bodyChars": 253,
+              "reason": "HTTP 403",
+              "snippet": "spotracYour browser isn't supportedSpotrac requires a modern browser to deliver the best experience. Please update your current browser or switch to one of the options below.Download a supported browserChromeFirefoxEdgeSafariBack to Spotrac© Spotrac.com"
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.spotrac.com/nfl/kansas-city-chiefs/cap/",
+              "ms": 109,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "zopKqgAWvfBgnY3AiyB7YygJK_RuXJNYSeVpM7dFN3LJIESjD6Tn3w==",
+                "content-type": "text/html"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 253,
+              "bodyChars": 253,
+              "reason": "HTTP 403",
+              "snippet": "spotracYour browser isn't supportedSpotrac requires a modern browser to deliver the best experience. Please update your current browser or switch to one of the options below.Download a supported browserChromeFirefoxEdgeSafariBack to Spotrac© Spotrac.com"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 253
+        }
+      ]
+    },
+    {
+      "domain": "overthecap.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 25679,
+      "targets": [
+        {
+          "label": "KC cap",
+          "url": "https://overthecap.com/salary-cap/kansas-city-chiefs",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://overthecap.com/salary-cap/kansas-city-chiefs",
+              "ms": 418,
+              "headers": {
+                "server": "LiteSpeed",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 25679,
+              "bodyChars": 25679,
+              "reason": "readable text",
+              "snippet": "000,000)($2,333,334)$1,400,000$123,333$148,000Justin Fields$3,000,000$0$0$0$0$0$0$3,000,000$3,000,000$3,000,000$3,000,000$0$0$0$0$0$0$3,000,000$3,000,000$1,428,000$1,428,000R Mason Thomas$885,000$1,332,601$0$0$0$0$0$885,000$2,217,601$12,196,804$8,199,001$5,330"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://overthecap.com/salary-cap/kansas-city-chiefs",
+              "ms": 314,
+              "headers": {
+                "server": "LiteSpeed",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 25679,
+              "bodyChars": 25679,
+              "reason": "readable text",
+              "snippet": "000,000)($2,333,334)$1,400,000$123,333$148,000Justin Fields$3,000,000$0$0$0$0$0$0$3,000,000$3,000,000$3,000,000$3,000,000$0$0$0$0$0$0$3,000,000$3,000,000$1,428,000$1,428,000R Mason Thomas$885,000$1,332,601$0$0$0$0$0$885,000$2,217,601$12,196,804$8,199,001$5,330"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 25679
+        }
+      ]
+    },
+    {
+      "domain": "wikipedia.org",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 140860,
+      "targets": [
+        {
+          "label": "KC 2026 season",
+          "url": "https://en.wikipedia.org/wiki/2026_Kansas_City_Chiefs_season",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://en.wikipedia.org/wiki/2026_Kansas_City_Chiefs_season",
+              "ms": 304,
+              "headers": {
+                "server": "mw-web.eqiad.next-67b8f7cbf6-8shm6",
+                "x-cache": "cp1106 miss, cp1106 hit/8",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 43601,
+              "bodyChars": 43617,
+              "reason": "readable text",
+              "snippet": "college scouting – Pat Sperduto and David Hinson Senior college and pro scouting executive – Dru Grigson Assistant director of football administration amd roster strategy – Jack Wolov Senior national scouting executive – Terry Delp Player personnel executive –"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://en.wikipedia.org/wiki/2026_Kansas_City_Chiefs_season",
+              "ms": 214,
+              "headers": {
+                "server": "mw-web.eqiad.next-67b8f7cbf6-8shm6",
+                "x-cache": "cp1106 miss, cp1106 hit/9",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 43601,
+              "bodyChars": 43617,
+              "reason": "readable text",
+              "snippet": "college scouting – Pat Sperduto and David Hinson Senior college and pro scouting executive – Dru Grigson Assistant director of football administration amd roster strategy – Jack Wolov Senior national scouting executive – Terry Delp Player personnel executive –"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 43601
+        },
+        {
+          "label": "2026 NFL season",
+          "url": "https://en.wikipedia.org/wiki/2026_NFL_season",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://en.wikipedia.org/wiki/2026_NFL_season",
+              "ms": 117,
+              "headers": {
+                "server": "mw-web.eqiad.next-67b8f7cbf6-ndq5m",
+                "x-cache": "cp1106 miss, cp1106 hit/17",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 140860,
+              "bodyChars": 140876,
+              "reason": "readable text",
+              "snippet": "st a team in another division in the other conference that also finished in the same position in their respective division the previous season.[135] The division pairings for 2026 are as follows:[135] Four intra-conference games AFC East vs AFC West AFC North "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://en.wikipedia.org/wiki/2026_NFL_season",
+              "ms": 281,
+              "headers": {
+                "server": "mw-web.eqiad.next-67b8f7cbf6-ndq5m",
+                "x-cache": "cp1106 miss, cp1106 hit/18",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 140860,
+              "bodyChars": 140876,
+              "reason": "readable text",
+              "snippet": "st a team in another division in the other conference that also finished in the same position in their respective division the previous season.[135] The division pairings for 2026 are as follows:[135] Four intra-conference games AFC East vs AFC West AFC North "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 140860
+        }
+      ]
+    },
+    {
+      "domain": "reddit.com",
+      "status": "JS_SHELL",
+      "rateLimited": false,
+      "usefulChars": 20,
+      "targets": [
+        {
+          "label": "r/nfl",
+          "url": "https://www.reddit.com/r/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.reddit.com/r/nfl/",
+              "ms": 95,
+              "headers": {
+                "server": "snooserv",
+                "content-type": "text/html"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.reddit.com/r/nfl/",
+              "ms": 124,
+              "headers": {
+                "server": "snooserv",
+                "content-type": "text/html"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text",
+              "snippet": ""
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 0
+        },
+        {
+          "label": "old r/nfl",
+          "url": "https://old.reddit.com/r/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fnfl%2F",
+              "ms": 331,
+              "headers": {
+                "server": "snooserv",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 20,
+              "bodyChars": 20,
+              "reason": "challenge page: cf-browser-verification|cf_chl_opt|cf-ch",
+              "snippet": "Skip to main content"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fnfl%2F",
+              "ms": 311,
+              "headers": {
+                "server": "snooserv",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 20,
+              "bodyChars": 20,
+              "reason": "challenge page: cf-browser-verification|cf_chl_opt|cf-ch",
+              "snippet": "Skip to main content"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 20
+        }
+      ]
+    },
+    {
+      "domain": "x.com",
+      "status": "JS_SHELL",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "Schefter profile",
+          "url": "https://x.com/AdamSchefter",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://x.com/AdamSchefter",
+              "ms": 169,
+              "headers": {
+                "server": "cloudflare envoy",
+                "cf-ray": "a6d4018f08a2afa2-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text + enable-JS notice",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://x.com/AdamSchefter",
+              "ms": 72,
+              "headers": {
+                "server": "cloudflare envoy",
+                "cf-ray": "a6d401a88bceafa2-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text + enable-JS notice",
+              "snippet": ""
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "twitter.com",
+      "status": "JS_SHELL",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "Schefter profile",
+          "url": "https://twitter.com/AdamSchefter",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://x.com/AdamSchefter",
+              "ms": 272,
+              "headers": {
+                "server": "cloudflare envoy",
+                "cf-ray": "a6d4018fba38afa2-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text + enable-JS notice",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://x.com/AdamSchefter",
+              "ms": 282,
+              "headers": {
+                "server": "cloudflare envoy",
+                "cf-ray": "a6d401aaafe0afa2-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "only 0 chars of text + enable-JS notice",
+              "snippet": ""
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "chiefs.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 6957,
+      "targets": [
+        {
+          "label": "team news article",
+          "url": "https://www.chiefs.com/news/five-things-to-watch-on-monday-patriots-vs-chiefs",
+          "discoveredFrom": "https://www.chiefs.com/news/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.chiefs.com/news/five-things-to-watch-on-monday-patriots-vs-chiefs",
+              "ms": 40,
+              "headers": {
+                "server": "istio-envoy",
+                "x-cache": "HIT, MISS",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 6957,
+              "bodyChars": 6989,
+              "reason": "readable text",
+              "snippet": "e) and – as expected – quarterback Drake Maye (fibula) on Monday. New England also listed backup quarterback Tommy DeVito, who has started each of the Patriots' last three games, as \"Questionable\" with a chest injury.Wide receiver DeMario Douglas (ankle/hip), "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.chiefs.com/news/five-things-to-watch-on-monday-patriots-vs-chiefs",
+              "ms": 125,
+              "headers": {
+                "server": "istio-envoy",
+                "x-cache": "HIT, HIT",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 6957,
+              "bodyChars": 6989,
+              "reason": "readable text",
+              "snippet": "e) and – as expected – quarterback Drake Maye (fibula) on Monday. New England also listed backup quarterback Tommy DeVito, who has started each of the Patriots' last three games, as \"Questionable\" with a chest injury.Wide receiver DeMario Douglas (ankle/hip), "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 6957
+        }
+      ]
+    },
+    {
+      "domain": "nba.com/lakers",
+      "status": "JS_SHELL",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "team news article (hub)",
+          "url": "https://www.nba.com/lakers/news",
+          "discoveredFrom": "https://www.nba.com/lakers/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nba.com/lakers/news",
+              "ms": 585,
+              "headers": {
+                "x-akamai-transformed": "0 343040 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "[hub page, no article link found] only 0 chars of text",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.nba.com/lakers/news",
+              "ms": 240,
+              "headers": {
+                "x-akamai-transformed": "0 343040 0 -",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "[hub page] only 0 chars of text",
+              "snippet": ""
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "pff.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 5408,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.pff.com/news/fantasy-football-week-15-last-minute-waiver-wire-targets",
+          "discoveredFrom": "https://www.pff.com/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.pff.com/news/fantasy-football-week-15-last-minute-waiver-wire-targets",
+              "ms": 90,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401ab4ad6ab21-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 5408,
+              "bodyChars": 6058,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": " lead to a breakout fantasy performance. Every player below — and plenty more — can be found in the new PFF Waiver Wire Tool, which turns the analysis from this article into waiver-wire recommendations tailored to your specific league. If you sync your Sleeper"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.pff.com/news/fantasy-football-week-15-last-minute-waiver-wire-targets",
+              "ms": 138,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401c55a28b402-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 5408,
+              "bodyChars": 6058,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": " lead to a breakout fantasy performance. Every player below — and plenty more — can be found in the new PFF Waiver Wire Tool, which turns the analysis from this article into waiver-wire recommendations tailored to your specific league. If you sync your Sleeper"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 5408
+        }
+      ]
+    },
+    {
+      "domain": "statmuse.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 4868,
+      "targets": [
+        {
+          "label": "answer page",
+          "url": "https://www.statmuse.com/nfl/ask/patrick-mahomes-stats-this-season",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.statmuse.com/nfl/ask/patrick-mahomes-stats-this-season",
+              "ms": 160,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "Ku8aESzzchsmSWqIEmNSTU49vLzGAJhnIZ502HlkuM3drY7pHDv1_A==",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 4870,
+              "bodyChars": 5244,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": "NYJ 23 31 74.2 242 7.8 2 0 117.9 6.5 0.0 2 14 7Patrick Mahomes P. Mahomes 11/1/2026 2026 KC @ DEN 30 41 73.2 321 7.8 3 0 120.1 7.3 0.0 2 12 8Patrick Mahomes P. Mahomes 10/25/2026 2026 KC @ SEA 19 33 57.6 165 5.0 0 1 58.3 0.0 3.0 1 2 9Patrick Mahomes P. Mahomes"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.statmuse.com/nfl/ask/patrick-mahomes-stats-this-season",
+              "ms": 97,
+              "headers": {
+                "x-cache": "Hit from cloudfront",
+                "x-amz-cf-id": "J0WzxF5y9muMVghShLntctqsvsbJiQ9um7393V4rfI-0i4G5dRDd1g==",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 4868,
+              "bodyChars": 5242,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": "NYJ 23 31 74.2 242 7.8 2 0 117.9 6.5 0.0 2 14 7Patrick Mahomes P. Mahomes 11/1/2026 2026 KC @ DEN 30 41 73.2 321 7.8 3 0 120.1 7.3 0.0 2 12 8Patrick Mahomes P. Mahomes 10/25/2026 2026 KC @ SEA 19 33 57.6 165 5.0 0 1 58.3 0.0 3.0 1 2 9Patrick Mahomes P. Mahomes"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 4868
+        }
+      ]
+    },
+    {
+      "domain": "sportingnews.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 12497,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-chiefs-patriots-seahawks-browns-week-15/7170cf5399871556149ee101",
+          "discoveredFrom": "https://www.sportingnews.com/us/nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-chiefs-patriots-seahawks-browns-week-15/7170cf5399871556149ee101",
+              "ms": 173,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401b05febdf2e-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 12497,
+              "bodyChars": 12994,
+              "reason": "readable text",
+              "snippet": " he gets 100-plus yards from scrimmage and a TD, the Bills are 9-0. They are 1-2 in the rare times that doesn't happen, and two times were against the Patriots.MORE: What Josh Allen's shootout winning streak really means4. Detroit Lions 10-3 (5)The Lions prove"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sportingnews.com/us/nfl/news/nfl-power-rankings-chiefs-patriots-seahawks-browns-week-15/7170cf5399871556149ee101",
+              "ms": 519,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401cc1f3639d7-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 12497,
+              "bodyChars": 12994,
+              "reason": "readable text",
+              "snippet": " he gets 100-plus yards from scrimmage and a TD, the Bills are 9-0. They are 1-2 in the rare times that doesn't happen, and two times were against the Patriots.MORE: What Josh Allen's shootout winning streak really means4. Detroit Lions 10-3 (5)The Lions prove"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 12497
+        }
+      ]
+    },
+    {
+      "domain": "thescore.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 3266,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.thescore.com/nfl/news/3689773/lions-st-brown-ruled-out-vs-vikings-with-injured-ribs",
+          "discoveredFrom": "https://www.thescore.com/nfl/news",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.thescore.com/nfl/news/3689773/lions-st-brown-ruled-out-vs-vikings-with-injured-ribs",
+              "ms": 169,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401ba6f0fa06e-YYZ",
+                "x-cache": "MISS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 3266,
+              "bodyChars": 3538,
+              "reason": "readable text",
+              "snippet": "ine touchdowns on the season.The Lions have been ravaged by injuries to their top players throughout the season, with Penei Sewell, Aidan Hutchinson, Jack Campbell, and Blake Miller already on the shelf long term.Star running back Jahmyr Gibbs returned to the "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.thescore.com/nfl/news/3689773/lions-st-brown-ruled-out-vs-vikings-with-injured-ribs",
+              "ms": 235,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401d4ec5aa228-YYZ",
+                "x-cache": "MISS",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 3266,
+              "bodyChars": 3538,
+              "reason": "readable text",
+              "snippet": "ine touchdowns on the season.The Lions have been ravaged by injuries to their top players throughout the season, with Penei Sewell, Aidan Hutchinson, Jack Campbell, and Blake Miller already on the shelf long term.Star running back Jahmyr Gibbs returned to the "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 3266
+        }
+      ]
+    },
+    {
+      "domain": "nypost.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 7060,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://nypost.com/2026/12/20/sports/giants-rally-for-win-over-browns-in-huge-boost-to-playoff-hopes/",
+          "discoveredFrom": "https://nypost.com/sports/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://nypost.com/2026/12/20/sports/giants-rally-for-win-over-browns-in-huge-boost-to-playoff-hopes/",
+              "ms": 48,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 7060,
+              "bodyChars": 7060,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": " to go and have a 93 percent chance to reach the playoffs as division champs, according to ESPN Analytics, instead of slipping into second place and seeing their postseason odds dip as low as 39 percent. The Giants haven’t hosted a playoff game since 2011. “To"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://nypost.com/2026/12/20/sports/giants-rally-for-win-over-browns-in-huge-boost-to-playoff-hopes/",
+              "ms": 138,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 7060,
+              "bodyChars": 7060,
+              "reason": "text present (paywall marker seen but body rendered)",
+              "snippet": " to go and have a 93 percent chance to reach the playoffs as division champs, according to ESPN Analytics, instead of slipping into second place and seeing their postseason odds dip as low as 39 percent. The Giants haven’t hosted a playoff game since 2011. “To"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 7060
+        }
+      ]
+    },
+    {
+      "domain": "profootballnetwork.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 432,
+      "targets": [
+        {
+          "label": "recent article (hub)",
+          "url": "https://www.profootballnetwork.com/nfl/",
+          "discoveredFrom": "https://www.profootballnetwork.com/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.profootballnetwork.com/nfl/",
+              "ms": 146,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401ba7a8df6d4-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 432,
+              "bodyChars": 432,
+              "reason": "[hub page, no article link found] HTTP 403 + challenge cf-browser-verification|cf_chl_opt|cf-ch",
+              "snippet": "e making sure you're a real visitor and not an automated bot. This usually takes a second or two.Having trouble accessing the site? Need help?Requested Host: ::HOST::Ray ID: a6d401ba8ce499c9-YYZClient IP: 2607:f2c0:d032:30:1174:38fc:d5e7:aaadOpen Support Ticke"
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.profootballnetwork.com/nfl/",
+              "ms": 143,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401d4692aac18-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 432,
+              "bodyChars": 432,
+              "reason": "[hub page] HTTP 403 + challenge cf-browser-verification|cf_chl_opt|cf-ch",
+              "snippet": "e making sure you're a real visitor and not an automated bot. This usually takes a second or two.Having trouble accessing the site? Need help?Requested Host: ::HOST::Ray ID: a6d401d47bee4b56-YYZClient IP: 2607:f2c0:d032:30:1174:38fc:d5e7:aaadOpen Support Ticke"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 432
+        }
+      ]
+    },
+    {
+      "domain": "lineups.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 729,
+      "targets": [
+        {
+          "label": "KC depth chart",
+          "url": "https://www.lineups.com/nfl/depth-charts/kansas-city-chiefs",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.lineups.com/nfl/depth-charts/kansas-city-chiefs/",
+              "ms": 183,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401c6c8b24e59-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 729,
+              "bodyChars": 729,
+              "reason": "HTTP 403 + challenge Attention Required! \\| Cloudflare",
+              "snippet": "ked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL com"
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.lineups.com/nfl/depth-charts/kansas-city-chiefs/",
+              "ms": 171,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401e0edbf06c9-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 729,
+              "bodyChars": 729,
+              "reason": "HTTP 403 + challenge Attention Required! \\| Cloudflare",
+              "snippet": "ked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL com"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 729
+        }
+      ]
+    },
+    {
+      "domain": "rotoballer.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 370572,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.rotoballer.com/mlb-saves-closers-depth-charts/226767",
+          "discoveredFrom": "https://www.rotoballer.com/player-news?sport=nfl",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.rotoballer.com/mlb-saves-closers-depth-charts/226767",
+              "ms": 129,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401c7ea65ac60-YYZ",
+                "x-cache": "MISS, HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 370572,
+              "bodyChars": 395142,
+              "reason": "readable text",
+              "snippet": "s, Cruz turned a pair of grounders in the last three outs. Nate Pearson threw a scoreless eighth for his second hold. 8/17: The Mets turned to Daniel Duarte for the final three outs, which led to his second save after Nate Lavender’s fifth hold and Jonathan Pi"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.rotoballer.com/mlb-saves-closers-depth-charts/226767",
+              "ms": 220,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401e2ef9baa9d-YYZ",
+                "x-cache": "MISS, HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 370572,
+              "bodyChars": 395142,
+              "reason": "readable text",
+              "snippet": "s, Cruz turned a pair of grounders in the last three outs. Nate Pearson threw a scoreless eighth for his second hold. 8/17: The Mets turned to Daniel Duarte for the final three outs, which led to his second save after Nate Lavender’s fifth hold and Jonathan Pi"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 370572
+        }
+      ]
+    },
+    {
+      "domain": "dailyfaceoff.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 30803,
+      "targets": [
+        {
+          "label": "starting goalies",
+          "url": "https://www.dailyfaceoff.com/starting-goalies",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.dailyfaceoff.com/starting-goalies",
+              "ms": 143,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401ce99ffaabc-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 30803,
+              "bodyChars": 15401,
+              "reason": "readable text",
+              "snippet": "heduleCap$975,000•Length2 years•Expires2027RFA•The Daily Fantasy Hockey Goalie Rankings are generated by using a combination of Live Sportsbook Odds and Goaltending consistency metrics.100=Perfect, 50=Average, 0=Worst.Daily Fantasy ToolkitThe NHL Matchup Repor"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.dailyfaceoff.com/starting-goalies",
+              "ms": 88,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401e84827db97-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 30803,
+              "bodyChars": 15401,
+              "reason": "readable text",
+              "snippet": "heduleCap$975,000•Length2 years•Expires2027RFA•The Daily Fantasy Hockey Goalie Rankings are generated by using a combination of Live Sportsbook Odds and Goaltending consistency metrics.100=Perfect, 50=Average, 0=Worst.Daily Fantasy ToolkitThe NHL Matchup Repor"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 30803
+        },
+        {
+          "label": "TOR lines",
+          "url": "https://www.dailyfaceoff.com/teams/toronto-maple-leafs/line-combinations",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.dailyfaceoff.com/teams/toronto-maple-leafs/line-combinations",
+              "ms": 63,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401e898d9db97-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 13829,
+              "bodyChars": 6914,
+              "reason": "readable text",
+              "snippet": "projected goalie depth chart. You can also review which players are expected to be used on the power play and penalty kill units, along with players who are unavailable due to injury or being scratched.The Maple Leafs lines today may change before their next g"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.dailyfaceoff.com/teams/toronto-maple-leafs/line-combinations",
+              "ms": 127,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d402028eeaf288-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 13829,
+              "bodyChars": 6914,
+              "reason": "readable text",
+              "snippet": "projected goalie depth chart. You can also review which players are expected to be used on the power play and penalty kill units, along with players who are unavailable due to injury or being scratched.The Maple Leafs lines today may change before their next g"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 13829
+        }
+      ]
+    },
+    {
+      "domain": "fangraphs.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "Judge stats",
+          "url": "https://www.fangraphs.com/players/aaron-judge/15640/stats",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.fangraphs.com/players/aaron-judge/15640/stats",
+              "ms": 136,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401d51bc2b1b9-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.fangraphs.com/players/aaron-judge/15640/stats",
+              "ms": 110,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401eece1ba202-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "baseballsavant.mlb.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 75861,
+      "targets": [
+        {
+          "label": "Judge savant",
+          "url": "https://baseballsavant.mlb.com/savant-player/aaron-judge-592450",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://baseballsavant.mlb.com/savant-player/aaron-judge-592450",
+              "ms": 312,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401d53bd439d5-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 75861,
+              "bodyChars": 75861,
+              "reason": "readable text",
+              "snippet": "onth Team 06/2016 INT Player of the Week Week Team 06/26/2016 Baseball America Double-A All-Star Season Team 2015 Futures Game Selection Season Team 2015 AFL All-Prospect Team Season Team 2014 AFL Player of the Week Week Team 11/04/2014 AFL Rising Stars Season"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://baseballsavant.mlb.com/savant-player/aaron-judge-592450",
+              "ms": 296,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401f20fc63704-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 75861,
+              "bodyChars": 75861,
+              "reason": "readable text",
+              "snippet": "onth Team 06/2016 INT Player of the Week Week Team 06/26/2016 Baseball America Double-A All-Star Season Team 2015 Futures Game Selection Season Team 2015 AFL All-Prospect Team Season Team 2014 AFL Player of the Week Week Team 11/04/2014 AFL Rising Stars Season"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 75861
+        }
+      ]
+    },
+    {
+      "domain": "naturalstattrick.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 11075,
+      "targets": [
+        {
+          "label": "team table",
+          "url": "https://www.naturalstattrick.com/teamtable.php",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.naturalstattrick.com/teamtable.php",
+              "ms": 634,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401d68a8139e9-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 11075,
+              "bodyChars": 11075,
+              "reason": "readable text",
+              "snippet": "nger Shots on Net Low Danger Scoring PDO Team GP TOI W L OTL ROW Points Point % CF CACF% FF FAFF% SF SASF% GF GAGF% xGF xGAxGF% SCF SCASCF% SCSF SCSASCSF% SCGF SCGASCGF% SCSH% SCSV% HDCF HDCAHDCF% HDSF HDSAHDSF% HDGF HDGAHDGF% HDSH% HDSV% MDCF MDCAMDCF% MDSF M"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.naturalstattrick.com/teamtable.php",
+              "ms": 898,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401f5bb3fc43c-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 11075,
+              "bodyChars": 11075,
+              "reason": "readable text",
+              "snippet": "nger Shots on Net Low Danger Scoring PDO Team GP TOI W L OTL ROW Points Point % CF CACF% FF FAFF% SF SASF% GF GAGF% xGF xGAxGF% SCF SCASCF% SCSF SCSASCSF% SCGF SCGASCGF% SCSH% SCSV% HDCF HDCAHDCF% HDSF HDSAHDSF% HDGF HDGAHDGF% HDSH% HDSV% MDCF MDCAMDCF% MDSF M"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 11075
+        }
+      ]
+    },
+    {
+      "domain": "oddschecker.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 710,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.oddschecker.com/us/football/nfl",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.oddschecker.com/us/football/nfl",
+              "ms": 139,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401e1ca8e8d49-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 710,
+              "bodyChars": 710,
+              "reason": "HTTP 403 + challenge Attention Required! \\| Cloudflare",
+              "snippet": "en blocked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a "
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.oddschecker.com/us/football/nfl",
+              "ms": 73,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401fb58d1abbe-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 710,
+              "bodyChars": 710,
+              "reason": "HTTP 403 + challenge Attention Required! \\| Cloudflare",
+              "snippet": "en blocked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a "
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 710
+        }
+      ]
+    },
+    {
+      "domain": "transfermarkt.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 5750,
+      "targets": [
+        {
+          "label": "PL overview",
+          "url": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1",
+              "ms": 441,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "1na_tDwCAlZpLXAEX2p0QYSsa79sHDntLDMDh-QJZAXjKcAXLq4Abw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 5750,
+              "bodyChars": 6177,
+              "reason": "readable text",
+              "snippet": "3M€559.80M Crystal Palace 2826.920€19.67M€550.70M Leeds United 2427.618€20.06M€481.55M Sunderland AFC 2926.124€16.10M€466.98M Everton FC 2226.810€20.39M€448.60M Fulham FC 2627.022€16.38M€425.80M Ipswich Town 2827.519€12.89M€360.85M Coventry City 2927.317€11.47"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1",
+              "ms": 285,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "6iyBwpgJRu1mDcJ-UUKHgQoF88v2aY7bH1D4tDPoH_y-IMvbpfpeQw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 5750,
+              "bodyChars": 6177,
+              "reason": "readable text",
+              "snippet": "3M€559.80M Crystal Palace 2826.920€19.67M€550.70M Leeds United 2427.618€20.06M€481.55M Sunderland AFC 2926.124€16.10M€466.98M Everton FC 2226.810€20.39M€448.60M Fulham FC 2627.022€16.38M€425.80M Ipswich Town 2827.519€12.89M€360.85M Coventry City 2927.317€11.47"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 5750
+        }
+      ]
+    },
+    {
+      "domain": "whoscored.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 731,
+      "targets": [
+        {
+          "label": "PL",
+          "url": "https://www.whoscored.com/Regions/252/Tournaments/2/England-Premier-League",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.whoscored.com/Regions/252/Tournaments/2/England-Premier-League",
+              "ms": 91,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d401ef58b636a8-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 731,
+              "bodyChars": 731,
+              "reason": "HTTP 403 + challenge Attention Required! \\| Cloudflare",
+              "snippet": "ocked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL c"
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.whoscored.com/Regions/252/Tournaments/2/England-Premier-League",
+              "ms": 172,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d402094c28f6af-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 731,
+              "bodyChars": 731,
+              "reason": "HTTP 403 + challenge Attention Required! \\| Cloudflare",
+              "snippet": "ocked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL c"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 731
+        }
+      ]
+    },
+    {
+      "domain": "sofascore.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 48,
+      "targets": [
+        {
+          "label": "PL",
+          "url": "https://www.sofascore.com/tournament/football/england/premier-league/17",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.sofascore.com/tournament/football/england/premier-league/17",
+              "ms": 103,
+              "headers": {
+                "server": "Varnish",
+                "content-type": "application/json"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 48,
+              "bodyChars": 48,
+              "reason": "HTTP 403",
+              "snippet": "{\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.sofascore.com/tournament/football/england/premier-league/17",
+              "ms": 82,
+              "headers": {
+                "server": "Varnish",
+                "content-type": "application/json"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 48,
+              "bodyChars": 48,
+              "reason": "HTTP 403",
+              "snippet": "{\"error\": {\"code\": 403, \"reason\": \"Forbidden\" }}"
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 48
+        }
+      ]
+    },
+    {
+      "domain": "flashscore.com",
+      "status": "JS_SHELL",
+      "rateLimited": false,
+      "usefulChars": 1353,
+      "targets": [
+        {
+          "label": "PL standings",
+          "url": "https://www.flashscore.com/football/england/premier-league/standings/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.flashscore.com/football/england/premier-league/standings/",
+              "ms": 282,
+              "headers": {
+                "server": "nginx",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 1353,
+              "bodyChars": 1484,
+              "reason": "1353 chars but expected content ((Arsenal|Liverpool|Manchester ) missing - likely client-rendered",
+              "snippet": "| Erlaubtes Glücksspiel gemäß der Whitelist | Suchtrisiken | Hilfe unter buwei.de 18+. Verantwortungsbewusst wetten. 18+ Ministério da Fazenda adverte: Aposta não é investimento. 21+ Участь в азартних іграх може викликати ігрову залежність. Дотримуйтеся правил"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.flashscore.com/football/england/premier-league/standings/",
+              "ms": 144,
+              "headers": {
+                "server": "nginx",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "JS_SHELL",
+              "usefulChars": 1353,
+              "bodyChars": 1484,
+              "reason": "1353 chars but expected content ((Arsenal|Liverpool|Manchester ) missing - likely client-rendered",
+              "snippet": "| Erlaubtes Glücksspiel gemäß der Whitelist | Suchtrisiken | Hilfe unter buwei.de 18+. Verantwortungsbewusst wetten. 18+ Ministério da Fazenda adverte: Aposta não é investimento. 21+ Участь в азартних іграх може викликати ігрову залежність. Дотримуйтеся правил"
+            }
+          ],
+          "status": "JS_SHELL",
+          "usefulChars": 1353
+        }
+      ]
+    },
+    {
+      "domain": "goal.com",
+      "status": "ERROR",
+      "rateLimited": false,
+      "usefulChars": 267,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.goal.com/en-us/news/live-sports-sling-tv/blt7cca7c7bbda7ef32",
+          "discoveredFrom": "https://www.goal.com/en-us/news",
+          "attempts": [
+            {
+              "httpStatus": 404,
+              "finalUrl": "https://www.goal.com/en-us/news/live-sports-sling-tv/blt7cca7c7bbda7ef32",
+              "ms": 224,
+              "headers": {
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "ERROR",
+              "usefulChars": 267,
+              "bodyChars": 267,
+              "reason": "HTTP 404",
+              "snippet": "Help us verify your age by providing an honest response. This site contains gambling advertising for 24+.Show betting adsYou’re not old enough to view betting content. You’ll be redirected to the homepage.Sorry!The page you were looking for could not be foundH"
+            },
+            {
+              "httpStatus": 404,
+              "finalUrl": "https://www.goal.com/en-us/news/live-sports-sling-tv/blt7cca7c7bbda7ef32",
+              "ms": 135,
+              "headers": {
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "ERROR",
+              "usefulChars": 267,
+              "bodyChars": 267,
+              "reason": "HTTP 404",
+              "snippet": "Help us verify your age by providing an honest response. This site contains gambling advertising for 24+.Show betting adsYou’re not old enough to view betting content. You’ll be redirected to the homepage.Sorry!The page you were looking for could not be foundH"
+            }
+          ],
+          "status": "ERROR",
+          "usefulChars": 267
+        }
+      ]
+    },
+    {
+      "domain": "kenpom.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "ratings",
+          "url": "https://kenpom.com/",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://kenpom.com/",
+              "ms": 119,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40202ec34f54f-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://kenpom.com/",
+              "ms": 127,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4021cd86a964a-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "barttorvik.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 38,
+      "targets": [
+        {
+          "label": "T-Rank",
+          "url": "https://barttorvik.com/trank.php",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://barttorvik.com/trank.php",
+              "ms": 231,
+              "headers": {
+                "server": "Apache",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "JTl47A9GXj3BeRJSCP7jSsv5ynRLUmBU3z4rcSC9bVEsBTz7SUE-5g==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 38,
+              "bodyChars": 38,
+              "reason": "challenge page: Verifying your browser",
+              "snippet": "Verifying your browser, please wait..."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://barttorvik.com/trank.php",
+              "ms": 174,
+              "headers": {
+                "server": "Apache",
+                "x-cache": "Miss from cloudfront",
+                "x-amz-cf-id": "fjtZ6175C8WoFKZH1fi3S2Cw1Z8gH_EQlXeLMCFpZEFAYij74Zwfbw==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 38,
+              "bodyChars": 38,
+              "reason": "challenge page: Verifying your browser",
+              "snippet": "Verifying your browser, please wait..."
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 38
+        }
+      ]
+    },
+    {
+      "domain": "sports-reference.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 3408,
+      "targets": [
+        {
+          "label": "CBB 2026-27",
+          "url": "https://www.sports-reference.com/cbb/seasons/men/2027.html",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sports-reference.com/cbb/seasons/men/2027.html",
+              "ms": 123,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4020a0d1bab2d-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 3408,
+              "bodyChars": 7860,
+              "reason": "readable text",
+              "snippet": "Belt Conference149793.511-3.61-1.28000 10Conference USA107250.590-0.551.10000 11Southland Conference126879.463-6.38-0.49000 12Missouri Valley Conference118159.579-1.58-2.68000 13Patriot League105671.441-11.47-4.13000 14Coastal Athletic Association138580.515-4."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.sports-reference.com/cbb/seasons/men/2027.html",
+              "ms": 109,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40223f9f574a5-YYZ",
+                "content-type": "text/html"
+              },
+              "status": "OK",
+              "usefulChars": 3408,
+              "bodyChars": 7860,
+              "reason": "readable text",
+              "snippet": "Belt Conference149793.511-3.61-1.28000 10Conference USA107250.590-0.551.10000 11Southland Conference126879.463-6.38-0.49000 12Missouri Valley Conference118159.579-1.58-2.68000 13Patriot League105671.441-11.47-4.13000 14Coastal Athletic Association138580.515-4."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 3408
+        }
+      ]
+    },
+    {
+      "domain": "espn.com/bet",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "NFL lines",
+          "url": "https://www.espn.com/nfl/lines",
+          "attempts": [
+            {
+              "httpStatus": 202,
+              "finalUrl": "https://www.espn.com/nfl/lines",
+              "ms": 112,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "7CAFUfNDRbzwNWsBpP-w_WZM382oA88g_9UB7sVWpAu0oyEZsakRIA==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 202 empty bot response (0 chars)",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 202,
+              "finalUrl": "https://www.espn.com/nfl/lines",
+              "ms": 82,
+              "headers": {
+                "server": "CloudFront",
+                "x-cache": "Error from cloudfront",
+                "x-amz-cf-id": "pK0SCD2B2Jn8SF_2RTzPvlmrkyhoKZ6_aF1rI7IvFiyu4OFFDbQl2w==",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 202 empty bot response (0 chars)",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "oddstrader.com",
+      "status": "BLOCKED",
+      "rateLimited": false,
+      "usefulChars": 0,
+      "targets": [
+        {
+          "label": "NFL odds",
+          "url": "https://www.oddstrader.com/nfl/",
+          "attempts": [
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.oddstrader.com/nfl/",
+              "ms": 94,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d402160d9ee3ce-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            },
+            {
+              "httpStatus": 403,
+              "finalUrl": "https://www.oddstrader.com/nfl/",
+              "ms": 168,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d4022fb866fc2d-YYZ",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "BLOCKED",
+              "usefulChars": 0,
+              "bodyChars": 0,
+              "reason": "HTTP 403 + challenge <title>\\s*Just a moment",
+              "snippet": ""
+            }
+          ],
+          "status": "BLOCKED",
+          "usefulChars": 0
+        }
+      ]
+    },
+    {
+      "domain": "pickswise.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 29030,
+      "targets": [
+        {
+          "label": "pick article (hub)",
+          "url": "https://www.pickswise.com/nfl/picks/",
+          "discoveredFrom": "https://www.pickswise.com/nfl/picks/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.pickswise.com/nfl/picks/",
+              "ms": 356,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d402187ef7903d-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 29030,
+              "bodyChars": 29030,
+              "reason": "[hub page, no article link found] readable text",
+              "snippet": "ponsibly. - Connexontario.ca 1-866-531-2600.Sports Interaction — Join Sports Interaction Online Sportsbook & CasinoSports InteractionJoin Sports Interaction Online Sportsbook & CasinoBONUSNew customers only. T&Cs apply. Alberta only. Gambling can be Addictive."
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.pickswise.com/nfl/picks/",
+              "ms": 228,
+              "headers": {
+                "server": "cloudflare",
+                "cf-ray": "a6d40233e966ab8e-YYZ",
+                "content-type": "text/html; charset=utf-8"
+              },
+              "status": "OK",
+              "usefulChars": 29030,
+              "bodyChars": 29030,
+              "reason": "[hub page] readable text",
+              "snippet": "ponsibly. - Connexontario.ca 1-866-531-2600.Sports Interaction — Join Sports Interaction Online Sportsbook & CasinoSports InteractionJoin Sports Interaction Online Sportsbook & CasinoBONUSNew customers only. T&Cs apply. Alberta only. Gambling can be Addictive."
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 29030
+        }
+      ]
+    },
+    {
+      "domain": "mlbtraderumors.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 48720,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.mlbtraderumors.com/2026/12/paul-skenes-rumors-pirates-extension-free-agency.html",
+          "discoveredFrom": "https://www.mlbtraderumors.com/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.mlbtraderumors.com/2026/12/paul-skenes-rumors-pirates-extension-free-agency.html",
+              "ms": 72,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "EXPIRED",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 48720,
+              "bodyChars": 49264,
+              "reason": "readable text",
+              "snippet": "tored in, he could approach nearly double the current franchise-record deal, held by the aforementioned Griffin; back in April, Griffin was ranked as the top overall prospect in MLB and signed a nine-year, $140MM contract extension. Griffin’s extension is one "
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.mlbtraderumors.com/2026/12/paul-skenes-rumors-pirates-extension-free-agency.html",
+              "ms": 264,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 48720,
+              "bodyChars": 49264,
+              "reason": "readable text",
+              "snippet": "tored in, he could approach nearly double the current franchise-record deal, held by the aforementioned Griffin; back in April, Griffin was ranked as the top overall prospect in MLB and signed a nine-year, $140MM contract extension. Griffin’s extension is one "
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 48720
+        }
+      ]
+    },
+    {
+      "domain": "hoopsrumors.com",
+      "status": "OK",
+      "rateLimited": false,
+      "usefulChars": 2241,
+      "targets": [
+        {
+          "label": "recent article",
+          "url": "https://www.hoopsrumors.com/2026/12/johnny-furphy-to-make-season-debut-sunday.html",
+          "discoveredFrom": "https://www.hoopsrumors.com/",
+          "attempts": [
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.hoopsrumors.com/2026/12/johnny-furphy-to-make-season-debut-sunday.html",
+              "ms": 72,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "EXPIRED",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 2241,
+              "bodyChars": 2707,
+              "reason": "readable text",
+              "snippet": "after being out since February 8 with a torn right ACL, writes Dustin Dopirak of The Indianapolis Star (Twitter link). Furphy made his G League debut for the Pacers’ affiliate, the Noblesville Bloom, in early December, scoring 14 points on 7-for-7 from the fie"
+            },
+            {
+              "httpStatus": 200,
+              "finalUrl": "https://www.hoopsrumors.com/2026/12/johnny-furphy-to-make-season-debut-sunday.html",
+              "ms": 220,
+              "headers": {
+                "server": "nginx",
+                "x-cache": "HIT",
+                "content-type": "text/html; charset=UTF-8"
+              },
+              "status": "OK",
+              "usefulChars": 2241,
+              "bodyChars": 2707,
+              "reason": "readable text",
+              "snippet": "after being out since February 8 with a torn right ACL, writes Dustin Dopirak of The Indianapolis Star (Twitter link). Furphy made his G League debut for the Pacers’ affiliate, the Noblesville Bloom, in early December, scoring 14 points on 7-for-7 from the fie"
+            }
+          ],
+          "status": "OK",
+          "usefulChars": 2241
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+ "game": {
+  "events": [
+   {
+    "event_ticker": "KXNFLGAME-26DEC21NEKC",
+    "series_ticker": "KXNFLGAME",
+    "title": "New England vs Kansas City",
+    "sub_title": "NE vs KC (Dec 21)",
+    "last_updated_ts": "2026-12-08T05:06:50.562736Z",
+    "markets": [
+     {
+      "ticker": "KXNFLGAME-26DEC21NEKC-KC",
+      "event_ticker": "KXNFLGAME-26DEC21NEKC",
+      "status": "active",
+      "yes_sub_title": "Kansas City",
+      "no_sub_title": "Kansas City",
+      "title": "Kansas City wins",
+      "custom_strike": {
+       "football_team": "64f72720-2e4a-4cc8-a39b-ca148aecb389"
+      },
+      "expected_expiration_time": "2026-12-22T04:15:00Z",
+      "yes_bid_dollars": "0.8300",
+      "yes_ask_dollars": "0.8400",
+      "no_bid_dollars": "0.1600",
+      "no_ask_dollars": "0.1700",
+      "last_price_dollars": "0.8400"
+     },
+     {
+      "ticker": "KXNFLGAME-26DEC21NEKC-NE",
+      "event_ticker": "KXNFLGAME-26DEC21NEKC",
+      "status": "active",
+      "yes_sub_title": "New England",
+      "no_sub_title": "New England",
+      "title": "New England wins",
+      "custom_strike": {
+       "football_team": "d1d64188-5cd5-4feb-97ff-8542c9dbeb43"
+      },
+      "expected_expiration_time": "2026-12-22T04:15:00Z",
+      "yes_bid_dollars": "0.1600",
+      "yes_ask_dollars": "0.1700",
+      "no_bid_dollars": "0.8300",
+      "no_ask_dollars": "0.8400",
+      "last_price_dollars": "0.1700"
+     }
+    ]
+   },
+   {
+    "event_ticker": "KXNFLGAME-26DEC27SFKC",
+    "series_ticker": "KXNFLGAME",
+    "title": "San Francisco vs Kansas City",
+    "sub_title": "SF vs KC (Dec 27)",
+    "last_updated_ts": "2026-12-15T05:08:13.485559Z",
+    "markets": [
+     {
+      "ticker": "KXNFLGAME-26DEC27SFKC-KC",
+      "event_ticker": "KXNFLGAME-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Kansas City",
+      "no_sub_title": "Kansas City",
+      "title": "Kansas City wins",
+      "custom_strike": {
+       "football_team": "64f72720-2e4a-4cc8-a39b-ca148aecb389"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.4100",
+      "yes_ask_dollars": "0.4200",
+      "no_bid_dollars": "0.5800",
+      "no_ask_dollars": "0.5900",
+      "last_price_dollars": "0.4200"
+     },
+     {
+      "ticker": "KXNFLGAME-26DEC27SFKC-SF",
+      "event_ticker": "KXNFLGAME-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "San Francisco",
+      "no_sub_title": "San Francisco",
+      "title": "San Francisco wins",
+      "custom_strike": {
+       "football_team": "bfaa7639-8bdf-47b2-8d28-98d2cdbefbcb"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.5800",
+      "yes_ask_dollars": "0.5900",
+      "no_bid_dollars": "0.4100",
+      "no_ask_dollars": "0.4200",
+      "last_price_dollars": "0.5900"
+     }
+    ]
+   }
+  ],
+  "milestones": [
+   {
+    "type": "football_game",
+    "title": "San Francisco at Kansas City",
+    "start_date": "2026-12-27T21:25:00Z",
+    "details": {
+     "status": "scheduled",
+     "home_team_id": "64f72720-2e4a-4cc8-a39b-ca148aecb389",
+     "away_team_id": "bfaa7639-8bdf-47b2-8d28-98d2cdbefbcb",
+     "main_game_event_ticker": "KXNFLGAME-26DEC27SFKC"
+    },
+    "primary_event_tickers": [
+     "KXNFLGAME-26DEC27SFKC",
+     "KXNFLSPREAD-26DEC27SFKC",
+     "KXNFLTOTAL-26DEC27SFKC"
+    ]
+   }
+  ]
+ },
+ "spread": {
+  "events": [
+   {
+    "event_ticker": "KXNFLSPREAD-26DEC27SFKC",
+    "series_ticker": "KXNFLSPREAD",
+    "title": "San Francisco vs Kansas City: Spread",
+    "sub_title": "SF vs KC (Dec 27)",
+    "last_updated_ts": "2026-12-21T02:09:18.937638Z",
+    "markets": [
+     {
+      "ticker": "KXNFLSPREAD-26DEC27SFKC-SF4",
+      "event_ticker": "KXNFLSPREAD-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "San Francisco wins by over 3.5 points",
+      "no_sub_title": "San Francisco wins by over 3.5 points",
+      "title": "San Francisco wins by over 3.5 points?",
+      "floor_strike": 3.5,
+      "custom_strike": {
+       "football_team": "bfaa7639-8bdf-47b2-8d28-98d2cdbefbcb"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.4100",
+      "yes_ask_dollars": "0.4300",
+      "no_bid_dollars": "0.5700",
+      "no_ask_dollars": "0.5900",
+      "last_price_dollars": "0.4200"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26DEC27SFKC-SF3",
+      "event_ticker": "KXNFLSPREAD-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "San Francisco wins by over 2.5 points",
+      "no_sub_title": "San Francisco wins by over 2.5 points",
+      "title": "San Francisco wins by over 2.5 points?",
+      "floor_strike": 2.5,
+      "custom_strike": {
+       "football_team": "bfaa7639-8bdf-47b2-8d28-98d2cdbefbcb"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.5300",
+      "yes_ask_dollars": "0.5400",
+      "no_bid_dollars": "0.4600",
+      "no_ask_dollars": "0.4700",
+      "last_price_dollars": "0.5400"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26DEC27SFKC-SF2",
+      "event_ticker": "KXNFLSPREAD-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "San Francisco wins by over 1.5 points",
+      "no_sub_title": "San Francisco wins by over 1.5 points",
+      "title": "San Francisco wins by over 1.5 points?",
+      "floor_strike": 1.5,
+      "custom_strike": {
+       "football_team": "bfaa7639-8bdf-47b2-8d28-98d2cdbefbcb"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.5300",
+      "yes_ask_dollars": "0.5600",
+      "no_bid_dollars": "0.4400",
+      "no_ask_dollars": "0.4700",
+      "last_price_dollars": "0.0000"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26DEC27SFKC-KC2",
+      "event_ticker": "KXNFLSPREAD-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Kansas City wins by over 1.5 points",
+      "no_sub_title": "Kansas City wins by over 1.5 points",
+      "title": "Kansas City wins by over 1.5 points?",
+      "floor_strike": 1.5,
+      "custom_strike": {
+       "football_team": "64f72720-2e4a-4cc8-a39b-ca148aecb389"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.3700",
+      "yes_ask_dollars": "0.4000",
+      "no_bid_dollars": "0.6000",
+      "no_ask_dollars": "0.6300",
+      "last_price_dollars": "0.4000"
+     },
+     {
+      "ticker": "KXNFLSPREAD-26DEC27SFKC-KC3",
+      "event_ticker": "KXNFLSPREAD-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Kansas City wins by over 2.5 points",
+      "no_sub_title": "Kansas City wins by over 2.5 points",
+      "title": "Kansas City wins by over 2.5 points?",
+      "floor_strike": 2.5,
+      "custom_strike": {
+       "football_team": "64f72720-2e4a-4cc8-a39b-ca148aecb389"
+      },
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.3600",
+      "yes_ask_dollars": "0.3800",
+      "no_bid_dollars": "0.6200",
+      "no_ask_dollars": "0.6400",
+      "last_price_dollars": "0.3700"
+     }
+    ]
+   }
+  ],
+  "milestones": []
+ },
+ "total": {
+  "events": [
+   {
+    "event_ticker": "KXNFLTOTAL-26DEC27SFKC",
+    "series_ticker": "KXNFLTOTAL",
+    "title": "San Francisco vs Kansas City: Total Points",
+    "sub_title": "SF vs KC (Dec 27)",
+    "last_updated_ts": "2026-12-21T02:09:19.106238Z",
+    "markets": [
+     {
+      "ticker": "KXNFLTOTAL-26DEC27SFKC-46",
+      "event_ticker": "KXNFLTOTAL-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Over 45.5 points",
+      "no_sub_title": "Over 45.5 points",
+      "title": "Full Game: over 45.5 points scored?",
+      "floor_strike": 45.5,
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.5600",
+      "yes_ask_dollars": "0.5700",
+      "no_bid_dollars": "0.4300",
+      "no_ask_dollars": "0.4400",
+      "last_price_dollars": "0.5800"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26DEC27SFKC-47",
+      "event_ticker": "KXNFLTOTAL-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Over 46.5 points",
+      "no_sub_title": "Over 46.5 points",
+      "title": "Full Game: over 46.5 points scored?",
+      "floor_strike": 46.5,
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.5200",
+      "yes_ask_dollars": "0.5500",
+      "no_bid_dollars": "0.4500",
+      "no_ask_dollars": "0.4800",
+      "last_price_dollars": "0.5200"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26DEC27SFKC-48",
+      "event_ticker": "KXNFLTOTAL-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Over 47.5 points",
+      "no_sub_title": "Over 47.5 points",
+      "title": "Full Game: over 47.5 points scored?",
+      "floor_strike": 47.5,
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.5000",
+      "yes_ask_dollars": "0.5100",
+      "no_bid_dollars": "0.4900",
+      "no_ask_dollars": "0.5000",
+      "last_price_dollars": "0.5100"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26DEC27SFKC-49",
+      "event_ticker": "KXNFLTOTAL-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Over 48.5 points",
+      "no_sub_title": "Over 48.5 points",
+      "title": "Full Game: over 48.5 points scored?",
+      "floor_strike": 48.5,
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.4600",
+      "yes_ask_dollars": "0.4700",
+      "no_bid_dollars": "0.5300",
+      "no_ask_dollars": "0.5400",
+      "last_price_dollars": "0.4600"
+     },
+     {
+      "ticker": "KXNFLTOTAL-26DEC27SFKC-61",
+      "event_ticker": "KXNFLTOTAL-26DEC27SFKC",
+      "status": "active",
+      "yes_sub_title": "Over 60.5 points",
+      "no_sub_title": "Over 60.5 points",
+      "title": "Full Game: over 60.5 points scored?",
+      "floor_strike": 60.5,
+      "expected_expiration_time": "2026-12-28T00:25:00Z",
+      "yes_bid_dollars": "0.1300",
+      "yes_ask_dollars": "0.2200",
+      "no_bid_dollars": "0.7800",
+      "no_ask_dollars": "0.8700",
+      "last_price_dollars": "0.0000"
+     }
+    ]
+   }
+  ],
+  "milestones": []
+ }
+}

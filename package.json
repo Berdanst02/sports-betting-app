@@ -1,0 +1,13 @@
+{
+  "name": "team-intel-swarm",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm run build && npm --prefix server start"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
