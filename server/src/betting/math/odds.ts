@@ -169,5 +169,5 @@ export function kellyFraction(p: number, decimal: number): number {
   const b = decimal - 1;
   if (!(b > 0)) return 0;
   const f = (b * p - (1 - p)) / b;
-  return Math.max(0, f);
+  return f > 0 ? f : 0; // also maps NaN (bad input) to 0; Math.max(0, NaN) would be NaN
 }

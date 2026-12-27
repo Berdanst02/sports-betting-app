@@ -1,5 +1,7 @@
 // Token budget modes. Free collectors always run; the budget only limits the
-// parts that spend Claude tokens (research agents, web searches, browser agents).
+// parts that spend Claude tokens (research agents, web searches, game analysts).
+// Bet Lab Chrome agents don't scale with budget: one odds-comparison agent per league that has games
+// (sportsbook-direct reads were dropped: the Claude in Chrome extension blocks sportsbook sites).
 export type Budget = "low" | "medium" | "high";
 
 export interface BudgetPlan {
@@ -10,8 +12,6 @@ export interface BudgetPlan {
   searches: number;
   /** Bet Lab: how many games Claude analysts check */
   betGames: number;
-  /** Bet Lab Chrome mode: also read FanDuel directly (not just the comparison page, which already lists FanDuel) */
-  chromeFanduelDirect: boolean;
   /** Bet Lab: write the strategist report */
   strategist: boolean;
 }
@@ -22,7 +22,6 @@ export const BUDGETS: Record<Budget, BudgetPlan> = {
     teamAgents: ["ai-results-schedule", "ai-roster-injuries"],
     searches: 2,
     betGames: 2,
-    chromeFanduelDirect: false,
     strategist: true,
   },
   medium: {
@@ -30,7 +29,6 @@ export const BUDGETS: Record<Budget, BudgetPlan> = {
     teamAgents: ["ai-results-schedule", "ai-roster-injuries", "ai-news-sentiment", "ai-betting-market"],
     searches: 3,
     betGames: 4,
-    chromeFanduelDirect: false,
     strategist: true,
   },
   high: {
@@ -38,7 +36,6 @@ export const BUDGETS: Record<Budget, BudgetPlan> = {
     teamAgents: ["ai-roster-injuries", "ai-results-schedule", "ai-stats", "ai-news-sentiment", "ai-betting-market", "ai-matchup-scout"],
     searches: 5,
     betGames: 6,
-    chromeFanduelDirect: true,
     strategist: true,
   },
 };

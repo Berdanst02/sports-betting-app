@@ -55,7 +55,7 @@ export interface GameOdds {
 
 export interface OddsSnapshot {
   fetchedAt: string;
-  source: "the-odds-api" | "espn" | "chrome" | "web";
+  source: "the-odds-api" | "espn" | "chrome" | "web" | "web-chrome";
   games: GameOdds[];
   /** The Odds API quota info, if applicable */
   quota?: { remaining?: number; used?: number };
@@ -66,18 +66,25 @@ export interface BetAnalysisRequest {
   leagues: LeagueKey[];
   /**
    * Where prices come from. "auto" (default) = The Odds API if ODDS_API_KEY is set, else ESPN.
+   * "web-chrome" = public odds pages for every book, plus one Claude in Chrome comparison-page agent per league that has games (fills missing books/markets only).
    * "chrome" = Claude in Chrome browser agents read FanDuel + an odds-comparison site in your
    * own Chrome (no keys; needs Chrome open with the Claude extension signed in), merged with ESPN.
    */
-  oddsSource?: "auto" | "odds-api" | "chrome" | "espn" | "web";
-  /** Book to bet at (prices are taken from here). Default "fanduel". */
+  oddsSource?: "auto" | "odds-api" | "chrome" | "espn" | "web" | "web-chrome";
+  /** Book to bet at (prices are taken from here). Default "fanduel". Kept = targetBooks[0] when targetBooks is sent. */
   targetBook: string;
+  /** Books the user can bet at (book keys). Overrides targetBook: each pick uses the best price among these books. */
+  targetBooks?: string[];
+  /** Hide every bet and parlay with negative (or zero) expected profit. */
+  onlyPositiveEv?: boolean;
   bankroll: number; // e.g. 1000
   /** Fractional Kelly multiplier. Default 0.25 (quarter Kelly). */
   kellyMultiplier: number;
   /** Minimum EV (decimal, 0.02 = +2%) for the value list. Default 0.01. */
   minEv: number;
   /** Only show bets whose profit if they win is at least this share of the stake (0.1 = +10%, i.e. odds -1000 or longer). Default 0. */
+  /** Minimum hit probability (0..1) for every pick and parlay shown (fair probability). 0 = off. */
+  minHitProb?: number;
   minPayout?: number;
   /** Max legs per parlay. Default 3. */
   maxParlayLegs: number;
@@ -91,6 +98,8 @@ export interface BetAnalysisRequest {
   effort?: "low" | "medium" | "high" | "xhigh" | "max";
   /** Token budget: games Claude checks, searches per game, Chrome pages read. Default "medium". */
   budget?: "low" | "medium" | "high";
+  /** How many games Claude analysts should check (server default comes from the budget). */
+  maxGamesForClaude?: number;
 }
 
 export interface BetCandidate {
@@ -102,7 +111,7 @@ export interface BetCandidate {
   market: MarketKey;
   selection: string; // "Kansas City Chiefs", "Over", "Draw"
   point?: number;
-  book: string; // where to bet (target book, or best available if target missing)
+  book: string; // where to bet: the book whose price is used (best price among targetBooks; may differ per pick/leg)
   americanOdds: number;
   decimalOdds: number;
   /** Implied by the bet price, vig included */
@@ -141,6 +150,8 @@ export interface Parlay {
   kellyFull: number;
   stake: number;
   notes: string[];
+  /** Safest-parlay payout band: decimal odds in [min, max) (no max = open-ended). Absent on older saved jobs. */
+  band?: { min: number; max?: number; label: string };
 }
 
 export interface BetCard {
@@ -159,6 +170,10 @@ export interface BetCard {
     /** Highest hit-probability parlays with a meaningful payout (>= +100) */
     safest: Parlay[];
   };
+  /** Best expected value found among the user's books, even if negative (explains empty lists). Absent on older jobs. */
+  bestEvSeen?: { ev: number; selection: string; book: string; americanOdds: number } | null;
+  /** Books the run priced picks at (echo of request.targetBooks). Absent on older jobs. */
+  targetBooks?: string[];
   /** Every candidate (for the full board / sorting in the UI) */
   allCandidates: BetCandidate[];
   /** Claude strategist write-up (markdown), if Claude ran */

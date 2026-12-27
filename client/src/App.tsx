@@ -4,7 +4,7 @@ import type { BetAnalysisRequest } from "./betTypes";
 import { BetCardView } from "./components/betlab/BetCardView";
 import { BetLabForm } from "./components/betlab/BetLabForm";
 import { OddsSourceBanner, ResponsibleFooter } from "./components/betlab/BetBits";
-import { leagueLabel, bookLabel } from "./components/betlab/betUtil";
+import { leagueLabel, bookList, cardBooks } from "./components/betlab/betUtil";
 import { DossierView } from "./components/dossier/DossierView";
 import { HarvestForm } from "./components/HarvestForm";
 import { Header, type Section } from "./components/Header";
@@ -32,7 +32,7 @@ type OddsSource = NonNullable<BetAnalysisRequest["oddsSource"]>;
 function readOddsSource(): OddsSource | null {
   try {
     const v = localStorage.getItem("oddsSource");
-    return v === "auto" || v === "odds-api" || v === "chrome" || v === "espn" || v === "web" ? v : null;
+    return v === "auto" || v === "odds-api" || v === "chrome" || v === "espn" || v === "web" || v === "web-chrome" ? v : null;
   } catch {
     return null;
   }
@@ -42,9 +42,10 @@ type Meta = { team: string; sport: string; league?: string; model?: string; budg
 
 function betMeta(req: BetAnalysisRequest | undefined, fallback?: string): Meta {
   const leagues = Array.isArray(req?.leagues) ? req.leagues.map(leagueLabel).join(", ") : "";
+  const books = req ? bookList(cardBooks({ request: req })) : "";
   return {
     team: leagues ? `Bet Lab: ${leagues}` : fallback || "Bet Lab",
-    sport: req?.targetBook ? `at ${bookLabel(req.targetBook)}` : "",
+    sport: books ? `at ${books}` : "",
     model: req?.useClaude ? req.model : "quant only",
     budget: req ? req.budget ?? "medium" : undefined,
   };
@@ -82,7 +83,7 @@ export default function App() {
     setSavedOddsSource(s);
   }, []);
 
-  const { state, attach, loadJob, reset } = useHarvestStream();
+  const { state, attach, loadJob, reset, setError } = useHarvestStream();
   const catalogRef = useRef<WorkerInfo[]>([]);
   catalogRef.current = catalog;
 
@@ -123,6 +124,22 @@ export default function App() {
   useEffect(() => {
     if (state.status === "done" || state.status === "error") refreshJobs();
   }, [state.status, refreshJobs]);
+
+  // The SSE "done" event carries no message: when a live run fails, fetch the job once to show why.
+  useEffect(() => {
+    if (state.status !== "error" || state.error || state.fromHistory || !state.jobId) return;
+    let cancelled = false;
+    getJob(state.jobId)
+      .then((j) => {
+        if (!cancelled && j.error) setError(j.error);
+      })
+      .catch(() => {
+        /* keep the generic message */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [state.status, state.error, state.fromHistory, state.jobId, setError]);
 
   const openJob = useCallback(
     async (id: string) => {
@@ -330,7 +347,7 @@ export default function App() {
               </div>
             ) : (
               <div className="panel dossier-pending">
-                <div className="muted">No dossier was produced for this job. Open the worker cards above for their raw results.</div>
+                <div className="muted">No dossier was produced for this job{state.error ? `: ${state.error}` : "."} Open the worker cards above for their raw results.</div>
               </div>
             )}
           </>

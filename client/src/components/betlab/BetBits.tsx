@@ -1,6 +1,6 @@
-import type { BetCandidate } from "../../betTypes";
+import type { BetCandidate, BetCard } from "../../betTypes";
 import { Chip } from "../Chip";
-import { CONF_TONE, VERDICT_TONE } from "./betUtil";
+import { american, bookLabel, bookList, CONF_TONE, VERDICT_TONE } from "./betUtil";
 
 export const RG_TEXT = "For information only. No method guarantees profit. Bet responsibly — 1-800-GAMBLER.";
 
@@ -38,5 +38,30 @@ export function VerdictChip({ ai }: { ai: BetCandidate["ai"] }) {
     <Chip tone={VERDICT_TONE[ai.verdict] ?? "gray"} title={ai.reason}>
       {ai.verdict}
     </Chip>
+  );
+}
+
+/** "+2.5%" / "−0.4%" with a real minus sign. */
+function evText(ev: number): string {
+  const v = Math.round(ev * 1000) / 10;
+  return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
+}
+
+/**
+ * Honest one-liner for an empty list: the best expected value the run found at the user's books.
+ * Renders nothing on older jobs (no bestEvSeen) so the caller's own empty text stands alone.
+ */
+export function BestEvSeenNote({ best, books, why }: { best: BetCard["bestEvSeen"]; books: string[]; why?: string }) {
+  if (!best || typeof best !== "object" || typeof best.ev !== "number" || !Number.isFinite(best.ev)) return null;
+  const where = books.length ? `at ${bookList(books)}` : "at your books";
+  const pick = `${best.selection || "--"} ${american(best.americanOdds)} at ${bookLabel(best.book) || "--"}`;
+  return best.ev > 0 ? (
+    <div className="best-ev-note">
+      Best expected profit found {where}: <b>{pick}</b> <span className="exp-pos mono">(EV {evText(best.ev)})</span> {why ?? "— it didn't pass your other filters (min EV, hit chance or payout floor)."}
+    </div>
+  ) : (
+    <div className="best-ev-note">
+      Nothing {where} had positive expected profit. Best found: <b>{pick}</b> <span className="exp-neg mono">(EV {evText(best.ev)})</span>.
+    </div>
   );
 }

@@ -104,7 +104,7 @@ export function slug(s: string): string {
 
 /** Map a free-text injury/player status to a color tone. */
 export function statusTone(status?: string): "red" | "orange" | "yellow" | "blue" | "green" | "gray" {
-  const s = (status ?? "").toLowerCase();
+  const s = str(status).toLowerCase();
   if (!s) return "gray";
   if (/\b(out|ir|injured reserve|season|pup|nfi|suspend|60-day|il)\b/.test(s)) return "red";
   if (/doubt/.test(s)) return "orange";
@@ -115,7 +115,7 @@ export function statusTone(status?: string): "red" | "orange" | "yellow" | "blue
 }
 
 export function resultTone(result?: string): "green" | "red" | "gray" {
-  const r = (result ?? "").trim().toUpperCase();
+  const r = str(result).trim().toUpperCase();
   if (r.startsWith("W")) return "green";
   if (r.startsWith("L")) return "red";
   return "gray";

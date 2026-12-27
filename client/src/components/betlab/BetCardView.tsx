@@ -5,8 +5,8 @@ import { Chip } from "../Chip";
 import { Empty, Section, BulletList } from "../dossier/common";
 import { Markdown } from "../Markdown";
 import { AllMarketsTab } from "./AllMarketsTab";
-import { ResponsibleFooter, VerdictChip } from "./BetBits";
-import { american, bookLabel, decOf, evTone, leagueLabel, marketLabel, money, pct, selectionText, signedPct, startTime } from "./betUtil";
+import { BestEvSeenNote, ResponsibleFooter, VerdictChip } from "./BetBits";
+import { american, bookLabel, bookList, cardBooks, decOf, evTone, leagueLabel, marketLabel, money, pct, selectionText, signedPct, startTime } from "./betUtil";
 import { ParlaysTab } from "./ParlaysTab";
 import { ValueBetsTab } from "./ValueBetsTab";
 
@@ -28,6 +28,7 @@ export function BetCardView({ card, jobId }: Props) {
   const [tab, setTab] = useState<TabKey>("value");
 
   const req = card.request;
+  const books = cardBooks(card);
   const leagues = arr<string>(req?.leagues);
   const totalStake = value.reduce((s, c) => s + (Number(c.stake) || 0), 0);
   const bestEv = value.reduce((m, c) => Math.max(m, Number(c.ev) || -Infinity), -Infinity);
@@ -57,8 +58,9 @@ export function BetCardView({ card, jobId }: Props) {
           <div className="eyebrow">Bet card</div>
           <h2 className="dossier-team">{leagues.length ? leagues.map(leagueLabel).join(" · ") : "Slate"}</h2>
           <div className="dossier-sub">
-            <span>betting at {bookLabel(req?.targetBook) || "--"}</span>
-            <span>{card.source === "the-odds-api" ? "The Odds API" : card.source === "espn" ? "ESPN odds" : card.source === "chrome" ? "Chrome agents (FanDuel + comparison site)" : card.source === "web" ? "Public odds pages (VegasInsider / Action Network)" : str(card.source)}</span>
+            <span title={books.length > 1 ? "Each pick uses the best price among these books" : undefined}>betting at {bookList(books) || "--"}</span>
+            {req?.onlyPositiveEv && <span>positive expected profit only</span>}
+            <span>{card.source === "the-odds-api" ? "The Odds API" : card.source === "espn" ? "ESPN odds" : card.source === "chrome" ? "Chrome agents (FanDuel + comparison site)" : card.source === "web" ? "Public odds pages" : card.source === "web-chrome" ? "Public odds pages + Claude Chrome agents" : str(card.source)}</span>
             <span>{card.gamesAnalyzed ?? 0} games</span>
             <span>{arr(card.booksSeen).length} books</span>
             {card.generatedAt && <span>generated {formatDate(card.generatedAt)}</span>}
@@ -115,9 +117,9 @@ export function BetCardView({ card, jobId }: Props) {
       </nav>
 
       <div className="tab-body" role="tabpanel">
-        {tab === "value" && <ValueBetsTab bets={value} minEv={req?.minEv} />}
-        {tab === "likely" && <MostLikelyTab bets={likely} />}
-        {tab === "parlays" && <ParlaysTab bestValue={bestValue} safest={safest} />}
+        {tab === "value" && <ValueBetsTab bets={value} minEv={req?.minEv} bestEvSeen={card.bestEvSeen} books={books} />}
+        {tab === "likely" && <MostLikelyTab bets={likely} bestEvSeen={card.bestEvSeen} books={books} onlyPositiveEv={req?.onlyPositiveEv} />}
+        {tab === "parlays" && <ParlaysTab bestValue={bestValue} safest={safest} bestEvSeen={card.bestEvSeen} books={books} onlyPositiveEv={req?.onlyPositiveEv} minHitProb={req?.minHitProb} minPayout={req?.minPayout} />}
         {tab === "all" && <AllMarketsTab candidates={all} />}
         {tab === "strategist" && (hasReport ? <Markdown className="report" text={card.strategistReport} /> : <Empty>No strategist report for this run.</Empty>)}
         {tab === "method" && <MethodTab card={card} />}
@@ -132,9 +134,17 @@ function kellyLabel(k?: number): string {
   return m[String(k)] ?? `${k}x Kelly`;
 }
 
-function MostLikelyTab({ bets }: { bets: BetCandidate[] }) {
+function MostLikelyTab({ bets, bestEvSeen, books, onlyPositiveEv }: { bets: BetCandidate[]; bestEvSeen: BetCard["bestEvSeen"]; books: string[]; onlyPositiveEv?: boolean }) {
   const rows = [...bets].filter(Boolean).sort((a, b) => (b.fairProb ?? 0) - (a.fairProb ?? 0));
-  if (!rows.length) return <Empty>No candidates were priced.</Empty>;
+  if (!rows.length)
+    return (
+      <Empty>
+        <div className="stack-tight">
+          <div>{onlyPositiveEv ? "No pick passed your filters with positive expected profit." : "No pick passed your filters (hit chance, payout floor, markets)."}</div>
+          <BestEvSeenNote best={bestEvSeen} books={books} />
+        </div>
+      </Empty>
+    );
   return (
     <div>
       <div className="disclaimer">
@@ -146,7 +156,7 @@ function MostLikelyTab({ bets }: { bets: BetCandidate[] }) {
           const payout = Number.isFinite(dec) ? 100 * dec : NaN;
           const neg = (c.ev ?? 0) <= 0;
           return (
-            <article key={c.id} className={`likely-card ${neg ? "neg" : "pos"}`}>
+            <article key={c.id || i} className={`likely-card ${neg ? "neg" : "pos"}`}>
               <div className="likely-top">
                 <span className="rank-badge">#{i + 1}</span>
                 <span className="likely-prob mono">{pct(c.fairProb)}</span>
@@ -177,6 +187,7 @@ function MostLikelyTab({ bets }: { bets: BetCandidate[] }) {
 
 function MethodTab({ card }: { card: BetCard }) {
   const req = card.request;
+  const books = cardBooks(card);
   return (
     <div>
       <Section title="Methodology" tone="good">
@@ -214,6 +225,14 @@ function MethodTab({ card }: { card: BetCard }) {
           <div className="fact">
             <label>Claude</label>
             <span>{req?.useClaude ? `${req.model ?? "default"} · ${req.effort ?? "medium"} · ${req.provider ?? ""}` : "off"}</span>
+          </div>
+          <div className="fact">
+            <label>Betting at</label>
+            <span>{bookList(books) || "--"}</span>
+          </div>
+          <div className="fact">
+            <label>Positive EV only</label>
+            <span>{req?.onlyPositiveEv ? "on" : "off"}</span>
           </div>
           <div className="fact">
             <label>Books seen</label>

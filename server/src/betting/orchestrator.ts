@@ -1,7 +1,10 @@
 // Bet Lab pipeline (a swarm, like the team harvest):
 //
-//   1. odds        fetch every game's prices across books (The Odds API / ESPN)
-//   2. engine      de-vig, consensus fair probabilities, EV, Kelly, parlays (pure math)
+//   1. odds        fetch every game's prices across books (The Odds API / public pages / ESPN)
+//      chrome-*    Chrome modes only, AFTER the odds: 1 odds-comparison browser agent per
+//                  league the base found games for (leagues with none cost 0 tokens)
+//   2. engine      de-vig, consensus fair probabilities, EV, Kelly, parlays (pure math;
+//                  parlays are rebuilt without "avoid" legs once the analysts have run)
 //   3. ai-game-N   Claude analysts in parallel, one per top game: web-research
 //                  injuries / lineups / news and give each pick a verdict
 //   4. strategist  Claude writes the final card from the math + verdicts
@@ -14,12 +17,13 @@ import { isUsageLimitError } from "../agents/claudeCode";
 import { extractJsonBlock, truncate } from "../agents/util";
 import { createJob, emit, persist } from "../store";
 import type { Job, WorkerKind, WorkerResult } from "../types";
-import { buildCard } from "./engine";
+import { buildCard, buildParlayLists } from "./engine";
 import { budgetPlan } from "../budget";
 import { chromeExtensionInstalled } from "./sources/chromeCheck";
 import { fetchOdds } from "./sources/index";
-import { chromeTasks, mergeChromeResults, runChromeTask, type ChromeTaskResult } from "./sources/chrome";
-import type { BetAnalysisRequest, BetCandidate, BetCard } from "./types";
+import { dropOutliers } from "./sources/webOdds";
+import { chromeTasks, compareUrls, mergeChromeResults, runChromeTask, type ChromeTaskResult } from "./sources/chrome";
+import type { BetAnalysisRequest, BetCandidate, BetCard, OddsSnapshot } from "./types";
 
 const fmtPct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const fmtOdds = (a: number) => (a > 0 ? `+${a}` : `${a}`);
@@ -35,29 +39,41 @@ export function startBetAnalysis(req: BetAnalysisRequest): string {
     createdAt: new Date().toISOString(),
     results: [],
   };
-  createJob(job);
-  void run(job, req).catch((e) => {
-    job.status = "error";
-    job.error = e instanceof Error ? e.message : String(e);
-    finish(job);
-  });
+  const lj = createJob(job);
+  void run(job, req, lj.abort.signal)
+    .catch((e) => {
+      job.status = "error";
+      job.error = e instanceof Error ? e.message : String(e);
+      finish(job);
+    })
+    .catch((e) => console.error(`Bet Lab job ${id} failed to finish cleanly:`, e));
   return id;
 }
 
-async function run(job: Job, req: BetAnalysisRequest) {
-  const signal = new AbortController().signal;
+async function run(job: Job, req: BetAnalysisRequest, signal: AbortSignal) {
   const claude = req.useClaude ? claudeReady(req.provider) : { ok: false, reason: "Claude analysts turned off" };
   const plan = budgetPlan(req.budget);
   const nGames = Math.max(0, req.maxGamesForClaude ?? plan.betGames);
-  const useChrome = req.oddsSource === "chrome";
-  const browserTasks = useChrome ? chromeTasks(req.leagues).filter((t) => t.kind === "compare" || plan.chromeFanduelDirect) : [];
+  // "web-chrome": the free page scrapers first, then ONE Chrome comparison-page agent per league that the
+  // pages found games for. The pages own the slate; browser reads only fill books/markets they missed.
+  // "chrome": ESPN's game list first, then one comparison agent per league with games (they may add games).
+  // No agent opens a sportsbook directly: the Claude in Chrome extension blocks those sites.
+  const combo = req.oddsSource === "web-chrome";
+  const useChrome = req.oddsSource === "chrome" || combo;
+  const browserTasks = useChrome ? chromeTasks(req.leagues) : [];
+  const baseLabel = combo ? "Public odds pages" : useChrome ? "ESPN base feed" : "Odds feed";
+  const baseDesc = combo
+    ? "Every book from the free odds pages; then 1 Chrome comparison agent per league with games fills missing books/markets"
+    : useChrome
+      ? "Game list + DraftKings prices from ESPN (then 1 Chrome comparison agent per league with games adds more books)"
+      : "Prices for every game across sportsbooks";
   const steps: { id: string; label: string; kind: WorkerKind; description: string }[] = [
-    { id: "odds", label: useChrome ? "ESPN base feed" : "Odds feed", kind: "collector", description: useChrome ? "Game list + DraftKings prices from ESPN (browser agents add FanDuel and more books)" : "Prices for every game across sportsbooks" },
+    { id: "odds", label: baseLabel, kind: "collector", description: baseDesc },
     ...browserTasks.map((t) => ({
       id: t.id,
       label: t.label,
       kind: "claude-agent" as WorkerKind,
-      description: t.kind === "fanduel" ? "Claude in Chrome reads FanDuel odds in your browser (read-only)" : "Claude in Chrome reads a multi-book odds comparison page (read-only)",
+      description: "Claude in Chrome reads a multi-book odds comparison page (read-only); only runs if this league has games",
     })),
     { id: "engine", label: "Quant engine", kind: "collector", description: "De-vig, consensus fair probability, EV, Kelly, parlays" },
     ...Array.from({ length: claude.ok ? nGames : 0 }, (_, i) => ({
@@ -68,22 +84,86 @@ async function run(job: Job, req: BetAnalysisRequest) {
     })),
     { id: "strategist", label: "Strategist", kind: "synthesizer", description: "Writes the final card from the math and analyst verdicts" },
   ];
+  job.workers = steps;
   emit(job.id, { type: "job", jobId: job.id, status: "running", workers: steps });
   for (const s of steps) emit(job.id, { type: "status", workerId: s.id, status: "queued" });
   const logger = (wid: string) => (msg: string) => emit(job.id, { type: "log", workerId: wid, msg, at: new Date().toISOString() });
 
-  // 1. Odds (+ browser agents in parallel when oddsSource = "chrome")
+  // 1. Odds: the free base feed first, then browser agents only for leagues it found games for.
+  // "chrome" needs the agents; "web-chrome" still has the free odds pages, so it degrades to pages-only.
+  let chromeBlocked: string | null = null;
   if (useChrome) {
     const sub = claudeReady("subscription");
-    if (!sub.ok) throw new Error(`Chrome browser agents need Claude Code signed in with your subscription: ${sub.reason}`);
+    if (!sub.ok) {
+      const why = `Chrome browser agents need Claude Code signed in with your subscription: ${sub.reason}`;
+      if (!combo) throw new Error(why);
+      chromeBlocked = `${why} (Skipped: 0 tokens used.)`;
+    }
   }
+  let baseName = combo ? "the odds pages" : "ESPN";
+  // web-chrome: the pages own the slate (browser reads never add games) unless the pages failed outright and
+  // ESPN stood in, which then behaves like plain "chrome".
+  let fillOnly = combo;
+  const baseSnap = await step(job, "odds", "collector", async () => {
+    let snap: OddsSnapshot;
+    if (combo) {
+      try {
+        snap = await fetchOdds({ ...req, oddsSource: "web" }, logger("odds"), signal);
+      } catch (e) {
+        if (signal.aborted) throw e;
+        logger("odds")(`⚠️ Odds pages failed entirely (${e instanceof Error ? e.message : String(e)}); using ESPN's game list instead`);
+        snap = await fetchOdds({ ...req, oddsSource: "espn" }, logger("odds"), signal);
+        baseName = "ESPN";
+        fillOnly = false;
+      }
+    } else snap = await fetchOdds(useChrome ? { ...req, oddsSource: "espn" } : req, logger("odds"), signal);
+    logger("odds")(`📊 ${snap.games.length} games from ${snap.source}${snap.quota?.remaining != null ? ` (${snap.quota.remaining} API credits left)` : ""}`);
+    for (const w of snap.warnings.slice(0, 8)) logger("odds")(`⚠️ ${w}`);
+    return { data: { source: snap.source, games: snap.games.length, quota: snap.quota, warnings: snap.warnings }, value: snap };
+  });
+
+  // Which leagues get a browser agent: only those the base found games for. Plain "chrome" (agents may add
+  // games) also keeps leagues the base couldn't answer for (feed error / games without odds yet), but not
+  // leagues it positively reported empty ("no upcoming games"); if the base failed outright, every league runs.
+  const hasGames = new Set((baseSnap?.games ?? []).map((g) => g.league));
+  const saidEmpty = (l: string) => (baseSnap?.warnings ?? []).some((w) => w.startsWith(`${l}: no upcoming games`));
+  const wanted = (l: BetAnalysisRequest["leagues"][number]) => hasGames.has(l) || (!fillOnly && (!baseSnap || !saidEmpty(l)));
+  const scheduled = browserTasks.filter((t) => wanted(t.league));
+  const unscheduled = browserTasks.filter((t) => !wanted(t.league));
+
   const chromeLimit = pLimit(Number(process.env.CHROME_CONCURRENCY ?? 3));
   const browserResults: ChromeTaskResult[] = [];
+  /** Hosts the Chrome extension refused ("Claude cannot access this site"): never visited again in this job. */
+  const blockedSites = new Set<string>();
   let chromeDown: string | null = null;
+  const slateFor = (l: string) =>
+    (baseSnap?.games ?? []).filter((g) => g.league === l).map((g) => `${g.away} @ ${g.home}, ${g.commence}`);
+  const skipBrowser = (tasks: typeof browserTasks, why: string) => {
+    for (const t of tasks) {
+      emit(job.id, { type: "log", workerId: t.id, msg: `⏭️ ${why}`, at: new Date().toISOString() });
+      emit(job.id, { type: "status", workerId: t.id, status: "skipped", error: why });
+    }
+  };
   const runBrowserTask = async (t: (typeof browserTasks)[number]) => {
     if (limitGate(job, t.id)) return undefined;
+    if (!compareUrls(t.league, blockedSites).length) {
+      return skipBrowser([t], `Every comparison site for ${t.league.toUpperCase()} was blocked by the Chrome extension earlier in this job (${[...blockedSites].join(", ")}) — not retried, 0 tokens`);
+    }
     return step(job, t.id, "claude-agent", async () => {
-      const r = await runChromeTask(t, { model: req.model, effort: req.effort === "low" || !req.effort ? "low" : req.effort, hoursAhead: req.hoursAhead, signal, log: logger(t.id) });
+      const r = await runChromeTask(t, {
+        model: req.model,
+        effort: req.effort === "low" || !req.effort ? "low" : req.effort,
+        hoursAhead: req.hoursAhead,
+        signal,
+        log: logger(t.id),
+        blocked: blockedSites,
+        slate: fillOnly ? slateFor(t.league) : undefined,
+      });
+      for (const h of r.blockedSites ?? []) {
+        if (blockedSites.has(h)) continue;
+        blockedSites.add(h);
+        logger(t.id)(`🚫 The Chrome extension blocks ${h} — no more agents will open it in this job.`);
+      }
       const books = new Set(r.games.flatMap((g) => g.books.map((b) => b.book)));
       logger(t.id)(`${r.status === "ok" ? "✅" : "⚠️"} ${r.status}: ${r.games.length} games, books: ${[...books].join(", ") || "none"}${r.message ? ` — ${r.message}` : ""}`);
       if (r.status !== "ok" && !r.games.length) throw new Error(r.message || `browser agent returned ${r.status}`);
@@ -91,23 +171,27 @@ async function run(job: Job, req: BetAnalysisRequest) {
       return { data: r, sources: r.pageUrl ? [{ url: r.pageUrl }] : [], usage: r.usage, value: r };
     });
   };
-  const skipBrowser = (tasks: typeof browserTasks, why: string) => {
-    for (const t of tasks) {
-      emit(job.id, { type: "log", workerId: t.id, msg: `⏭️ ${why}`, at: new Date().toISOString() });
-      emit(job.id, { type: "status", workerId: t.id, status: "skipped", error: why });
-    }
-  };
   const runAllBrowser = async () => {
-    if (!browserTasks.length) return;
+    if (unscheduled.length) {
+      for (const t of unscheduled)
+        skipBrowser([t], `No ${t.league.toUpperCase()} games on ${baseName} in the next ${req.hoursAhead}h — browser agent not needed (0 tokens)`);
+      logger("odds")(`⏭️ Browser agents skipped for ${unscheduled.length} league(s) with no games: ${unscheduled.map((t) => t.league).join(", ")}`);
+    }
+    if (!scheduled.length) return;
+    if (chromeBlocked) {
+      chromeDown = chromeBlocked;
+      return skipBrowser(scheduled, chromeBlocked);
+    }
     // Free check first: no extension on disk => don't spend a single token.
     const ext = chromeExtensionInstalled();
     if (!ext.installed) {
       chromeDown =
         "Claude extension not found in Chrome — install it from claude.ai/chrome, sign in with the same Claude account, then fully restart Chrome. (Skipped: 0 tokens used.)";
-      return skipBrowser(browserTasks, chromeDown);
+      return skipBrowser(scheduled, chromeDown);
     }
+    logger("odds")(`🌐 Browser agents for ${scheduled.length} league(s) with games: ${scheduled.map((t) => t.league).join(", ")}`);
     // Canary: one agent first; only fan out if Chrome actually connects.
-    const [first, ...rest] = browserTasks;
+    const [first, ...rest] = scheduled;
     await runBrowserTask(first);
     const firstErr = job.results.find((r) => r.workerId === first.id)?.error ?? "";
     if (/not connected/i.test(firstErr)) {
@@ -116,28 +200,29 @@ async function run(job: Job, req: BetAnalysisRequest) {
     }
     await Promise.all(rest.map((t) => chromeLimit(() => runBrowserTask(t))));
   };
-  const [baseSnap] = await Promise.all([
-    step(job, "odds", "collector", async () => {
-      const snap = await fetchOdds(useChrome ? { ...req, oddsSource: "espn" } : req, logger("odds"), signal);
-      logger("odds")(`📊 ${snap.games.length} games from ${snap.source}${snap.quota?.remaining != null ? ` (${snap.quota.remaining} API credits left)` : ""}`);
-      for (const w of snap.warnings.slice(0, 8)) logger("odds")(`⚠️ ${w}`);
-      return { data: { source: snap.source, games: snap.games.length, quota: snap.quota, warnings: snap.warnings }, value: snap };
-    }),
-    runAllBrowser(),
-  ]);
+  if (useChrome) await runAllBrowser();
   if (chromeDown) logger("odds")(`⚠️ ${chromeDown}`);
   let snapshot = baseSnap;
   if (useChrome) {
     const warnings = [...(baseSnap?.warnings ?? []).filter((w) => !/ODDS_API_KEY|single book/i.test(w))];
-    const failed = browserTasks.length - browserResults.length;
-    if (failed) warnings.push(`${failed}/${browserTasks.length} browser agent(s) failed — see their cards.`);
-    if (!browserResults.length) warnings.push("No browser agent succeeded; prices are ESPN-only (DraftKings).");
+    const browserIds = new Set(scheduled.map((t) => t.id));
+    const failed = job.results.filter((r) => browserIds.has(r.workerId) && !r.ok).length;
+    const skipped = scheduled.length - browserResults.length - failed;
+    if (unscheduled.length) warnings.push(`Browser agents skipped (0 tokens) for ${unscheduled.length} league(s) with no games on ${baseName}: ${unscheduled.map((t) => t.league).join(", ")}.`);
+    if (failed) warnings.push(`${failed}/${scheduled.length} browser agent(s) failed — see their cards.`);
+    if (skipped) warnings.push(`${skipped}/${scheduled.length} browser agent(s) skipped${chromeDown ? `: ${chromeDown}` : "."}`);
+    if (blockedSites.size) warnings.push(`The Chrome extension blocked ${[...blockedSites].join(", ")}; no further agents opened ${blockedSites.size > 1 ? "those sites" : "that site"}.`);
+    if (!combo && scheduled.length && !browserResults.length) warnings.push("No browser agent succeeded; prices are ESPN-only (DraftKings).");
     snapshot = {
       fetchedAt: new Date().toISOString(),
-      source: "chrome",
-      games: mergeChromeResults(baseSnap?.games ?? [], browserResults, warnings),
+      source: combo ? "web-chrome" : "chrome",
+      // web-chrome: the pages' slate is final; browser reads only fill missing books/markets on listed games.
+      games: mergeChromeResults(baseSnap?.games ?? [], browserResults, warnings, { baseName, allowNewGames: !fillOnly }),
       warnings,
     };
+    // Browser reads skip the web pipeline's outlier pass; run it on the merged slate too.
+    const dropped = dropOutliers(snapshot.games);
+    if (dropped.length) warnings.push(`Dropped ${dropped.length} market(s) far from all other books after merging browser reads: ${dropped.slice(0, 6).join("; ")}${dropped.length > 6 ? "…" : ""}`);
   }
   if (!snapshot || !snapshot.games.length) throw new Error("Could not load odds for any league.");
 
@@ -174,6 +259,13 @@ async function run(job: Job, req: BetAnalysisRequest) {
         );
       }),
     );
+    // Rebuild the parlays from candidates that now carry the analysts' verdicts (applyVerdicts updates
+    // card.allCandidates too): buildParlayLists leaves out every "avoid" leg. flagParlays stays as a safety net.
+    const avoided = card.allCandidates.filter((c) => c.ai?.verdict === "avoid");
+    if (avoided.length) {
+      card.parlays = buildParlayLists(card.allCandidates, req);
+      logger("engine")(`🔁 Parlays rebuilt without ${avoided.length} pick(s) analysts flagged "avoid"`);
+    }
     flagParlays(card);
     // Keep EV order, but push picks an analyst flagged "avoid" to the bottom.
     const avoidLast = (a: BetCandidate, b: BetCandidate) => Number(a.ai?.verdict === "avoid") - Number(b.ai?.verdict === "avoid");
@@ -195,10 +287,13 @@ async function run(job: Job, req: BetAnalysisRequest) {
       return { data: null, report: r.text, usage: r.usage, value: true };
     });
   } else {
-    for (const s of steps.filter((s) => s.kind !== "collector")) {
-      emit(job.id, { type: "status", workerId: s.id, status: "skipped", error: claude.reason });
+    // Only the analyst/strategist steps: browser-agent steps already ran (or were skipped) above.
+    const why = claude.reason ?? "no games selected for Claude analysts (max games = 0)";
+    const browserIds = new Set(browserTasks.map((t) => t.id));
+    for (const s of steps.filter((s) => s.kind !== "collector" && !browserIds.has(s.id))) {
+      emit(job.id, { type: "status", workerId: s.id, status: "skipped", error: why });
     }
-    if (req.useClaude) card.warnings.push(`Claude analysts skipped: ${claude.reason}`);
+    if (req.useClaude) card.warnings.push(`Claude analysts skipped: ${why}`);
   }
 
   const limitMsg = usageLimited.get(job.id);
@@ -347,18 +442,33 @@ function flagParlays(card: BetCard) {
   // Parlays with an "avoid" leg go to the bottom of each list (fewest flagged legs first, original order kept otherwise).
   const flagged = (p: { legs: BetCandidate[] }) => p.legs.filter((l) => l.ai?.verdict === "avoid").length;
   card.parlays.bestValue.sort((a, b) => flagged(a) - flagged(b));
-  card.parlays.safest.sort((a, b) => flagged(a) - flagged(b));
+  // safest is a ladder grouped by payout band: only reorder within a band, keep the bands in order
+  const bandIdx = new Map<string, number>();
+  for (const p of card.parlays.safest) if (!bandIdx.has(p.band?.label ?? "")) bandIdx.set(p.band?.label ?? "", bandIdx.size);
+  const bi = (p: { band?: { label: string } }) => bandIdx.get(p.band?.label ?? "") ?? 0;
+  card.parlays.safest.sort((a, b) => bi(a) - bi(b) || flagged(a) - flagged(b));
 }
 
 const STRATEGIST_SYSTEM = `You are the head strategist of a sports-betting analytics desk. You receive the output of a quantitative engine (de-vigged consensus probabilities, expected value, fractional-Kelly stakes, parlays) plus game analysts' news verdicts. Write the final betting card for the user in markdown.
 
 Rules:
 - Never change, invent or re-estimate the numbers; quote them as given.
-- Lead with the best singles (highest EV that analysts did not flag "avoid"), then the best value parlay and the safest parlay, then "Avoid / pass" items, then bankroll guidance (stakes are fractional Kelly; never exceed them).
+- Lead with the best singles (highest EV that analysts did not flag "avoid"), then the best value parlay and the safest parlay at each payout band (labelled [band]), then "Avoid / pass" items, then bankroll guidance (stakes are fractional Kelly; never exceed them).
 - Explain briefly WHY each pick has value (price vs fair probability, line shopping, analyst context).
 - If there are no +EV bets, say so plainly: passing is the correct play.
 - Be honest about uncertainty: these are probabilities, not locks. Parlays multiply risk.
 - Keep it under ~450 words. End with: "For information only — no method guarantees profit. Bet responsibly (1-800-GAMBLER)."`;
+
+/** The first (highest hit-probability) safest parlay of each payout band, in ladder order. */
+function safestPerBand(list: BetCard["parlays"]["safest"]): BetCard["parlays"]["safest"] {
+  const seen = new Set<string>();
+  return list.filter((p) => {
+    const k = p.band?.label ?? "";
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
 
 function strategistPrompt(card: BetCard, summaries: string[]): string {
   const row = (c: BetCandidate) =>
@@ -367,7 +477,7 @@ function strategistPrompt(card: BetCard, summaries: string[]): string {
     `${p.legs.map((l) => `${l.selection}${l.point != null ? ` ${l.point}` : ""}`).join(" + ")} @ ${fmtOdds(p.americanOdds)} | hit ${fmtPct(p.prob)} | EV ${fmtPct(p.ev)} | stake $${p.stake.toFixed(2)}${p.notes.length ? ` | ${p.notes.join("; ")}` : ""}`;
   return truncate(
     [
-      `Date: ${new Date().toISOString().slice(0, 10)} · target book: ${card.request.targetBook} · bankroll $${card.request.bankroll} · Kelly ×${card.request.kellyMultiplier}`,
+      `Date: ${new Date().toISOString().slice(0, 10)} · target book(s): ${(card.targetBooks?.length ? card.targetBooks : [card.request.targetBook]).join(", ")}${card.request.onlyPositiveEv ? " · positive-EV picks only" : ""} · bankroll $${card.request.bankroll} · Kelly ×${card.request.kellyMultiplier}`,
       `Odds source: ${card.source} · games analysed: ${card.gamesAnalyzed} · books: ${card.booksSeen.join(", ")}`,
       "",
       "## +EV singles (best first)",
@@ -377,8 +487,8 @@ function strategistPrompt(card: BetCard, summaries: string[]): string {
       ...card.mostLikely.slice(0, 6).map(row),
       "## Best value parlays",
       ...card.parlays.bestValue.slice(0, 3).map(parlay),
-      "## Safest parlays",
-      ...card.parlays.safest.slice(0, 3).map(parlay),
+      "## Safest parlays (best per payout band)",
+      ...safestPerBand(card.parlays.safest).map((p) => `${p.band?.label ? `[${p.band.label}] ` : ""}${parlay(p)}`),
       "## Analyst game notes",
       ...(summaries.length ? summaries : ["(none)"]),
       "## Engine warnings",

@@ -3,6 +3,7 @@
 
 import type { BetCandidate, LeagueKey, MarketKey } from "../../betTypes";
 import type { Tone } from "../Chip";
+import { str } from "../../util";
 
 export const LEAGUES: { key: LeagueKey; label: string }[] = [
   { key: "nfl", label: "NFL" },
@@ -21,24 +22,28 @@ export const LEAGUES: { key: LeagueKey; label: string }[] = [
   { key: "ucl", label: "UCL" },
 ];
 
-export const BOOKS: { key: string; label: string }[] = [
-  { key: "fanduel", label: "FanDuel" },
-  { key: "draftkings", label: "DraftKings" },
-  { key: "betmgm", label: "BetMGM" },
-  { key: "caesars", label: "Caesars" },
-  { key: "espnbet", label: "ESPN BET" },
-  { key: "bet365", label: "bet365" },
-  { key: "fanatics", label: "Fanatics" },
-  { key: "hardrockbet", label: "Hard Rock Bet" },
+/** Books the user can bet at. region groups the "Books I can bet at" chips (US vs Ontario accounts). */
+export const BOOKS: { key: string; label: string; region: "us" | "on" }[] = [
+  { key: "fanduel", label: "FanDuel", region: "us" },
+  { key: "draftkings", label: "DraftKings", region: "us" },
+  { key: "betmgm", label: "BetMGM", region: "us" },
+  { key: "caesars", label: "Caesars", region: "us" },
+  { key: "thescore", label: "theScore Bet", region: "us" }, // ESPN BET was renamed theScore Bet (Dec 2025); odds pages list it as theScore
+  { key: "betrivers", label: "BetRivers", region: "us" },
+  { key: "espnbet", label: "ESPN BET", region: "us" },
+  { key: "bet365", label: "bet365", region: "us" },
+  { key: "fanatics", label: "Fanatics", region: "us" },
+  { key: "hardrockbet", label: "Hard Rock Bet", region: "us" },
   // Ontario accounts (prices from Covers / SportsbookReview, today's games mostly)
-  { key: "fanduel-on", label: "FanDuel (Ontario)" },
-  { key: "draftkings-on", label: "DraftKings (Ontario)" },
-  { key: "betmgm-on", label: "BetMGM (Ontario)" },
-  { key: "bet365-on", label: "bet365 (Ontario)" },
-  { key: "thescore-on", label: "theScore Bet (Ontario)" },
-  { key: "sportsinteraction", label: "Sports Interaction" },
-  { key: "bet99", label: "BET99" },
-  { key: "betano", label: "Betano" },
+  { key: "fanduel-on", label: "FanDuel (Ontario)", region: "on" },
+  { key: "draftkings-on", label: "DraftKings (Ontario)", region: "on" },
+  { key: "betmgm-on", label: "BetMGM (Ontario)", region: "on" },
+  { key: "bet365-on", label: "bet365 (Ontario)", region: "on" },
+  { key: "thescore-on", label: "theScore Bet (Ontario)", region: "on" },
+  { key: "betway-on", label: "Betway (Ontario)", region: "on" },
+  { key: "sportsinteraction", label: "Sports Interaction", region: "on" },
+  { key: "bet99", label: "BET99", region: "on" },
+  { key: "betano", label: "Betano", region: "on" },
 ];
 
 export const MARKETS: { key: MarketKey; label: string }[] = [
@@ -48,16 +53,53 @@ export const MARKETS: { key: MarketKey; label: string }[] = [
 ];
 
 export function leagueLabel(k?: string): string {
-  return LEAGUES.find((l) => l.key === k)?.label ?? (k ?? "").toUpperCase();
+  return LEAGUES.find((l) => l.key === k)?.label ?? str(k).toUpperCase();
 }
 
+/** Display names of books that show up in consensus/best-price columns but aren't target-book choices. */
+const OTHER_BOOK_LABELS: Record<string, string> = {
+  betr: "Betr",
+  betway: "Betway",
+  betvictor: "BetVictor",
+  tonybet: "TonyBet",
+  tooniebet: "Tooniebet",
+  betinia: "Betinia",
+  circa: "Circa",
+  pinnacle: "Pinnacle",
+  bovada: "Bovada",
+  betonline: "BetOnline",
+  kalshi: "Kalshi",
+  polymarket: "Polymarket",
+};
+
 export function bookLabel(k?: string): string {
-  if (!k) return "";
-  return BOOKS.find((b) => b.key === k)?.label ?? k.replace(/(^|[-_ ])(\w)/g, (_, s: string, c: string) => `${s ? " " : ""}${c.toUpperCase()}`);
+  if (!k || typeof k !== "string") return str(k);
+  const known = BOOKS.find((b) => b.key === k)?.label ?? OTHER_BOOK_LABELS[k];
+  if (known) return known;
+  // "-on" = the book's Ontario account ("betway-on" -> "Betway (Ontario)", not "Betway On").
+  if (k.endsWith("-on")) return `${bookLabel(k.slice(0, -3))} (Ontario)`;
+  return k.replace(/(^|[-_ ])(\w)/g, (_, s: string, c: string) => `${s ? " " : ""}${c.toUpperCase()}`);
+}
+
+/** "FanDuel, bet365 and DraftKings" */
+export function bookList(keys: string[]): string {
+  const labels = keys.filter((k) => typeof k === "string" && k).map(bookLabel);
+  if (labels.length <= 1) return labels[0] ?? "";
+  return `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
+}
+
+/** Books a card was priced at: card.targetBooks, else request.targetBooks, else request.targetBook (older jobs). */
+export function cardBooks(card: { targetBooks?: unknown; request?: { targetBooks?: unknown; targetBook?: unknown } }): string[] {
+  const pick = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x !== "") : []);
+  const a = pick(card.targetBooks);
+  if (a.length) return a;
+  const b = pick(card.request?.targetBooks);
+  if (b.length) return b;
+  return typeof card.request?.targetBook === "string" && card.request.targetBook ? [card.request.targetBook] : [];
 }
 
 export function marketLabel(k?: string): string {
-  return MARKETS.find((m) => m.key === k)?.label ?? k ?? "";
+  return MARKETS.find((m) => m.key === k)?.label ?? str(k);
 }
 
 function num(x: unknown): number {
@@ -99,7 +141,8 @@ export function point(n: unknown, market?: string): string {
 /** "Kansas City Chiefs -3.5", "Over 47.5", "Draw" */
 export function selectionText(c: Pick<BetCandidate, "selection" | "point" | "market">): string {
   const p = point(c.point, c.market);
-  return p ? `${c.selection} ${p}` : c.selection;
+  const s = str(c.selection);
+  return p ? `${s} ${p}`.trim() : s;
 }
 
 export function evTone(ev: unknown): Tone {

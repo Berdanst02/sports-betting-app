@@ -188,8 +188,17 @@ export function parseCovers(html: string, opts: CoversParseOpts): GameOdds[] {
       const teamsDiv = /<div class="div-cell teams-div">([\s\S]*?)<div class="div-cell opening-lines-div">/.exec(row)?.[1] ?? row;
       const logo = (cls: string) =>
         new RegExp(`<div class="td-cell ${cls}-cell[^"]*">[\\s\\S]*?svg_logos/[^/"]+/([a-z0-9_-]+)\\.svg`).exec(teamsDiv)?.[1];
-      const away = teams.get(logo("away") ?? "");
-      const home = teams.get(logo("home") ?? "");
+      // the odds page and the teams page can use different logo slugs ("totten" / "spurs" for Tottenham):
+      // fall back to the one team whose name starts with the slug
+      const teamOf = (slug: string | undefined) => {
+        if (!slug) return undefined;
+        const hit = teams.get(slug);
+        if (hit || slug.length < 4) return hit;
+        const cands = [...new Set(teams.values())].filter((n) => slugify(n).replace(/-/g, "").startsWith(slug.replace(/[-_]/g, "")));
+        return cands.length === 1 ? cands[0] : undefined;
+      };
+      const away = teamOf(logo("away"));
+      const home = teamOf(logo("home"));
       if (!away || !home || away === home) continue;
       const tds = row.split(/<td\b(?=[^>]*\sdata-book=)/).slice(1);
       for (const td of tds) {

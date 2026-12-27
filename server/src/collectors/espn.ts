@@ -3,7 +3,20 @@
 
 import { fetchJson, nowIso } from "../http.js";
 import type { SourceRef, Worker } from "../types.js";
-import { errMsg, resolveEspnTeam, soft, type ResolvedTeam } from "./espnShared.js";
+import { ESPN_BASE, errMsg, resolveEspnTeam, soft, type ResolvedTeam } from "./espnShared.js";
+
+/**
+ * Schedule URLs for a team. Soccer uses ESPN's "all" competitions path so
+ * Champions League / cup games aren't dropped from form and fixtures (the
+ * league-scoped path only lists that league's matches).
+ */
+export function espnScheduleUrls(team: Pick<ResolvedTeam, "sport" | "base" | "teamId">): { results: string; fixtures?: string } {
+  if (team.sport === "soccer") {
+    const all = `${ESPN_BASE}/soccer/all/teams/${team.teamId}/schedule`;
+    return { results: all, fixtures: `${all}?fixture=true` };
+  }
+  return { results: `${team.base}/teams/${team.teamId}/schedule` };
+}
 
 export interface EspnGame {
   eventId: string;
@@ -107,20 +120,25 @@ export const espnWorker: Worker = {
     log(`Matched ${team.displayName} (${team.sport}/${team.league}, id ${team.teamId}, score ${team.score.toFixed(0)})`);
 
     const { base, teamId } = team;
+    if (team.alternatives?.length) log(`Ambiguous name: also matched ${team.alternatives.join(", ")}`);
     const isSoccer = team.sport === "soccer";
+    const schedUrls = espnScheduleUrls(team);
     log("Fetching team detail, roster, schedule, news, injuries...");
     const [detail, roster, sched, fixtures, news, leagueInj] = await Promise.all([
       soft(get(`${base}/teams/${teamId}`), "team detail", log),
       soft(get(`${base}/teams/${teamId}/roster`), "roster", log),
-      soft(get(`${base}/teams/${teamId}/schedule`), "schedule", log),
-      isSoccer ? soft(get(`${base}/teams/${teamId}/schedule?fixture=true`), "fixtures", log) : Promise.resolve(undefined),
+      soft(get(schedUrls.results), "schedule", log),
+      schedUrls.fixtures ? soft(get(schedUrls.fixtures), "fixtures", log) : Promise.resolve(undefined),
       soft(get(`${base}/news?team=${teamId}&limit=25`), "news", log),
       soft(get(`${base}/injuries`, 30000), "league injuries", log),
     ]);
 
     const t = (detail as any)?.team ?? {};
     const recordItems: any[] = t.record?.items ?? [];
-    const record = recordItems.find((i) => i.type === "total")?.summary ?? recordItems[0]?.summary;
+    const rawRecord: string | undefined = recordItems.find((i) => i.type === "total")?.summary ?? recordItems[0]?.summary;
+    // ESPN soccer summaries are wins-draws-losses ("11-4-1"); label them so they
+    // aren't misread as W-L-T.
+    let record = isSoccer && rawRecord && /^\d+-\d+-\d+$/.test(rawRecord) ? `W-D-L ${rawRecord}` : rawRecord;
     const recordSplits = Object.fromEntries(recordItems.filter((i) => i.summary).map((i) => [i.type ?? i.description, i.summary]));
     const venueObj = t.franchise?.venue ?? t.venue;
     const venue = venueObj?.fullName
@@ -134,8 +152,39 @@ export const espnWorker: Worker = {
 
     // Schedule: merge results + fixtures, dedupe by event id, sort by date.
     const byId = new Map<string, EspnGame>();
-    for (const g of [...parseEspnEvents((sched as any)?.events, teamId), ...parseEspnEvents((fixtures as any)?.events, teamId)]) byId.set(g.eventId, g);
+    const extra: any[] = [];
+    let prevSeasonYear: number | undefined;
+    if (!isSoccer && sched) {
+      // The default schedule only covers ESPN's "requested" season type:
+      // off-season returns next season's (unplayed) schedule, and the
+      // postseason returns playoff games only. Backfill completed games.
+      const rs = (sched as any).requestedSeason;
+      const year = Number(rs?.year);
+      const hasResults = parseEspnEvents((sched as any).events, teamId).some((g) => g.result);
+      const url = schedUrls.results;
+      if (Number.isFinite(year) && Number(rs?.type) === 3) {
+        extra.push(await soft(get(`${url}?season=${year}&seasontype=2`), "regular-season schedule", log));
+      } else if (Number.isFinite(year) && !hasResults) {
+        log("No completed games in current schedule (off-season?) - fetching previous season");
+        prevSeasonYear = year - 1;
+        extra.push(
+          ...(await Promise.all([
+            soft(get(`${url}?season=${year - 1}&seasontype=2`), "previous-season schedule", log),
+            soft(get(`${url}?season=${year - 1}&seasontype=3`), "previous postseason schedule", log),
+          ])),
+        );
+      }
+    }
+    for (const src of [sched, fixtures, ...extra]) for (const g of parseEspnEvents((src as any)?.events, teamId)) byId.set(g.eventId, g);
     const games = [...byId.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+    if (!record && prevSeasonYear != null && extra[0]) {
+      // Off-season: ESPN drops the record; derive last regular season's from its full schedule.
+      const reg = parseEspnEvents((extra[0] as any)?.events, teamId).filter((g) => g.result);
+      const w = reg.filter((g) => g.result!.startsWith("W")).length;
+      const l = reg.filter((g) => g.result!.startsWith("L")).length;
+      const d = reg.length - w - l;
+      if (reg.length) record = `${w}-${l}${d ? `-${d}` : ""} (${prevSeasonYear} regular season, off-season now)`;
+    }
     const recentGames = games.filter((g) => g.result).slice(-10).reverse();
     const upcomingGames = games.filter((g) => !g.result && Date.parse(g.date) > Date.now() - 6 * 3600e3).slice(0, 10);
     const nextEventId: string | undefined = upcomingGames[0]?.eventId ?? t.nextEvent?.[0]?.id;
@@ -157,7 +206,10 @@ export const espnWorker: Worker = {
     // roster injury flags, then to the next game's summary.
     let injuries: ReturnType<typeof parseInjury>[] = [];
     const teamInj = ((leagueInj as any)?.injuries ?? []).find((x: any) => String(x.id) === teamId);
-    if (teamInj?.injuries?.length) injuries = teamInj.injuries.map(parseInjury);
+    // ESPN's injury feed also carries plain player-news blurbs with status
+    // "Active" (e.g. "X caught one pass..."); those aren't injuries.
+    const isInjury = (j: any) => !/^active$/i.test(String(j?.status ?? "").trim());
+    if (teamInj?.injuries?.length) injuries = teamInj.injuries.filter(isInjury).map(parseInjury);
     if (!injuries.length && roster) {
       const groups: any[] = (roster as any).athletes ?? [];
       const flat: any[] = groups.length && Array.isArray(groups[0]?.items) ? groups.flatMap((g) => g.items ?? []) : groups;
@@ -168,7 +220,7 @@ export const espnWorker: Worker = {
     if (!injuries.length && nextEventId) {
       const summ: any = await soft(get(`${base}/summary?event=${nextEventId}`), "next-game summary (injuries)", log);
       const entry = (summ?.injuries ?? []).find((x: any) => String(x.team?.id) === teamId);
-      if (entry?.injuries?.length) injuries = entry.injuries.map(parseInjury);
+      if (entry?.injuries?.length) injuries = entry.injuries.filter(isInjury).map(parseInjury);
     }
 
     const data = {
@@ -176,6 +228,7 @@ export const espnWorker: Worker = {
       sport: team.sport,
       league: team.league,
       displayName: t.displayName ?? team.displayName,
+      ...(team.alternatives?.length ? { ambiguousMatch: `"${req.team}" also matched: ${team.alternatives.join(", ")}` } : {}),
       abbreviation: t.abbreviation ?? team.abbreviation,
       record,
       recordSplits,

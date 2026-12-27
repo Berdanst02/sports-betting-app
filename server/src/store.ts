@@ -25,11 +25,22 @@ export function createJob(job: Job): LiveJob {
   return lj;
 }
 
+/** Finished jobs stay in memory this long (for SSE replay), then are served from disk. */
+const LIVE_TTL_MS = 30 * 60_000;
+
 export function emit(jobId: string, e: WorkerEvent) {
   const lj = live.get(jobId);
   if (!lj) return;
   lj.events.push(e);
-  for (const l of lj.listeners) l(e);
+  for (const l of lj.listeners) {
+    try {
+      l(e);
+    } catch {
+      /* a broken subscriber must not break the job */
+    }
+  }
+  // Drop finished jobs from memory after a while (their JSON is on disk) so the live map doesn't grow forever.
+  if (e.type === "done") setTimeout(() => live.get(jobId) === lj && live.delete(jobId), LIVE_TTL_MS).unref();
 }
 
 /** Subscribe to a job's events; replays history first. Returns unsubscribe or null if unknown. */
@@ -46,7 +57,12 @@ export function getLive(jobId: string) {
 }
 
 export function persist(job: Job) {
-  fs.writeFileSync(path.join(DATA_DIR, `${job.id}.json`), JSON.stringify(job, null, 2));
+  try {
+    fs.writeFileSync(path.join(DATA_DIR, `${job.id}.json`), JSON.stringify(job, null, 2));
+  } catch (e) {
+    // Never let a disk error escape into a job's error handler (it would become an unhandled rejection and crash the server).
+    console.error(`Could not save job ${job.id}:`, e instanceof Error ? e.message : e);
+  }
 }
 
 export function loadJob(id: string): Job | undefined {
@@ -55,7 +71,11 @@ export function loadJob(id: string): Job | undefined {
   if (!/^[\w-]+$/.test(id)) return undefined;
   const f = path.join(DATA_DIR, `${id}.json`);
   if (!fs.existsSync(f)) return undefined;
-  return JSON.parse(fs.readFileSync(f, "utf8")) as Job;
+  try {
+    return JSON.parse(fs.readFileSync(f, "utf8")) as Job;
+  } catch {
+    return undefined; // corrupt file
+  }
 }
 
 export function listJobs() {
@@ -64,7 +84,7 @@ export function listJobs() {
     if (!f.endsWith(".json")) continue;
     try {
       const j = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf8")) as Job;
-      byId.set(j.id, j);
+      if (typeof j?.id === "string" && j.req && typeof j.createdAt === "string") byId.set(j.id, j); // skip non-job JSON
     } catch {
       /* skip corrupt */
     }

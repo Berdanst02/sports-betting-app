@@ -15,21 +15,21 @@ const META: Record<Budget, { title: string; mult: string; fill: number; team: st
     mult: "~1×",
     fill: 25,
     team: "2 Claude researchers (results & schedule, roster & injuries), 2 web searches each.",
-    bets: "Claude checks 2 games, 2 searches each. Chrome: 1 odds-comparison page per league (lists FanDuel).",
+    bets: "Claude checks 2 games, 2 searches each. Chrome modes (any budget): 1 odds-comparison agent per league with games.",
   },
   medium: {
     title: "Medium",
     mult: "~2×",
     fill: 50,
     team: "4 researchers (adds news & sentiment, betting market), 3 web searches each.",
-    bets: "Claude checks 4 games, 3 searches each. Chrome: 1 comparison page per league.",
+    bets: "Claude checks 4 games, 3 searches each. Chrome modes: 1 comparison agent per league with games.",
   },
   high: {
     title: "High",
     mult: "~4×",
     fill: 100,
     team: "All 6 Claude researchers, 5 web searches each.",
-    bets: "Claude checks 6 games, 4 searches each. Chrome: adds a direct FanDuel page read per league.",
+    bets: "Claude checks 6 games, 5 searches each. Chrome modes: still 1 comparison agent per league with games (no direct sportsbook reads — the extension blocks them).",
   },
 };
 
@@ -66,7 +66,8 @@ export function BudgetPicker({ value, onChange, mode }: Props) {
   return (
     <div className="field budget-field">
       <span>
-        Token budget <em className="opt">free collectors (ESPN, Wikipedia, Google News, ESPN odds) always run</em>
+        Token budget{" "}
+        <em className="opt">{mode === "team" ? "free collectors (ESPN, Wikipedia, Google News, ESPN odds) always run" : "free odds feeds (public odds pages, ESPN) always run"}</em>
       </span>
       <div className="provider-switch budget-switch" role="radiogroup" aria-label="Token budget">
         {BUDGETS.map((b) => {

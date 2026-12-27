@@ -77,7 +77,9 @@ export async function fetchOdds(
       if (!games.length && web.failedLeagues.length === valid.length)
         throw new Error(`Odds fetch failed for every league: ${warnings.join(" | ")}`);
       games.sort((a, b) => a.commence.localeCompare(b.commence));
-      return { fetchedAt, source: "web", games, warnings };
+      // no web page delivered anything and ESPN filled in: say so
+      const espnOnly = !web.sitesUsed.length && games.length > 0 && !web.games.length;
+      return { fetchedAt, source: espnOnly ? "espn" : "web", games, warnings };
     }
   }
 

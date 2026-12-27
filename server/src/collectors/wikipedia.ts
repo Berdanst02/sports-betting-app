@@ -30,30 +30,47 @@ export const wikipediaWorker: Worker = {
     const get = async (u: string) => fetchJson(u, { signal, headers: HEADERS });
     const search = async (q: string, limit = 8): Promise<{ title: string; snippet: string }[]> => {
       const j: any = await get(`${API}?action=query&list=search&format=json&srlimit=${limit}&srsearch=${encodeURIComponent(q)}`);
+      // The Action API reports errors (e.g. "ratelimited") inside an HTTP 200.
+      if (j?.error) throw new Error(`Wikipedia API error: ${j.error.code ?? ""} ${j.error.info ?? ""}`.trim());
       return j?.query?.search ?? [];
     };
 
     const qTeam = norm(req.team);
-    const isSeasonTitle = (t: string) => /\b(19|20)\d{2}(–|-|–)?(\d{2,4})?\b.*\bseason\b/i.test(t);
+    // College season pages end in "team" ("2026–27 Duke Blue Devils men's basketball team").
+    const isSeasonTitle = (t: string) => /\b(19|20)\d{2}(–|-|–)?(\d{2,4})?\b.*\b(season|team)\b/i.test(t);
 
     let teamTitle: string | undefined;
+    let ordered: string[] = [];
     try {
       log(`Searching Wikipedia for "${req.team} ${SPORT_WORD[req.sport]} team"...`);
       const hits = await search(`${req.team} ${SPORT_WORD[req.sport]} team`.trim());
       // Prefer the page whose title is the team name itself; skip season / list pages.
       const candidates = hits.filter((h) => !isSeasonTitle(h.title) && !/^list of/i.test(h.title));
-      teamTitle =
-        candidates.find((h) => norm(h.title) === qTeam)?.title ??
-        candidates.find((h) => norm(h.title).startsWith(qTeam))?.title ??
-        candidates.find((h) => norm(h.title).includes(qTeam) || qTeam.includes(norm(h.title)))?.title ??
-        candidates[0]?.title;
+      const prefs = [
+        (h: { title: string }) => norm(h.title) === qTeam,
+        (h: { title: string }) => norm(h.title).startsWith(qTeam),
+        (h: { title: string }) => norm(h.title).includes(qTeam) || qTeam.includes(norm(h.title)),
+        () => true,
+      ];
+      ordered = [...new Set(prefs.flatMap((f) => candidates.filter(f).map((h) => h.title)))];
+      teamTitle = ordered[0];
     } catch (e) {
       return { ok: false, error: `Wikipedia search failed: ${errMsg(e)}`, data: null, sources };
     }
     if (!teamTitle) return { ok: false, error: `No Wikipedia page found for "${req.team}"`, data: null, sources };
+    // Skip disambiguation pages ("Texas Rangers" -> "Texas Rangers (baseball)").
+    let summary: any;
+    for (const title of ordered.slice(0, 3)) {
+      const s: any = await soft(get(REST + encodeURIComponent(title.replace(/ /g, "_"))), "team summary", log);
+      if (s?.type === "disambiguation") {
+        log(`"${title}" is a disambiguation page; trying next result`);
+        continue;
+      }
+      teamTitle = title;
+      summary = s;
+      break;
+    }
     log(`Team page: ${teamTitle}`);
-
-    const summary: any = await soft(get(REST + encodeURIComponent(teamTitle.replace(/ /g, "_"))), "team summary", log);
     if (summary) sources.push({ title: `Wikipedia - ${teamTitle}`, url: summary.content_urls?.desktop?.page ?? pageUrl(teamTitle), fetchedAt: nowIso() });
 
     // Current season page. Season naming: single-year ("2026 Kansas City Chiefs
@@ -62,9 +79,12 @@ export const wikipediaWorker: Worker = {
     const now = new Date();
     const y = now.getUTCFullYear();
     const lateYear = now.getUTCMonth() >= 6;
-    const canonical = summary?.title ?? teamTitle;
-    const split = (start: number) => `${start}–${String(start + 1).slice(2)} ${canonical} season`;
-    const single = (yr: number) => `${yr} ${canonical} season`;
+    // Drop disambiguators: "Texas Rangers (baseball)" -> "2026 Texas Rangers season".
+    const canonical = String(summary?.title ?? teamTitle).replace(/\s*\([^)]*\)$/, "");
+    // College programs ("Duke Blue Devils men's basketball") title seasons "... team".
+    const suffix = /\b(football|basketball|baseball|hockey|soccer|lacrosse|volleyball)$/i.test(canonical) ? "team" : "season";
+    const split = (start: number) => `${start}–${String(start + 1).slice(2)} ${canonical} ${suffix}`;
+    const single = (yr: number) => `${yr} ${canonical} ${suffix}`;
     const guesses = lateYear ? [single(y), split(y), split(y - 1)] : [split(y - 1), single(y), single(y - 1), split(y)];
     let season: { title: string; url: string; extract?: string } | undefined;
     try {

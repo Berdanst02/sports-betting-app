@@ -23,7 +23,7 @@ function GameRow({ g, upcoming }: { g: Game; upcoming?: boolean }) {
         {upcoming || !result ? (
           <Chip tone="blue">upcoming</Chip>
         ) : (
-          <Chip tone={resultTone(result)}>{result}{g.score && g.result && !g.result.includes(g.score) ? ` (${g.score})` : ""}</Chip>
+          <Chip tone={resultTone(result)}>{result}{str(g.score) && str(g.result) && !str(g.result).includes(str(g.score)) ? ` (${str(g.score)})` : ""}</Chip>
         )}
       </div>
     </div>

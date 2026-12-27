@@ -101,14 +101,25 @@ interface Page {
   ageS: number;
 }
 
+// A site that answered 403/429 (blocked / rate-limited) is left alone for a while instead of being asked again
+// for every remaining day / league page.
+const BLOCK_MS = 10 * 60_000;
+const blockedUntil = new Map<string, number>();
+
 export async function getPage(url: string, signal: AbortSignal): Promise<Page> {
+  const host = new URL(url).host;
+  if ((blockedUntil.get(host) ?? 0) > Date.now())
+    throw new Error(`${host} blocked/rate-limited us a few minutes ago; not asking again yet (${url})`);
   const res = await fetch(url, {
     headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9" },
     redirect: "follow",
     signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
   });
   const text = await res.text();
-  if (res.status === 403 || res.status === 429) throw new Error(`HTTP ${res.status} (blocked/rate-limited) for ${url}`);
+  if (res.status === 403 || res.status === 429) {
+    blockedUntil.set(host, Date.now() + BLOCK_MS);
+    throw new Error(`HTTP ${res.status} (blocked/rate-limited) for ${url}`);
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return { text, ageS: Number(res.headers.get("age") ?? 0) || 0 };
 }
@@ -252,13 +263,13 @@ export function parseActionNetwork(html: string, leagues: LeagueKey[], wanted: M
       if (wanted.includes("spreads")) {
         const h = pick(ev.spread, "home");
         const a = pick(ev.spread, "away");
-        if (h && a && typeof h.value === "number" && typeof a.value === "number")
+        if (h && a && typeof h.value === "number" && typeof a.value === "number" && Math.abs(h.value + a.value) < 1e-9)
           add("spreads", [{ name: home, price: h.odds, point: h.value }, { name: away, price: a.odds, point: a.value }]);
       }
       if (wanted.includes("totals")) {
         const o = pick(ev.total, "over");
         const u = pick(ev.total, "under");
-        if (o && u && typeof o.value === "number" && o.value > 0)
+        if (o && u && typeof o.value === "number" && o.value > 0 && u.value === o.value)
           add("totals", [{ name: "Over", price: o.odds, point: o.value }, { name: "Under", price: u.odds, point: u.value }]);
       }
     }
@@ -269,21 +280,64 @@ export function parseActionNetwork(html: string, leagues: LeagueKey[], wanted: M
 
 // ---------------- merge + orchestration ----------------
 
-const teamWords = (s: string) =>
-  decode(s)
+// Spelling variants different sites use for the same team (applied to the lower-cased, space-joined words).
+const TEAM_ALIASES: [RegExp, string][] = [
+  [/\buconn\b/g, "connecticut"],
+  [/\bumass\b/g, "massachusetts"],
+  [/\bole miss\b/g, "mississippi"],
+  [/\bpitt\b/g, "pittsburgh"],
+  [/\bnc state\b/g, "north carolina state"],
+  [/\bse louisiana\b/g, "southeastern louisiana"],
+  [/\bse missouri\b/g, "southeast missouri"],
+  [/\butd\b/g, "united"],
+  [/\bman (?=united|city)/g, "manchester "],
+  [/\bmunchen\b/g, "munich"],
+  [/^psg$/, "paris saint germain"],
+  [/\bhawai i\b/g, "hawaii"],
+];
+
+/** Normalized words of a team name ("St. John's" -> saint johns, "Michigan St." -> michigan state). */
+export const teamWords = (s: string) => {
+  let t = decode(s)
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/\bst\.?(?=\s)/g, "state")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['\u2019]/g, "")
+    // "St." first (or after "Mount") is Saint ("St. John's", "Mount St. Mary's"); elsewhere State ("Michigan St.")
+    .replace(/^st\b\.?/, "saint")
+    .replace(/\b(mount|mt\.?) st\b\.?/g, "$1 saint")
+    .replace(/\bst\.?(?=\s|$)/g, "state")
     .replace(/^la\s/, "los angeles ")
     .replace(/[^a-z0-9 ]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean);
+    .replace(/\band\b/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\b([a-z]+) s\b/g, "$1s") // "Saint Joseph S Hawks" (a slug-derived name) = "Saint Joseph's Hawks"
+    .trim();
+  for (const [re, to] of TEAM_ALIASES) t = t.replace(re, to);
+  return t.split(" ").filter(Boolean);
+};
+
+// A shorter name that is the START of a longer one is a different school when the longer one continues with one
+// of these ("Texas" / "Texas Tech", "Miami" / "Miami (OH)", "Florida" / "Florida A&M") ...
+const NOT_AFTER = new Set([
+  "state", "tech", "a", "am", "atlantic", "international", "christian", "baptist", "southern", "central", "oh",
+  "marymount", "chicago", "gulf", "valley", "city", "wilmington", "upstate", "commerce", "corpus", "arlington", "rio",
+  "san", "el", "pine", "little", "poly", "wesleyan",
+]);
+// ... and a shorter name that is the END of a longer one is a different school/club after one of these
+// ("Kentucky" / "Western Kentucky", "Virginia" / "West Virginia", "Milan" / "Inter Milan").
+const NOT_BEFORE = new Set([
+  "north", "south", "east", "west", "northern", "southern", "eastern", "western", "central", "middle", "coastal",
+  "northeastern", "northwestern", "southeastern", "southwestern", "southeast", "inter", "new",
+]);
+
+/** NOT_BEFORE words that are also a whole team name on their own (a following "State" is still caught by NOT_AFTER). */
+const LONE_TEAM_OK = new Set(["inter", "new", "northwestern", "northeastern"]);
 
 /**
  * Same team? Exact match, or the shorter name is the START or END of the longer one, word for word:
- * "Iowa State" = "Iowa State Cyclones", "Chiefs" = "Kansas City Chiefs", but "Arizona" != "Northern Arizona Lumberjacks"
- * and "Iowa" != "Iowa State Cyclones" (unless that is the only way to read it, see mergeGames).
+ * "Iowa State" = "Iowa State Cyclones", "Chiefs" = "Kansas City Chiefs", but "Arizona" != "Northern Arizona",
+ * "Iowa" != "Iowa State Cyclones", "Texas" != "Texas Tech" (see NOT_AFTER / NOT_BEFORE).
  */
 export function sameTeam(x: string, y: string): boolean {
   const a = teamWords(x);
@@ -291,10 +345,10 @@ export function sameTeam(x: string, y: string): boolean {
   if (!a.length || !b.length) return false;
   if (a.join(" ") === b.join(" ")) return true;
   const [s, l] = a.length <= b.length ? [a, b] : [b, a];
-  const prefix = s.every((w, i) => l[i] === w);
-  const suffix = s.every((w, i) => l[l.length - s.length + i] === w);
-  // "Iowa" must not swallow "Iowa State ...": a prefix match may not stop right before "state"
-  if (prefix && l[s.length] === "state") return false;
+  // (a lone direction word is never a whole team: "Southern" / "Southern Miss"; except the schools that ARE one word:
+  // "Northwestern" = "Northwestern Wildcats", "Northeastern" = "Northeastern Huskies")
+  const prefix = s.every((w, i) => l[i] === w) && !NOT_AFTER.has(l[s.length]) && !(s.length === 1 && NOT_BEFORE.has(s[0]) && !LONE_TEAM_OK.has(s[0]));
+  const suffix = s.every((w, i) => l[l.length - s.length + i] === w) && !NOT_BEFORE.has(l[l.length - s.length - 1]);
   return prefix || suffix;
 }
 
@@ -303,7 +357,10 @@ export function mergeGames(base: GameOdds[], extra: GameOdds[], opts: { enrichOn
   let added = 0;
   for (const e of extra) {
     const t = Date.parse(e.commence);
-    const near = base.filter((b) => b.league === e.league && Math.abs(Date.parse(b.commence) - t) <= 3 * 3600_000);
+    // Start times differ between sites (Covers lists every Boxing Day kickoff at 10:00 ET). Two games between the same
+    // teams can't be 12 h apart in soccer/football; in baseball (doubleheaders) / basketball / hockey keep 3 h.
+    const win = (e.sport === "soccer" || e.sport === "football" ? 12 : 3) * 3600_000;
+    const near = base.filter((b) => b.league === e.league && Math.abs(Date.parse(b.commence) - t) <= win);
     // BOTH teams must match (straight, or swapped for neutral-site listings).
     let match = near.find((b) => sameTeam(b.home, e.home) && sameTeam(b.away, e.away));
     let swapped = false;
@@ -335,13 +392,27 @@ export function mergeGames(base: GameOdds[], extra: GameOdds[], opts: { enrichOn
 
 const implied = (p: number) => (p > 0 ? 100 / (p + 100) : -p / (-p + 100));
 
+// How far (points) a book's spread / total line may sit from the median line of the game's other books.
+const LINE_TOL: Record<GameOdds["sport"], { spreads: number; totals: number }> = {
+  basketball: { spreads: 4, totals: 6 },
+  football: { spreads: 3.5, totals: 4 },
+  hockey: { spreads: 1.25, totals: 1.5 },
+  baseball: { spreads: 1.25, totals: 1.5 },
+  soccer: { spreads: 1.25, totals: 1.25 },
+};
+
 /**
  * Safety net: with 3+ books on a game's moneyline, drop any book whose (de-vigged) home win chance is more than
- * 15 points from the median of all books. That is never a real price difference; it means a page or merge error.
+ * 15 points (8 points with 5+ books) from the median of all books. Real books sit within ~3 points of each other;
+ * anything further is a page/merge error or a stale placeholder line (e.g. -110/-110 days before the game).
+ * Same for spread / total LINES with 4+ books: a line far from the median (an alternate line shown as the main one,
+ * a flipped sign, a stale opener) is dropped.
  */
 export function dropOutliers(games: GameOdds[]): string[] {
   const dropped: string[] = [];
+  const mid = (xs: number[]) => xs[Math.floor(xs.length / 2)];
   for (const g of games) {
+    const bad = new Set<BookMarket>();
     const ml = g.markets.filter((m) => m.key === "h2h");
     const probs = ml.map((m) => {
       const ps = m.outcomes.map((o) => implied(o.price));
@@ -349,12 +420,27 @@ export function dropOutliers(games: GameOdds[]): string[] {
       return h < 0 ? NaN : ps[h] / ps.reduce((a, b) => a + b, 0);
     });
     const ok = probs.filter(Number.isFinite).sort((a, b) => a - b);
-    if (ok.length < 3) continue;
-    const med = ok[Math.floor(ok.length / 2)];
-    const bad = new Set(ml.filter((_, i) => !Number.isFinite(probs[i]) || Math.abs(probs[i] - med) > 0.15));
+    if (ok.length >= 3) {
+      const med = mid(ok);
+      const tol = ok.length >= 5 ? 0.08 : 0.15;
+      ml.forEach((m, i) => (!Number.isFinite(probs[i]) || Math.abs(probs[i] - med) > tol) && bad.add(m));
+    }
+    for (const key of ["spreads", "totals"] as const) {
+      const ms = g.markets.filter((m) => m.key === key);
+      const line = (m: BookMarket) =>
+        key === "spreads" ? m.outcomes.find((o) => o.name === g.home)?.point : m.outcomes[0]?.point;
+      const pts = ms.map(line).filter((x): x is number => typeof x === "number").sort((a, b) => a - b);
+      if (pts.length < 4) continue;
+      const med = mid(pts);
+      const tol = LINE_TOL[g.sport]?.[key] ?? 4;
+      for (const m of ms) {
+        const p = line(m);
+        if (p == null || Math.abs(p - med) > tol) bad.add(m);
+      }
+    }
     if (!bad.size) continue;
     g.markets = g.markets.filter((m) => !bad.has(m));
-    for (const m of bad) dropped.push(`${g.away} @ ${g.home} ${m.book}`);
+    for (const m of bad) dropped.push(`${g.away} @ ${g.home} ${m.book} ${m.key}`);
   }
   return dropped;
 }
@@ -429,6 +515,8 @@ export async function fetchWebOdds(
       await polite();
       try {
         const { text } = await getPage(`https://www.vegasinsider.com/${slug}/odds/las-vegas/?date=${iso}`, signal);
+        // even a day without games has the (empty) odds tables; none at all = the page layout changed
+        if (!/<tbody id="odds-table-/.test(text)) throw new Error(`VegasInsider page layout changed (no odds tables) for ${iso}`);
         pages++;
         for (const g of parseVegasInsider(text)) {
           if (!byId.has(g.id)) byId.set(g.id, g);
@@ -515,8 +603,8 @@ export async function fetchWebOdds(
   if (badEx) log(`[web] dropped ${badEx} exchange market(s) with broken/placeholder prices`);
   const dropped = dropOutliers(games);
   if (dropped.length) {
-    log(`[web] dropped ${dropped.length} outlier moneyline(s) that disagreed with every other book`);
-    warnings.push(`Dropped ${dropped.length} moneyline(s) far from all other books (likely a page/matching error): ${dropped.slice(0, 5).join("; ")}`);
+    log(`[web] dropped ${dropped.length} outlier market(s) that disagreed with every other book`);
+    warnings.push(`Dropped ${dropped.length} market(s) far from all other books (page/matching error or stale line): ${dropped.slice(0, 5).join("; ")}`);
   }
 
   const failedLeagues = leagues.filter((l) => !attempted.get(l) || (errored.get(l) ?? 0) >= (attempted.get(l) ?? 0));

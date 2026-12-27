@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { BetCandidate, MarketKey } from "../../betTypes";
-import { arr } from "../../util";
+import { arr, str } from "../../util";
 import { Empty } from "../dossier/common";
 import { VerdictChip } from "./BetBits";
 import { american, bookLabel, evClass, leagueLabel, MARKETS, marketLabel, pct, point, signedPct, startTime } from "./betUtil";
@@ -14,7 +14,7 @@ export function AllMarketsTab({ candidates }: { candidates: BetCandidate[] }) {
   const [q, setQ] = useState("");
   const [onlyPos, setOnlyPos] = useState(false);
 
-  const leagues = useMemo(() => [...new Set(all.map((c) => c.league))], [all]);
+  const leagues = useMemo(() => [...new Set(all.map((c) => c.league))].filter(Boolean), [all]);
 
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -34,7 +34,7 @@ export function AllMarketsTab({ candidates }: { candidates: BetCandidate[] }) {
     }
     return [...byGame.values()]
       .map((rows) =>
-        rows.sort((a, b) => (MARKET_ORDER[a.market] ?? 9) - (MARKET_ORDER[b.market] ?? 9) || a.selection.localeCompare(b.selection) || (a.point ?? 0) - (b.point ?? 0)),
+        rows.sort((a, b) => (MARKET_ORDER[a.market] ?? 9) - (MARKET_ORDER[b.market] ?? 9) || str(a.selection).localeCompare(str(b.selection)) || (a.point ?? 0) - (b.point ?? 0)),
       )
       .sort((a, b) => (new Date(a[0].commence).getTime() || 0) - (new Date(b[0].commence).getTime() || 0));
   }, [all, league, market, q, onlyPos]);
@@ -77,10 +77,10 @@ export function AllMarketsTab({ candidates }: { candidates: BetCandidate[] }) {
         <Empty>No markets match these filters.</Empty>
       ) : (
         <div className="stack">
-          {groups.map((rows) => {
+          {groups.map((rows, gi) => {
             const g = rows[0];
             return (
-              <section key={g.gameId || g.game} className="game-board">
+              <section key={g.gameId || g.game || gi} className="game-board">
                 <header className="game-board-head">
                   <div>
                     <span className="strong">{g.game}</span>
@@ -105,11 +105,11 @@ export function AllMarketsTab({ candidates }: { candidates: BetCandidate[] }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {rows.map((c) => (
-                        <tr key={c.id} className={c.ev > 0 ? "row-pos" : undefined} title={c.fairProbMethod}>
+                      {rows.map((c, ri) => (
+                        <tr key={c.id || ri} className={c.ev > 0 ? "row-pos" : undefined} title={c.fairProbMethod}>
                           <td className="nowrap">{marketLabel(c.market)}</td>
                           <td className="nowrap strong">
-                            {c.selection} {point(c.point, c.market)}
+                            {str(c.selection)} {point(c.point, c.market)}
                           </td>
                           <td className="nowrap">{bookLabel(c.book)}</td>
                           <td className="num mono">{american(c.americanOdds)}</td>

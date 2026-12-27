@@ -38,7 +38,14 @@ export const googlenewsWorker: Worker = {
   description: "Last 7 days of headlines (general + injury query) from Google News RSS",
   async run(ctx) {
     const { req, signal, log } = ctx;
-    const queries = [`"${req.team}" when:7d`, `"${req.team}" injury OR injuries when:7d`];
+    // One-word names ("Duke", "Rangers", "Miami") and college programs pull in
+    // other sports/teams; pin the sport keyword for those. Soccer is skipped
+    // (UK outlets say "football").
+    const sportWord: Record<string, string> = { football: "football", basketball: "basketball", baseball: "baseball", hockey: "hockey" };
+    const word = sportWord[req.sport];
+    const ambiguous = req.team.trim().split(/\s+/).length <= 1 || /college|ncaa|cfb|cbb/i.test(req.league ?? "");
+    const pin = word && ambiguous && !new RegExp(`\\b${word}\\b`, "i").test(req.team) ? ` ${word}` : "";
+    const queries = [`"${req.team}"${pin} when:7d`, `"${req.team}"${pin} injury OR injuries when:7d`];
     const sources: SourceRef[] = [];
     const errors: string[] = [];
     const results = await Promise.all(

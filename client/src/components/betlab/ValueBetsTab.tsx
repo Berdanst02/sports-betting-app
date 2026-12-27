@@ -1,8 +1,8 @@
 import { Fragment, useMemo, useState } from "react";
-import type { BetCandidate } from "../../betTypes";
+import type { BetCandidate, BetCard } from "../../betTypes";
 import { arr } from "../../util";
 import { Empty } from "../dossier/common";
-import { ConfidenceChip, VerdictChip } from "./BetBits";
+import { BestEvSeenNote, ConfidenceChip, VerdictChip } from "./BetBits";
 import {
   american,
   bookLabel,
@@ -90,7 +90,7 @@ export function SortTh({ label, active, dir, onClick, num }: { label: string; ac
   );
 }
 
-export function ValueBetsTab({ bets, minEv }: { bets: BetCandidate[]; minEv?: number }) {
+export function ValueBetsTab({ bets, minEv, bestEvSeen, books = [] }: { bets: BetCandidate[]; minEv?: number; bestEvSeen?: BetCard["bestEvSeen"]; books?: string[] }) {
   const rows = useMemo(() => arr<BetCandidate>(bets).filter(Boolean), [bets]);
   const { sorted, key, dir, toggle } = useSorted<BetCandidate, SortKey>(rows, ACCESSORS, "ev");
   const [open, setOpen] = useState<string | null>(null);
@@ -100,9 +100,10 @@ export function ValueBetsTab({ bets, minEv }: { bets: BetCandidate[]; minEv?: nu
       <Empty>
         <div className="stack-tight">
           <div className="strong">No +EV bets cleared the bar{typeof minEv === "number" ? ` (min EV ${pct(minEv)})` : ""}.</div>
+          <BestEvSeenNote best={bestEvSeen} books={books} />
           <div className="muted">
             That's normal and it's good discipline. Books price most markets efficiently; on many slates nothing is worth betting. Check back closer to game time,
-            add leagues, or lower the min EV — but don't force action.
+            add leagues{books.length <= 1 ? ", add more books you can bet at" : ""}, or lower the min EV — but don't force action.
           </div>
         </div>
       </Empty>
@@ -129,11 +130,11 @@ export function ValueBetsTab({ bets, minEv }: { bets: BetCandidate[]; minEv?: nu
             </tr>
           </thead>
           <tbody>
-            {sorted.map((c) => {
+            {sorted.map((c, ri) => {
               const isOpen = open === c.id;
               const notes = arr<string>(c.notes);
               return (
-                <Fragment key={c.id}>
+                <Fragment key={c.id || ri}>
                   <tr className={`clickable-row ${isOpen ? "open" : ""}`} onClick={() => setOpen(isOpen ? null : c.id)}>
                     <td>
                       <div className="cell-game">{c.game}</div>

@@ -3,7 +3,7 @@
 
 import { fetchJson, nowIso } from "../http.js";
 import type { SourceRef, Worker } from "../types.js";
-import { parseEspnEvents } from "./espn.js";
+import { espnScheduleUrls, parseEspnEvents } from "./espn.js";
 import { errMsg, resolveEspnTeam, soft } from "./espnShared.js";
 
 const fmtOdds = (n: unknown) => {
@@ -90,12 +90,16 @@ export const oddsWorker: Worker = {
     const { base, teamId } = team;
     log(`Matched ${team.displayName} (${team.league}); finding upcoming games...`);
 
+    const schedUrls = espnScheduleUrls(team);
     const [detail, sched, fixtures] = await Promise.all([
       soft(get(`${base}/teams/${teamId}`), "team detail", log),
-      soft(get(`${base}/teams/${teamId}/schedule`), "schedule", log),
-      team.sport === "soccer" ? soft(get(`${base}/teams/${teamId}/schedule?fixture=true`), "fixtures", log) : Promise.resolve(undefined),
+      soft(get(schedUrls.results), "schedule", log),
+      schedUrls.fixtures ? soft(get(schedUrls.fixtures), "fixtures", log) : Promise.resolve(undefined),
     ]);
-    const all = [...parseEspnEvents((sched as any)?.events, teamId), ...parseEspnEvents((fixtures as any)?.events, teamId)].sort(
+    const byId = new Map(
+      [...parseEspnEvents((sched as any)?.events, teamId), ...parseEspnEvents((fixtures as any)?.events, teamId)].map((g) => [g.eventId, g] as const),
+    );
+    const all = [...byId.values()].sort(
       (a, b) => Date.parse(a.date) - Date.parse(b.date),
     );
     const upcoming = all.filter((g) => !g.result && Date.parse(g.date) > Date.now() - 4 * 3600e3);
@@ -113,7 +117,7 @@ export const oddsWorker: Worker = {
     const eventIds = ids;
     if (!eventIds.length) return { ok: false, error: "No upcoming games found on ESPN (off-season?)", data: { lines: [], notes: ["No games found"] }, sources };
 
-    log(`Fetching odds for ${eventIds.length} upcoming game(s)...`);
+    log(`Fetching odds for ${eventIds.length - finalIds.size} upcoming game(s)${finalIds.size ? " + last result" : ""}...`);
     const summaries = await Promise.all(eventIds.map((id) => soft(get(`${base}/summary?event=${id}`), `summary ${id}`, log)));
 
     const lines: Line[] = [];

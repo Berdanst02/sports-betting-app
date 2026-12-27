@@ -222,7 +222,8 @@ export const scoresAndOddsSite: WebOddsSite = {
       try {
         const { text } = await getPage(url, ctx.signal);
         const games = parseScoresAndOdds(text, league, wanted);
-        if (!games.length && /class="game-time"/.test(text) && /data-(moneyline|odds)/.test(text) && !/odds-table-(spread|total|moneyline)--/.test(text))
+        // even a day without games has the (empty) odds tables; none at all = the layout changed
+        if (!games.length && !/odds-table-(spread|total|moneyline)--/.test(text))
           throw new Error(`ScoresAndOdds layout changed (${url})`);
         ok++;
         for (const g of games) if (!byId.has(g.id)) byId.set(g.id, g);

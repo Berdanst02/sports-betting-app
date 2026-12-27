@@ -103,6 +103,8 @@ export interface Job {
   results: WorkerResult[];
   dossier?: TeamDossier;
   error?: string;
+  /** The job's step list (as sent in the "job" event), saved so a finished job can be replayed with the right cards. */
+  workers?: { id: string; label: string; kind: WorkerKind; description: string }[];
 }
 
 // ---- The unified output (produced by the synthesizer) ----

@@ -18,6 +18,8 @@ export interface ResolvedTeam extends EspnLeague {
   abbreviation?: string;
   score: number;
   raw: any; // the team object from /teams
+  /** Other teams that matched (almost) as well — the query was ambiguous. */
+  alternatives?: string[];
 }
 
 const SOCCER_LEAGUES = ["eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "usa.1", "ned.1", "por.1", "mex.1", "eng.2", "sco.1"];
@@ -93,9 +95,30 @@ export const norm = (s: unknown) =>
     .replace(/\s+/g, " ")
     .trim();
 
+// Common fan nicknames ESPN's name fields don't contain (normalized form).
+const NICKNAMES: Record<string, string> = {
+  "man united": "manchester united",
+  "man utd": "manchester united",
+  "man u": "manchester united",
+  "man city": "manchester city",
+  "wolves": "wolverhampton wanderers",
+  "barca": "barcelona",
+  "atleti": "atletico madrid",
+  "juve": "juventus",
+  "inter milan": "internazionale",
+  "niners": "49ers",
+  "sixers": "76ers",
+  "habs": "canadiens",
+  "cavs": "cavaliers",
+  "mavs": "mavericks",
+  "bolts": "lightning",
+  "connecticut": "uconn",
+};
+
 /** 0..100 match score between a user query and an ESPN team object. */
 export function scoreTeam(query: string, t: any): number {
-  const q = norm(query);
+  const nq = norm(query);
+  const q = NICKNAMES[nq] ?? nq;
   if (!q) return 0;
   const names = [t.displayName, t.shortDisplayName, t.name, t.nickname, t.location, `${t.location ?? ""} ${t.name ?? ""}`]
     .map(norm)
@@ -105,7 +128,8 @@ export function scoreTeam(query: string, t: any): number {
   if (abbr && q === abbr) best = 90;
   for (const n of names) {
     if (n === q) return 100;
-    if (n.length >= 3 && (q.includes(n) || n.includes(q))) {
+    // Substring match needs >= 3 chars on both sides ("la" must not match "ucla").
+    if (n.length >= 3 && q.length >= 3 && (q.includes(n) || n.includes(q))) {
       const ratio = Math.min(n.length, q.length) / Math.max(n.length, q.length);
       best = Math.max(best, 55 + 35 * ratio);
     }
@@ -123,6 +147,20 @@ function flattenTeams(json: any): any[] {
   return out;
 }
 
+// Team lists barely change; cache them so the ESPN and odds collectors (which
+// both resolve the team, in parallel) share one request per league.
+const TEAM_LIST_TTL_MS = 6 * 3600e3;
+const teamListCache = new Map<string, { at: number; p: Promise<any[]> }>();
+function teamList(url: string, signal?: AbortSignal): Promise<any[]> {
+  const hit = teamListCache.get(url);
+  if (hit && Date.now() - hit.at < TEAM_LIST_TTL_MS) return hit.p;
+  // No caller signal here: a shared request must not die with one job's abort.
+  const p = fetchJson(url, { retries: 1 }).then(flattenTeams);
+  teamListCache.set(url, { at: Date.now(), p });
+  p.then((t) => { if (!t.length) teamListCache.delete(url); }, () => teamListCache.delete(url));
+  return signal ? Promise.race([p, new Promise<never>((_, rej) => signal.addEventListener("abort", () => rej(signal.reason ?? new Error("aborted")), { once: true }))]) : p;
+}
+
 /**
  * Resolve the team across candidate leagues. Returns the best match with
  * score >= 50, or null. Stops early on an exact (100) match.
@@ -132,25 +170,32 @@ export async function resolveEspnTeam(
   opts: { signal?: AbortSignal; log?: (m: string) => void } = {},
 ): Promise<ResolvedTeam | null> {
   let best: ResolvedTeam | null = null;
+  const all: { score: number; name: string }[] = [];
   for (const c of candidateLeagues(req)) {
     if (opts.signal?.aborted) break;
     const base = `${ESPN_BASE}/${c.sport}/${c.league}`;
     let teams: any[] = [];
     try {
-      teams = flattenTeams(await fetchJson(`${base}/teams?limit=1000`, { signal: opts.signal, retries: 1 }));
+      teams = await teamList(`${base}/teams?limit=1000`, opts.signal);
     } catch (e) {
       opts.log?.(`ESPN ${c.league}: team list failed (${(e as Error).message})`);
       continue;
     }
     for (const t of teams) {
       const score = scoreTeam(req.team, t);
+      all.push({ score, name: `${t.displayName} (${c.league})` });
       if (!best || score > best.score) {
         best = { ...c, base, teamId: String(t.id), displayName: t.displayName, abbreviation: t.abbreviation, score, raw: t };
       }
     }
     if (best && best.score >= 100) break;
   }
-  return best && best.score >= 50 ? best : null;
+  if (!best || best.score < 50) return null;
+  // Flag near-ties ("New York" -> Rangers vs Islanders) so consumers can warn.
+  const me = `${best.displayName} (${best.league})`;
+  const alts = all.filter((x) => x.name !== me && x.score >= 50 && x.score >= best!.score - 5).map((x) => x.name);
+  if (alts.length) best.alternatives = alts.slice(0, 5);
+  return best;
 }
 
 export const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));

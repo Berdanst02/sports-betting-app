@@ -131,6 +131,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-2); box-s
 .provider-desc { color: var(--text-dim); font-size: 12.5px; }
 @media (max-width: 640px) { .provider-switch { grid-template-columns: 1fr; } }
 .budget-switch { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+/* "Bigger payouts" floor chips: one row of 5 (wraps on narrow screens) instead of 2 + 2 + 1. */
+.payout-chips { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 .budget-field { margin-top: 16px; }
 .budget-title { flex-wrap: wrap; }
 .budget-title .opt { margin-left: 0; font-size: 11px; }
@@ -472,6 +474,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-2); box-s
 .likely-warn { color: var(--orange); background: rgba(251, 146, 60, 0.08); border-radius: 7px; padding: 5px 8px; }
 
 .parlay-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.parlay-band { margin-top: 14px; }
+.parlay-band:first-of-type { margin-top: 6px; }
+.parlay-band-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--text); margin: 0 0 8px; padding-left: 8px; border-left: 3px solid var(--accent); }
 .parlay-card { background: var(--panel-solid); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .parlay-head { display: flex; justify-content: space-between; align-items: center; }
 .parlay-odds { font-size: 20px; font-weight: 800; color: var(--accent); }
@@ -522,3 +527,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-2); box-s
 
 .exp-neg { color: var(--red); font-weight: 600; }
 .exp-pos { color: var(--green); font-weight: 600; }
+
+/* Bet Lab: "Books I can bet at" groups, settings-conflict note, best-EV empty-state line, per-leg book */
+.book-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.book-group + .book-group { margin-top: 6px; }
+.book-group-label { min-width: 56px; text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; }
+.settings-conflict { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-left: 3px solid var(--orange); background: rgba(251, 146, 60, 0.06); border-radius: 6px; color: #fed7aa; line-height: 1.4; }
+.best-ev-note { color: var(--text); line-height: 1.45; }
+.leg-book { color: var(--text-dim); font-weight: 500; }

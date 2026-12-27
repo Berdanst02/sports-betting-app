@@ -70,22 +70,23 @@ For information only. No method guarantees profit. Bet responsibly (1-800-GAMBLE
 
 ### Bet Lab without API keys: Chrome browser agents
 
-Set **Odds source → Chrome browser agents**. For each league, two Claude in Chrome agents run in parallel in your own Chrome:
-- one reads **FanDuel's** league page;
-- one reads a multi-book **odds comparison** page (VegasInsider or Action Network), which supplies the consensus.
+Set **Odds source → Chrome browser agents** (ESPN supplies the game list) or **Public pages + Claude Chrome agents** (the free odds pages supply it). The free feed runs first. Then one Claude in Chrome agent per league that has games in the window reads a multi-book **odds comparison** page (VegasInsider, Action Network or Oddschecker; FanDuel is one of its columns) in your own Chrome. Leagues with no games, such as off-season leagues, get no agent and cost 0 tokens.
 
-Their results are merged with ESPN's game list. The agents run through Claude Code on your Claude subscription.
+- **Chrome browser agents:** browser reads are merged onto ESPN's game list and may add games ESPN didn't list.
+- **Public pages + Chrome agents:** the pages' game list is final. Browser reads only add books and markets the pages missed on games already listed; games the pages didn't list are ignored.
+
+No agent opens a sportsbook site such as FanDuel directly. The Claude in Chrome extension blocks sportsbook sites ("Claude cannot access this site") and asks not to work around it. If the extension blocks any site during a run, later agents in that run skip that site. The agents run through Claude Code on your Claude subscription.
 
 Requirements:
 - Chrome open, with the Claude extension installed and signed in to the same Claude account as Claude Code.
 - `CHROME_CONCURRENCY` (default 3) sets how many tabs run at once.
 
-The agents are hard-blocked from clicking, typing, running JavaScript or uploading files. They can only open tabs, navigate and read pages. Automated reading may be against FanDuel's terms; use at your own discretion.
+The agents are hard-blocked from clicking, typing, running JavaScript or uploading files. They can only open tabs, navigate and read pages. Automated reading may be against a site's terms; use at your own discretion.
 
 ## Free odds, budgets, and site lists
 
 - **Odds source "Public odds pages (free)"** (the default) reads 8 public odds sites with plain web requests: VegasInsider, Action Network, ScoresAndOdds, RotoWire (adds Circa, a sharp Vegas book), SportsLine, Pickswise (US books) plus Covers and SportsbookReview (location-based: from Canada they show Ontario books such as Sports Interaction, BET99, Betano, TonyBet). Kalshi and Polymarket prices (official public market-data APIs) are added as low-margin reference prices: they shape the consensus but are never offered as the price to bet. About 25 books, no keys, no Claude tokens. Copy-cat books (BET99/Betinia/Tooniebet) count as one; extreme long shots (<3% to win) are never listed as value bets. US-brand Ontario prices are kept as separate books (e.g. "DraftKings (ON)"). Games are merged only when both teams match, and any moneyline more than 15 points away from every other book is dropped as a data error. Test all sources live: `npx tsx src/betting/sources/web/all.check.ts nfl,nba,nhl,ncaab`.
-- **Budget (Low / Medium / High)** limits only the parts that spend Claude tokens: how many researchers run, how many searches each gets, how many games the analysts check, and whether Chrome mode reads FanDuel directly. The free collectors always run.
+- **Budget (Low / Medium / High)** limits only the parts that spend Claude tokens: how many researchers run, how many searches each gets, and how many games the analysts check. Chrome agents don't change with budget: there is one per league with games. The free collectors always run. Once the analysts finish, parlays are rebuilt without any leg they flagged "avoid".
 - **Site lists** (`server/src/agents/sites/lists.ts`, from `probe.ts`): 42 sites returned readable content when fetched by a bot; 25 blocked bots or only show content after JavaScript runs. Claude is steered to the first group and hard-blocked from fetching the second.
 - **Removed:** Reddit and TheSportsDB, which failed in real runs.
 - **Chrome mode pre-check:** it first checks whether the Claude extension is installed (no tokens). Then one test agent runs before the rest, so if Chrome isn't connected, the run stops early and wastes almost nothing.

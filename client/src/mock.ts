@@ -480,7 +480,10 @@ function fakeBetCard(req: BetAnalysisRequest): BetCard {
   const all = buildCandidates(req, multiBook);
   annotate(all, req);
   const valueBets = all.filter((c) => c.ev >= req.minEv && c.ai?.verdict !== "avoid").sort((a, b) => b.ev - a.ev);
-  const mostLikely = [...all].sort((a, b) => b.fairProb - a.fairProb).slice(0, 10);
+  const posOnly = req.onlyPositiveEv === true;
+  const mostLikely = [...all].filter((c) => !posOnly || c.ev > 0).sort((a, b) => b.fairProb - a.fairProb).slice(0, 10);
+  const top = [...all].sort((a, b) => b.ev - a.ev)[0];
+  const bestEvSeen = top ? { ev: top.ev, selection: top.selection, book: top.book, americanOdds: top.americanOdds } : null;
 
   const maxK = Math.max(2, Math.min(5, req.maxParlayLegs));
   const vPool = valueBets.slice(0, 7);
@@ -495,7 +498,7 @@ function fakeBetCard(req: BetAnalysisRequest): BetCard {
   const safest: Parlay[] = [];
   for (let k = 2; k <= maxK; k++) for (const c of combos(sPool, k)) {
     const p = makeParlay(c, req, "sf");
-    if (p && p.americanOdds >= 100) safest.push(p);
+    if (p && p.americanOdds >= 100 && (!posOnly || p.ev > 0)) safest.push(p);
   }
   safest.sort((a, b) => b.prob - a.prob);
 
@@ -509,6 +512,8 @@ function fakeBetCard(req: BetAnalysisRequest): BetCard {
   return {
     generatedAt: new Date().toISOString(),
     request: req,
+    targetBooks: req.targetBooks?.length ? req.targetBooks : [req.targetBook],
+    bestEvSeen,
     source: multiBook ? "the-odds-api" : "espn",
     gamesAnalyzed,
     booksSeen: multiBook ? ["fanduel", "draftkings", "betmgm", "caesars", "espnbet", "pinnacle", "betrivers"] : ["espnbet"],

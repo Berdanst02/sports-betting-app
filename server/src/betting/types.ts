@@ -55,7 +55,7 @@ export interface GameOdds {
 
 export interface OddsSnapshot {
   fetchedAt: string;
-  source: "the-odds-api" | "espn" | "chrome" | "web";
+  source: "the-odds-api" | "espn" | "chrome" | "web" | "web-chrome";
   games: GameOdds[];
   /** The Odds API quota info, if applicable */
   quota?: { remaining?: number; used?: number };
@@ -66,20 +66,31 @@ export interface BetAnalysisRequest {
   leagues: LeagueKey[];
   /**
    * Where prices come from. "auto" (default) = The Odds API if ODDS_API_KEY is set, else ESPN.
+   * "web-chrome" = public odds pages for every book, plus one Claude in Chrome comparison-page agent per league that has games (fills missing books/markets only).
    * "chrome" = Claude in Chrome browser agents read FanDuel + an odds-comparison site in your
    * own Chrome (no keys; needs Chrome open with the Claude extension signed in), merged with ESPN.
    */
-  oddsSource?: "auto" | "odds-api" | "chrome" | "espn" | "web";
+  oddsSource?: "auto" | "odds-api" | "chrome" | "espn" | "web" | "web-chrome";
   /** Token budget for Claude work: low / medium (default) / high. */
   budget?: "low" | "medium" | "high";
-  /** Book to bet at (prices are taken from here). Default "fanduel". */
+  /** Book to bet at (prices are taken from here). Default "fanduel". Kept for backward compat: = targetBooks[0] when targetBooks is sent. */
   targetBook: string;
+  /**
+   * Books the user can bet at (line shopping). If present and non-empty it overrides targetBook: each pick
+   * is priced at the best price among these books, and every parlay uses legs from one of them only.
+   * Reference-only venues (kalshi, polymarket) are never priced as a bet.
+   */
+  targetBooks?: string[];
+  /** Only show picks and parlays with positive expected profit (EV > 0). */
+  onlyPositiveEv?: boolean;
   bankroll: number; // e.g. 1000
   /** Fractional Kelly multiplier. Default 0.25 (quarter Kelly). */
   kellyMultiplier: number;
   /** Minimum EV (decimal, 0.02 = +2%) for the value list. Default 0.01. */
   minEv: number;
   /** Only show bets whose profit if they win is at least this share of the stake (0.1 = +10%, i.e. odds -1000 or longer). Default 0. */
+  /** Minimum hit probability (0..1) for every pick and parlay shown (fair probability). 0 = off. */
+  minHitProb?: number;
   minPayout?: number;
   /** Max legs per parlay. Default 3. */
   maxParlayLegs: number;
@@ -104,7 +115,7 @@ export interface BetCandidate {
   market: MarketKey;
   selection: string; // "Kansas City Chiefs", "Over", "Draw"
   point?: number;
-  book: string; // where to bet (target book, or best available if target missing)
+  book: string; // where to bet: the book whose price is used (best of the target books, or best available elsewhere if none lists it)
   americanOdds: number;
   decimalOdds: number;
   /** Implied by the bet price, vig included */
@@ -127,8 +138,26 @@ export interface BetCandidate {
   bestPrice?: { book: string; americanOdds: number };
   confidence: "high" | "medium" | "low";
   notes: string[];
+  /** False when none of the target books lists this market (priced elsewhere: shown on the full board, left out of pick lists and parlays). */
+  offeredAtTarget?: boolean;
+  /**
+   * The same selection priced at the OTHER target books that list it (multi-book runs only), each with
+   * its own fair probability (consensus excluding that book, at that book's line). Used to build parlays
+   * whose legs are all at one book.
+   */
+  altPrices?: AltPrice[];
   /** Filled by Claude analysts */
   ai?: { verdict: "confirm" | "caution" | "avoid"; reason: string };
+}
+
+export interface AltPrice {
+  book: string;
+  americanOdds: number;
+  point?: number;
+  fairProb: number;
+  fairProbMethod: string;
+  booksCompared: number;
+  confidence: BetCandidate["confidence"];
 }
 
 export interface Parlay {
@@ -143,6 +172,8 @@ export interface Parlay {
   kellyFull: number;
   stake: number;
   notes: string[];
+  /** Safest-parlay payout band this parlay was picked for: decimal odds in [min, max) (no max = open-ended). */
+  band?: { min: number; max?: number; label: string };
 }
 
 export interface BetCard {
@@ -158,7 +189,7 @@ export interface BetCard {
   parlays: {
     /** Highest EV parlays built from +EV legs */
     bestValue: Parlay[];
-    /** Highest hit-probability parlays with a meaningful payout (>= +100) */
+    /** Highest hit-probability parlays per payout band (ladder from even money, or from the minPayout floor) */
     safest: Parlay[];
   };
   /** Every candidate (for the full board / sorting in the UI) */
@@ -167,4 +198,8 @@ export interface BetCard {
   strategistReport?: string;
   methodology: string[];
   warnings: string[];
+  /** Best EV among every pick priced at the target books (null if none): for honest empty states. */
+  bestEvSeen?: { ev: number; selection: string; book: string; americanOdds: number; game?: string; market?: MarketKey; fairProb?: number; id?: string } | null;
+  /** Books the picks were priced at (request.targetBooks, or [targetBook], minus reference-only venues). */
+  targetBooks?: string[];
 }

@@ -101,6 +101,11 @@ export function expectedOutcomeNames(game: GameOdds, market: MarketKey): string[
   return [game.home, game.away];
 }
 
+/** A usable line: a finite number (rejects undefined, null and NaN from malformed source data). */
+export function isLine(x: unknown): x is number {
+  return typeof x === "number" && Number.isFinite(x);
+}
+
 function findOutcome(m: BookMarket, name: string) {
   const lower = name.toLowerCase();
   return m.outcomes.find((o) => o.name === name) ?? m.outcomes.find((o) => o.name.toLowerCase() === lower);
@@ -131,7 +136,7 @@ export function bookEntry(game: GameOdds, m: BookMarket, opts: ConsensusOptions)
   if (m.key === "spreads") {
     const homePt = outs[0]!.point;
     const awayPt = outs[1]!.point;
-    if (homePt === undefined || awayPt === undefined || Math.abs(homePt + awayPt) > 1e-9) return null;
+    if (!isLine(homePt) || !isLine(awayPt) || Math.abs(homePt + awayPt) > 1e-9) return null;
     const target = opts.targetPoint ?? homePt;
     const pHome = translateSpreadProb(game.league, fair[0]!, homePt, target, opts.expectedTotal);
     if (pHome === null) return null;
@@ -146,7 +151,7 @@ export function bookEntry(game: GameOdds, m: BookMarket, opts: ConsensusOptions)
 
   // totals
   const line = outs[0]!.point;
-  if (line === undefined || outs[1]!.point === undefined || Math.abs(line - outs[1]!.point!) > 1e-9) return null;
+  if (!isLine(line) || !isLine(outs[1]!.point) || Math.abs(line - outs[1]!.point) > 1e-9) return null;
   const target = opts.targetPoint ?? line;
   const pOver = translateTotalProb(game.league, fair[0]!, line, target);
   if (pOver === null) return null;
@@ -184,7 +189,7 @@ export function modalLine(game: GameOdds, market: "spreads" | "totals", excludeB
   for (const m of game.markets) {
     if (m.key !== market || m.book === excludeBook) continue;
     const o = market === "spreads" ? findOutcome(m, game.home) : findOutcome(m, "Over");
-    if (o?.point === undefined) continue;
+    if (!isLine(o?.point)) continue;
     const t = tally.get(o.point) ?? { count: 0, weight: 0 };
     t.count++;
     t.weight += bookWeight(m.book);
